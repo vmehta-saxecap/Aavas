@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aavas · Sanction Completion Desk, live concept prototype</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--or:#2E3192;--ordk:#232678;--orlt:#EEF0F9;--ink:#1D1B1B;--mid:#6E6E6E;--bd:#E3E6EF;--bg:#F6F7FB;
+--ok:#1F7A6B;--oklt:#E3F1EC;--bad:#ED1C24;--badlt:#FDEDED;--amb:#C9781E;--amblt:#FBF3E6;--nvy:#4A4FA0;--gold:#B08020}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:13px}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1360px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 28px rgba(0,0,0,.07)}
+/* ---------- header ---------- */
+.top{background:var(--or);display:flex;align-items:center;gap:16px;padding:8px 18px;color:#fff}
+.logo{line-height:1}
+.logo .m{font-size:24px;font-weight:800;color:#fff;letter-spacing:.5px}
+.logo .m span{display:none}
+.logo .tg{font-size:8px;color:#C9CCE8;letter-spacing:.4px;margin-top:1px}
+.appname{border-left:1px solid rgba(255,255,255,.35);padding-left:16px}
+.appname .a{font-size:13.5px;font-weight:700;color:#fff}
+.appname .b{font-size:9.5px;color:#C9CCE8}
+.roles{display:flex;gap:0;margin-left:8px;border:1px solid rgba(255,255,255,.45);border-radius:8px;overflow:hidden}
+.roles button{border:0;background:rgba(255,255,255,.10);padding:8px 16px;font-size:11.5px;color:#DCDEF2;border-right:1px solid rgba(255,255,255,.25)}
+.roles button:last-child{border-right:0}
+.roles button.on{background:#fff;color:var(--or);font-weight:700}
+.sp{flex:1}
+.clock{text-align:right;line-height:1.35}
+.clock .t{font-size:15px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.clock .d{font-size:9.5px;color:#C9CCE8}
+.live{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:5px 12px}
+.live .dot{width:8px;height:8px;border-radius:50%;background:#FF6B61;animation:pl 1.4s infinite}
+.live.paused .dot{background:#B5B8D6;animation:none}
+.live b{white-space:nowrap}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}
+.live b{font-size:10px;color:#fff;letter-spacing:.8px}
+.live button{border:0;background:none;font-size:10px;color:#C9CCE8;text-decoration:underline;cursor:pointer}
+.ribbon{background:var(--gold);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:1px;padding:4px 18px;display:flex;justify-content:space-between}
+.ribbon span{font-weight:400;letter-spacing:.3px}
+/* ---------- ticker ---------- */
+.ticker{background:#F4F6FC;border-bottom:1px solid var(--bd);padding:5px 18px;font-size:10.5px;color:var(--mid);white-space:nowrap;overflow:hidden}
+.ticker b{color:var(--ordk)}
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--bd)}
+.kpi{padding:11px 14px;border-right:1px solid var(--bd)}
+.kpi:last-child{border-right:0}
+.kpi .v{font-size:20px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;transition:color .3s}
+.kpi .v.flash{color:var(--or)}
+.kpi .l{font-size:9.5px;color:var(--mid);margin-top:2px;line-height:1.3}
+.kpi.warn .v{color:var(--bad)}
+.kpi.good .v{color:var(--ok)}
+/* ---------- toolbar ---------- */
+.bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--bd);background:#FBFCFE;flex-wrap:wrap}
+.bar .ttl{font-size:12.5px;font-weight:700;color:var(--ink)}
+.chip{border:1px solid var(--bd);background:#fff;border-radius:15px;padding:5px 13px;font-size:11px;color:var(--mid)}
+.chip:hover{border-color:var(--or);color:var(--ordk)}
+.chip.on{background:var(--or);border-color:var(--or);color:#fff;font-weight:700}
+.chip .n{font-size:9.5px;opacity:.8}
+.srch{border:1px solid var(--bd);border-radius:6px;padding:6px 10px;font-size:11.5px;width:190px;font-family:inherit}
+.srch:focus{outline:2px solid var(--orlt);border-color:var(--or)}
+.sortsel{border:1px solid var(--bd);border-radius:6px;padding:6px 8px;font-size:11px;color:var(--ink);font-family:inherit;background:#fff}
+/* ---------- layout ---------- */
+.main{display:flex;align-items:stretch}
+.list{flex:1;min-width:0;max-height:640px;overflow-y:auto}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:#F1F3F8;font-size:9px;letter-spacing:.6px;color:var(--mid);text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);font-weight:700;white-space:nowrap;z-index:2}
+th.r,td.r{text-align:right}
+td{padding:8px 10px;border-bottom:1px solid #EFF1F6;font-size:11.5px;vertical-align:middle}
+tr.row{cursor:pointer}
+tr.row:hover{background:#F7F9FE}
+tr.row.sel{background:var(--orlt);box-shadow:inset 3px 0 0 var(--or)}
+tr.row.new{animation:rowin 1.6s}
+@keyframes rowin{0%{background:#E4E7F5}100%{background:transparent}}
+.rank{display:inline-block;min-width:22px;height:20px;line-height:20px;text-align:center;border-radius:4px;background:#2E3192;color:#fff;font-size:10px;font-weight:700;padding:0 3px}
+tr:nth-child(n+4) .rank{background:#4A4FA0}
+tr:nth-child(n+9) .rank{background:#C9CCE8;color:#2E3192}
+.cust{font-weight:700;color:var(--ink)}
+.sub{font-size:9.5px;color:var(--mid);margin-top:1px}
+.sv{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.sv.h{background:var(--oklt);color:#155F52}.sv.m{background:var(--amblt);color:#8A6216}.sv.l{background:#F1F3F8;color:var(--mid)}
+.qd{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.4px;border-radius:8px;padding:1px 6px;margin-left:5px}
+.qd.q1{background:#FDEDED;color:#A31217}.qd.q2{background:#F1F3F8;color:var(--mid)}
+.qd.q3{background:var(--oklt);color:#155F52}.qd.q4{background:#F1F3F8;color:var(--mid)}
+.risk{display:inline-block;padding:2px 8px;border-radius:3px;font-size:9.5px;font-weight:700;color:#fff;white-space:nowrap}
+.risk.hi{background:var(--bad)}.risk.md{background:var(--amb)}.risk.lo{background:var(--ok)}
+.reason{font-size:10.5px;color:var(--ink)}
+.act{font-size:10.5px;color:var(--ordk);font-weight:700}
+.stale{color:var(--bad);font-weight:700}
+.done{color:var(--ok);font-weight:700;font-size:10.5px}
+/* ---------- drawer ---------- */
+.drawer{width:398px;border-left:1px solid var(--bd);background:#FBFCFE;flex-shrink:0;max-height:640px;overflow-y:auto}
+.dh{background:var(--or);color:#fff;padding:12px 16px}
+.dh .n{font-size:15px;font-weight:800}
+.dh .m{font-size:10px;opacity:.9;margin-top:2px}
+.dh .cbtn{margin-top:8px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;border-radius:5px;padding:5px 11px;font-size:10.5px;font-weight:700}
+.dsec{padding:11px 16px;border-bottom:1px solid var(--bd)}
+.dsec h4{font-size:9px;letter-spacing:.8px;color:var(--mid);margin-bottom:8px;font-weight:700}
+.kv{display:flex;justify-content:space-between;font-size:11px;padding:2.5px 0}
+.kv span:last-child{font-weight:700}
+.why{background:var(--badlt);border-left:3px solid var(--bad);padding:9px 11px;font-size:11px;line-height:1.5;border-radius:0 4px 4px 0}
+.why b{color:var(--bad)}
+.drv{font-size:10px;color:var(--mid);margin-top:7px;line-height:1.65}
+.drv i{color:var(--ink);font-style:normal;font-weight:700}
+.chk{display:flex;align-items:center;gap:8px;font-size:11px;padding:3.5px 0}
+.dot2{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.dot2.ok{background:var(--ok)}.dot2.no{background:var(--bad)}.dot2.wt{background:var(--amb)}
+.script{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:10px;font-size:11px;line-height:1.55}
+.script .lbl{font-size:8.5px;letter-spacing:.7px;color:var(--ok);font-weight:700;margin-bottom:5px}
+.btns{display:flex;gap:7px;padding:11px 16px;flex-wrap:wrap}
+.btn{border:0;border-radius:6px;padding:8px 13px;font-size:11px;font-weight:700}
+.btn.p{background:var(--or);color:#fff}
+.btn.s{background:#fff;color:var(--ordk);border:1px solid var(--or)}
+.btn.g{background:#fff;color:var(--mid);border:1px solid var(--bd)}
+.btn:hover{filter:brightness(.94)}
+.logged{margin:0 16px 12px;background:var(--oklt);border-left:3px solid var(--ok);padding:9px 11px;font-size:11px;line-height:1.5;border-radius:0 4px 4px 0}
+/* outcome modal */
+.modal{position:fixed;inset:0;background:rgba(30,25,20,.45);display:none;align-items:center;justify-content:center;z-index:60}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:10px;padding:20px;width:420px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.mbox h3{font-size:14px;color:var(--ink);margin-bottom:4px}
+.mbox p{font-size:11px;color:var(--mid);margin-bottom:12px}
+.og2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.og2 button{border:1px solid var(--bd);background:#fff;border-radius:7px;padding:11px 9px;font-size:11px;text-align:left;line-height:1.4}
+.og2 button b{display:block;font-size:11.5px;color:var(--ink)}
+.og2 button span{font-size:9.5px;color:var(--mid)}
+.og2 button:hover{border-color:var(--or);background:var(--orlt)}
+/* ---------- toasts ---------- */
+.toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:50;max-width:340px}
+.toast{background:#fff;border:1px solid var(--bd);border-left:4px solid var(--or);border-radius:8px;padding:10px 13px;font-size:11px;box-shadow:0 8px 24px rgba(0,0,0,.12);animation:tin .3s;line-height:1.45}
+.toast b{color:var(--ordk)}
+.toast.ok{border-left-color:var(--ok)}.toast.ok b{color:var(--ok)}
+.toast.bad{border-left-color:var(--bad)}.toast.bad b{color:var(--bad)}
+@keyframes tin{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+/* ---------- customer view ---------- */
+.custwrap{display:flex;gap:26px;padding:24px;justify-content:center;background:var(--bg)}
+.phone{width:390px;background:#fff;border-radius:28px;overflow:hidden;border:9px solid #1F1D1B;box-shadow:0 16px 44px rgba(0,0,0,.22);flex-shrink:0}
+.sbar{background:#1F1D1B;color:#fff;font-size:10px;padding:5px 16px;display:flex;justify-content:space-between}
+.phead{background:var(--or);color:#fff;padding:12px 16px}
+.phead .lg{font-size:18px;font-weight:800}
+.phead .lg small{font-weight:400;font-size:9px;display:block;opacity:.9}
+.langs{display:flex;gap:6px;margin-top:9px}
+.langs button{font-size:10px;border:1px solid rgba(255,255,255,.55);border-radius:11px;padding:3px 11px;color:#fff;background:none}
+.langs button.on{background:#fff;color:var(--ordk);font-weight:700}
+.win{background:var(--oklt);border-left:4px solid var(--ok);padding:11px 16px}
+.win .t{font-size:14px;font-weight:800;color:var(--ok)}
+.win .s{font-size:11px;margin-top:3px;line-height:1.5}
+.psec{padding:12px 16px;border-bottom:1px solid var(--bd)}
+.psec h4{font-size:8.5px;letter-spacing:.9px;color:var(--mid);margin-bottom:8px;font-weight:700}
+.terms{background:var(--orlt);border:1px solid #C9CCE8;border-radius:8px;padding:10px 12px}
+.tr2{display:flex;justify-content:space-between;font-size:11.5px;padding:2.5px 0}
+.tr2 b{color:var(--ordk)}
+.steps{position:relative;padding-left:21px}
+.steps:before{content:"";position:absolute;left:6px;top:6px;bottom:10px;width:2px;background:var(--bd)}
+.st{position:relative;padding:0 0 12px}
+.st .dt{position:absolute;left:-21px;top:1px;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid var(--bd)}
+.st.done .dt{background:var(--ok);border-color:var(--ok)}
+.st.now .dt{background:var(--or);border-color:var(--or);animation:pl 1.4s infinite}
+.st .n{font-size:12px;font-weight:700}
+.st.todo .n{color:var(--mid);font-weight:400}
+.st.now .n{color:var(--ordk)}
+.st .d{font-size:10px;color:var(--mid);margin-top:2px;line-height:1.45}
+.ask{background:var(--amblt);border:1px solid #EBD5AE;border-radius:9px;padding:12px}
+.ask .k{font-size:8.5px;letter-spacing:.8px;color:var(--amb);font-weight:700}
+.ask .q{font-size:12.5px;font-weight:800;margin:4px 0 3px}
+.ask .h{font-size:10.5px;color:var(--mid);line-height:1.45}
+.up{display:block;width:100%;margin-top:10px;background:var(--or);color:#fff;border:0;border-radius:7px;padding:11px;font-size:12px;font-weight:700}
+.alt2{display:block;width:100%;margin-top:6px;background:#fff;color:var(--ordk);border:1px solid var(--or);border-radius:7px;padding:9px;font-size:11px;font-weight:700}
+.pfoot{padding:10px 16px;background:#F1F3F8;font-size:9.5px;color:var(--mid);line-height:1.5}
+.upok{display:none;background:var(--oklt);border-left:3px solid var(--ok);border-radius:0 5px 5px 0;padding:9px 11px;font-size:11px;margin-top:9px;line-height:1.45}
+.cnotes{width:400px}
+.cnotes h2{font-size:15px;color:var(--or);margin-bottom:4px}
+.cnotes .sub2{font-size:11px;color:var(--mid);margin-bottom:14px;line-height:1.5}
+.nb{background:#fff;border:1px solid var(--bd);border-left:4px solid var(--ok);border-radius:7px;padding:11px 13px;margin-bottom:9px}
+.nb .t{font-size:11.5px;font-weight:700;color:var(--ordk);margin-bottom:3px}
+.nb .b{font-size:10.5px;line-height:1.5}
+.filesel{margin-bottom:12px;background:#fff;border:1px solid var(--bd);border-radius:7px;padding:10px 12px;font-size:11px}
+.filesel select{width:100%;margin-top:6px;border:1px solid var(--bd);border-radius:5px;padding:6px;font-family:inherit;font-size:11px}
+/* ---------- branch manager ---------- */
+.bmwrap{padding:20px 24px;background:var(--bg)}
+.bmgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.bmtile{background:#fff;border:1px solid var(--bd);border-radius:9px;padding:13px 15px}
+.bmtile .v{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums}
+.bmtile .l{font-size:10px;color:var(--mid);margin-top:3px;line-height:1.35}
+.bmrow{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin-bottom:14px}
+.bmcard{background:#fff;border:1px solid var(--bd);border-radius:9px;padding:14px 16px}
+.bmcard h3{font-size:11px;letter-spacing:.7px;color:var(--mid);margin-bottom:11px;font-weight:700}
+.hbar{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.hbar .lb{width:150px;font-size:10.5px}
+.hbar .tk{flex:1;background:#F1F3F8;border-radius:4px;height:16px;overflow:hidden}
+.hbar .fl{height:100%;border-radius:4px}
+.hbar .vl{width:60px;font-size:10.5px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.wk{display:flex;align-items:flex-end;gap:7px;height:110px;padding-top:6px}
+.wkc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.wkc .bars{display:flex;align-items:flex-end;gap:2px;height:84px}
+.wkc .b1{width:14px;background:var(--or);border-radius:2px 2px 0 0}
+.wkc .b2{width:14px;background:#D8DBEC;border-radius:2px 2px 0 0}
+.wkc .lb{font-size:8.5px;color:var(--mid)}
+.leg{display:flex;gap:14px;font-size:9.5px;color:var(--mid);margin-top:8px}
+.leg span{display:inline-block;width:11px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+table.bmt td{font-size:11px;padding:6.5px 8px}
+table.bmt th{position:static}
+
+/* ---------- AI native ---------- */
+.cpbtn{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;border-radius:16px;padding:6px 14px;font-size:11px;font-weight:700}
+.cpbtn:hover{background:rgba(255,255,255,.22)}
+.cpanel{position:fixed;right:0;top:0;bottom:0;width:372px;background:#fff;border-left:1px solid var(--bd);box-shadow:-10px 0 34px rgba(20,20,60,.18);z-index:70;display:none;flex-direction:column}
+.cpanel.on{display:flex}
+.cph{background:var(--or);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:8px}
+.cph b{font-size:13px}
+.cph small{font-size:9px;opacity:.8}
+.cph button{margin-left:auto;border:0;background:none;color:#fff;font-size:16px}
+.cpm{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#FBFCFE}
+.cb{max-width:88%;border-radius:10px;padding:9px 12px;font-size:11.5px;line-height:1.55}
+.cb.u{align-self:flex-end;background:var(--or);color:#fff;border-bottom-right-radius:3px}
+.cb.a{align-self:flex-start;background:#fff;border:1px solid var(--bd);border-bottom-left-radius:3px}
+.cb.a b{color:var(--or)}
+.cb.a .m2{color:var(--mid);font-size:10px}
+.typing{align-self:flex-start;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:9px 14px}
+.typing span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--nvy);margin:0 1.5px;animation:tp 1s infinite}
+.typing span:nth-child(2){animation-delay:.16s}.typing span:nth-child(3){animation-delay:.32s}
+@keyframes tp{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px;background:#FBFCFE}
+.sugg button{border:1px solid var(--bd);background:#fff;border-radius:12px;padding:5px 11px;font-size:10px;color:var(--or)}
+.sugg button:hover{background:var(--orlt)}
+.cpi{display:flex;gap:8px;padding:11px 14px;border-top:1px solid var(--bd);background:#fff}
+.cpi input{flex:1;border:1px solid var(--bd);border-radius:7px;padding:9px 11px;font-size:11.5px;font-family:inherit}
+.cpi button{border:0;background:var(--or);color:#fff;border-radius:7px;padding:0 15px;font-weight:700;font-size:12px}
+/* agent band */
+.agent{margin:0;border-bottom:1px solid var(--bd);background:linear-gradient(90deg,#F4F6FC,#FBFCFE);padding:9px 18px}
+.agent .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.agent .hd b{font-size:11px;color:var(--or);letter-spacing:.5px}
+.agent .st{font-size:10.5px;color:var(--mid)}
+.agent .st i{font-style:normal;font-weight:700;color:var(--ink)}
+.appr{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.apc{background:#fff;border:1px solid #E3D9C2;border-left:3px solid var(--gold);border-radius:7px;padding:8px 11px;font-size:10.5px;display:flex;align-items:center;gap:10px}
+.apc b{display:block;font-size:10.5px}
+.apc span{color:var(--mid);font-size:9.5px}
+.apc .ab{border:0;border-radius:5px;padding:5px 10px;font-size:10px;font-weight:700}
+.apc .y{background:var(--ok);color:#fff}.apc .n{background:#fff;border:1px solid var(--bd);color:var(--mid)}
+/* call modal */
+.cmodal{position:fixed;inset:0;background:rgba(20,20,45,.55);display:none;align-items:center;justify-content:center;z-index:80}
+.cmodal.on{display:flex}
+.cmbox{background:#fff;border-radius:12px;width:660px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.35)}
+.cmh{background:var(--or);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.cmh .pulse{width:9px;height:9px;border-radius:50%;background:#FF6B61;animation:pl 1.2s infinite}
+.cmh b{font-size:13px}
+.cmh small{opacity:.85;font-size:10px}
+.cmh button{margin-left:auto;border:0;background:none;color:#fff;font-size:16px}
+.cmb{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:8px;background:#FBFCFE;min-height:300px}
+.tl{max-width:78%;border-radius:10px;padding:8px 12px;font-size:11.5px;line-height:1.5}
+.tl.M{align-self:flex-end;background:var(--orlt);border:1px solid #C9CCE8;border-bottom-right-radius:3px}
+.tl.C{align-self:flex-start;background:#fff;border:1px solid var(--bd);border-bottom-left-radius:3px}
+.tl .w{font-size:8.5px;font-weight:700;color:var(--mid);letter-spacing:.5px;margin-bottom:2px}
+.aich{align-self:center;background:var(--amblt);border:1px solid #EBD5AE;border-radius:8px;padding:7px 12px;font-size:10.5px;color:var(--ink);max-width:92%;line-height:1.5}
+.aich b{color:var(--amb)}
+.prop{border-top:1px solid var(--bd);background:#fff;padding:13px 18px;display:none}
+.prop.on{display:block}
+.prop .pt{font-size:9.5px;font-weight:700;letter-spacing:.7px;color:var(--ok);margin-bottom:6px}
+.prop .pv{background:var(--oklt);border:1px solid #BBD8CE;border-radius:8px;padding:10px 13px;font-size:12px;display:flex;align-items:center;gap:12px}
+.prop .pv b{flex:1}
+.prop .pv button{border:0;border-radius:6px;padding:8px 14px;font-size:11px;font-weight:700}
+.prop .cfm{background:var(--ok);color:#fff}
+.prop .chg{background:#fff;border:1px solid var(--bd);color:var(--mid)}
+/* draft */
+.draft{background:#fff;border:1px solid var(--bd);border-radius:7px;overflow:hidden}
+.draft .dt2{display:flex;border-bottom:1px solid var(--bd)}
+.draft .dt2 button{flex:0 0 auto;border:0;background:#F6F7FB;padding:6px 13px;font-size:10px;color:var(--mid);border-right:1px solid var(--bd)}
+.draft .dt2 button.on{background:#fff;color:var(--or);font-weight:700}
+.draft .dt2 .wm{margin-left:auto;font-size:9px;color:var(--ok);padding:7px 10px;font-weight:700}
+.draft textarea{width:100%;border:0;padding:10px 12px;font-size:11px;font-family:inherit;line-height:1.55;height:96px;resize:none;color:var(--ink)}
+.draft textarea:focus{outline:none;background:#FDFDF6}
+.cf{margin-top:8px;background:var(--orlt);border-radius:5px;padding:8px 10px;font-size:10px;line-height:1.5}
+.cf b{color:var(--or)}
+.aic{display:none;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:11px;margin-top:9px;line-height:1.7}
+.aic .ck{color:var(--ok);font-weight:700}
+
+
+/* ================= PLATFORM SHELL ================= */
+.mods{display:flex;gap:0;margin-left:10px;border:1px solid rgba(255,255,255,.45);border-radius:8px;overflow:hidden}
+.mods button{border:0;background:rgba(255,255,255,.10);padding:6px 15px;font-size:11.5px;color:#DCDEF2;border-right:1px solid rgba(255,255,255,.25);text-align:left;line-height:1.25}
+.mods button:last-child{border-right:0}
+.mods button small{display:block;font-size:8.5px;opacity:.75;letter-spacing:.5px}
+.mods button.on{background:#fff;color:var(--or);font-weight:700}
+.mods button.on small{opacity:.85}
+.subbar{display:flex;align-items:center;gap:12px;padding:7px 18px;background:#F4F6FC;border-bottom:1px solid var(--bd)}
+.subbar .mt{font-size:11.5px;font-weight:700;color:var(--ordk)}
+.subbar .ms{font-size:10px;color:var(--mid)}
+.roles2{display:flex;gap:0;border:1px solid var(--bd);border-radius:7px;overflow:hidden;background:#fff}
+.roles2 button{border:0;background:#fff;padding:6px 13px;font-size:11px;color:var(--mid);border-right:1px solid var(--bd)}
+.roles2 button:last-child{border-right:0}
+.roles2 button.on{background:var(--or);color:#fff;font-weight:700}
+.ready{display:flex;align-items:center;gap:8px;font-size:10px;border-radius:14px;padding:4px 12px;border:1px solid}
+.ready.go{background:var(--oklt);border-color:#BFDDD5;color:#155F52}
+.ready.wait{background:var(--amblt);border-color:#EBD9BC;color:#8A6216}
+.ready b{font-weight:700}
+/* ================= P-1 PRICING ================= */
+.pgrid{display:grid;grid-template-columns:330px 1fr 340px;gap:0;align-items:stretch}
+.pcol{padding:14px 16px;border-right:1px solid var(--bd)}
+.pcol:last-child{border-right:0}
+.pcol h3{font-size:9.5px;letter-spacing:.9px;color:var(--mid);font-weight:700;margin-bottom:9px}
+.fileh{background:var(--orlt);border-radius:7px;padding:11px 13px;margin-bottom:12px}
+.fileh .nm{font-size:15px;font-weight:800;color:var(--ordk)}
+.fileh .id{font-size:10px;color:var(--mid);margin-top:1px}
+.fr{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #EFF1F6}
+.fr:last-child{border-bottom:0}
+.fr b{color:var(--ink)}
+.stack{border:1px solid var(--bd);border-radius:7px;overflow:hidden}
+.stack .sh{background:#F1F3F8;font-size:9px;letter-spacing:.7px;color:var(--mid);padding:6px 10px;font-weight:700}
+.sr{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:11px;border-bottom:1px solid #EFF1F6}
+.sr:last-child{border-bottom:0}
+.sr .lb{flex:1}
+.sr .vl{font-variant-numeric:tabular-nums;font-weight:700;width:52px;text-align:right}
+.sr .vl.vup{color:var(--bad)}
+.sr .vl.vdn{color:var(--ok)}
+.sr.tot{background:#F7F9FE;font-weight:800;color:var(--ordk)}
+/* slider */
+.dial{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.dialtop{display:flex;align-items:flex-end;gap:16px;margin-bottom:10px}
+.bigr{font-size:38px;font-weight:800;color:var(--or);line-height:1;font-variant-numeric:tabular-nums}
+.bigsub{font-size:10px;color:var(--mid);line-height:1.4}
+.rngwrap{position:relative;padding:6px 0 2px}
+input[type=range]{width:100%;accent-color:#2E3192;height:22px}
+.rngmk{position:relative;height:42px;font-size:9px;color:var(--mid)}
+.rngmk i{position:absolute;transform:translateX(-50%);font-style:normal;text-align:center;line-height:1.2;white-space:nowrap}
+.rngmk i.lo2{top:15px;transform:translateX(-96%);text-align:right}
+.rngmk i.lo2:before{height:21px;left:96%}
+.rngmk i.hi2{transform:translateX(-6%);text-align:left}
+.rngmk i.hi2:before{left:6%}
+.rngmk i b{display:block;color:var(--ordk)}
+.rngmk i.rec b{color:var(--ok)}
+.rngmk i:before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:6px;background:var(--bd)}
+.evs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.ev{background:var(--orlt);border-radius:7px;padding:9px 11px}
+.ev .v{font-size:21px;font-weight:800;color:var(--ordk);font-variant-numeric:tabular-nums;line-height:1}
+.ev .l{font-size:9.5px;color:var(--mid);margin-top:3px;line-height:1.3}
+.ev.best{background:var(--oklt)} .ev.best .v{color:var(--ok)}
+.auth{border-radius:8px;padding:11px 13px;margin-top:12px;border:1px solid;font-size:11px;line-height:1.5}
+.auth.b0{background:var(--oklt);border-color:#BFDDD5}
+.auth.b1{background:var(--amblt);border-color:#EBD9BC}
+.auth.b2{background:var(--badlt);border-color:#F5C9CB}
+.auth .h{font-size:12px;font-weight:800;margin-bottom:3px}
+.auth.b0 .h{color:#155F52} .auth.b1 .h{color:#8A6216} .auth.b2 .h{color:#A31217}
+.ladder{display:flex;gap:3px;margin-top:9px}
+.ladder div{flex:1;text-align:center;font-size:8.5px;padding:4px 2px;border-radius:4px;background:#EFF1F6;color:var(--mid);line-height:1.3}
+.ladder div b{display:block;font-size:9.5px;color:var(--ink)}
+.ladder div.on{background:var(--or);color:#fff} .ladder div.on b{color:#fff}
+.curve{width:100%;height:118px;margin-top:6px}
+.offtab{width:100%;border-collapse:collapse;margin-top:4px}
+.offtab th{position:static;font-size:8.5px;padding:6px 7px}
+.offtab td{padding:6px 7px;font-size:11px;font-variant-numeric:tabular-nums}
+.offtab tr.hi{background:var(--oklt);font-weight:700}
+.aibox{background:#F7F9FE;border-left:3px solid var(--or);border-radius:0 7px 7px 0;padding:10px 12px;font-size:11px;line-height:1.55;margin-top:12px}
+.aibox .k{font-size:9px;letter-spacing:.8px;color:var(--or);font-weight:700;margin-bottom:4px}
+.outc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px}
+.outc button{border:1px solid var(--bd);background:#fff;border-radius:7px;padding:9px 6px;font-size:10.5px;font-weight:700;color:var(--ink);line-height:1.3}
+.outc button:hover{border-color:var(--or);background:var(--orlt)}
+.outc button span{display:block;font-weight:400;font-size:9px;color:var(--mid);margin-top:2px}
+.outc button.rf{border-color:#E9A3A6;color:#A31217}
+.outc button.rf:hover{background:var(--badlt);border-color:var(--bad)}
+.refbox{display:none;margin-top:10px;border:1px solid #E9A3A6;background:var(--badlt);border-radius:8px;padding:11px 13px}
+.refbox.on{display:block}
+.refbox .k{font-size:9px;letter-spacing:.8px;color:#A31217;font-weight:700}
+.refbox .q{font-size:12px;font-weight:700;margin:4px 0 8px}
+.refbox .rw{display:flex;gap:7px;align-items:center;margin-bottom:7px}
+.refbox input,.refbox select{border:1px solid #E9A3A6;border-radius:5px;padding:5px 8px;font-size:11px;font-family:inherit;background:#fff}
+.refbox .sv{background:var(--bad);color:#fff;border:0;border-radius:5px;padding:7px 14px;font-size:11px;font-weight:700}
+.newrow{background:#fff;border:1px dashed var(--bad);border-radius:6px;padding:8px 10px;font-size:10px;color:#A31217;margin-top:8px;line-height:1.45}
+/* approver inbox */
+.inbox{padding:14px 16px}
+.apq{border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:1fr 232px;gap:14px}
+.apq.out{border-color:#E9A3A6;background:#FFFBFB}
+.apq.mis{border-color:#EBD9BC;background:#FDFBF5}
+.apq.resolved{background:#F7F9FE;border-color:var(--bd);opacity:.75}
+.apq.resolved .t1{color:var(--mid)}
+.rsv{font-size:11px;font-weight:700;color:#155F52;text-align:right;align-self:center}
+.rsv span{display:block;font-weight:400;font-size:9.5px;color:var(--mid);margin-top:2px}
+.flagm{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.6px;background:var(--amblt);color:#8A6216;border:1px solid #EBD9BC;border-radius:10px;padding:2px 8px;margin-left:7px}
+.apq .t1{font-size:13px;font-weight:800;color:var(--ordk)}
+.apq .t2{font-size:10px;color:var(--mid);margin-top:1px}
+.apq .ev2{display:flex;gap:16px;margin-top:9px;font-size:11px}
+.apq .ev2 div b{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.apq .ev2 div span{font-size:9px;color:var(--mid)}
+.apq .apwhy{font-size:10.5px;color:var(--ink);line-height:1.5;margin-top:9px;background:#F7F9FE;border-left:3px solid var(--or);padding:7px 10px;border-radius:0 6px 6px 0}
+.apq .apwhy b{color:var(--or)}
+.apbtn{display:flex;flex-direction:column;gap:6px}
+.apbtn button{border:1px solid var(--bd);background:#fff;border-radius:6px;padding:8px;font-size:11px;font-weight:700}
+.apbtn button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.apbtn button.rd{border-color:var(--amb);color:var(--amb)}
+.flagp{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.6px;background:var(--badlt);color:#A31217;border:1px solid #F5C9CB;border-radius:10px;padding:2px 8px;margin-left:7px}
+/* ================= P-2 PROSPECTS ================= */
+.p2wrap{display:grid;grid-template-columns:380px 1fr 360px;gap:0}
+.p2drawer{border-left:1px solid var(--bd);background:#FBFCFE;max-height:820px;overflow-y:auto}
+.lead{cursor:pointer}
+.lead.selL{outline:2px solid var(--or);outline-offset:-2px}
+.lead .obadge{position:absolute;right:10px;bottom:10px;font-size:8.5px;font-weight:700;border-radius:9px;padding:2px 8px;background:var(--oklt);color:#155F52}
+.p2og button{display:block;width:100%;text-align:left;border:1px solid var(--bd);background:#fff;border-radius:7px;padding:8px 10px;font-size:10.5px;font-weight:700;margin-bottom:6px}
+.p2og button span{display:block;font-weight:400;font-size:9px;color:var(--mid)}
+.p2og button:hover{border-color:var(--or);background:var(--orlt)}
+.p2left{border-right:1px solid var(--bd);padding:14px 16px;background:#FBFCFE}
+.p2right{padding:14px 16px}
+.dayhd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dayhd .cap{background:var(--or);color:#fff;border-radius:6px;padding:5px 11px;font-size:11px;font-weight:700}
+.modeswitch{display:flex;border:1px solid var(--bd);border-radius:7px;overflow:hidden;background:#fff}
+.modeswitch button{border:0;background:#fff;padding:7px 13px;font-size:11px;color:var(--mid);border-right:1px solid var(--bd)}
+.modeswitch button:last-child{border-right:0}
+.modeswitch button.on{background:var(--or);color:#fff;font-weight:700}
+.lead{border:1px solid var(--bd);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff;position:relative}
+.lead.pick{border-color:var(--or);box-shadow:inset 3px 0 0 var(--or);background:var(--orlt)}
+.lead.ctrl{border-style:dashed;border-color:var(--gold);background:#FDFBF5}
+.lead .lh{display:flex;align-items:center;gap:9px}
+.lead .sc{width:34px;height:34px;border-radius:8px;background:var(--or);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.lead.lo .sc{background:#B9BDD8}
+.lead.ctrl .sc{background:var(--gold)}
+.lead .nm2{font-size:12.5px;font-weight:700;line-height:1.25}
+.lead .mt2{font-size:9.5px;color:var(--mid)}
+.lead .rz{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px}
+.lead .rz span{font-size:9px;background:#F1F3F8;border-radius:9px;padding:2px 8px;color:var(--mid)}
+.lead .rz span.pos{background:var(--oklt);color:#155F52}
+.lead .rz span.neg{background:var(--badlt);color:#A31217}
+.lead .ord{position:absolute;right:10px;top:10px;font-size:9px;color:var(--mid)}
+.ctrlpill{position:absolute;right:10px;top:10px;font-size:8px;font-weight:700;letter-spacing:.5px;background:var(--gold);color:#fff;border-radius:9px;padding:2px 8px}
+.arith{background:var(--orlt);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.arith .row2{display:flex;align-items:center;gap:14px;padding:6px 0;border-bottom:1px solid #DDE1F2;font-size:11px}
+.arith .row2:last-child{border-bottom:0}
+.arith .row2 .lb2{flex:1}
+.arith .row2 .n1{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;width:62px;text-align:right}
+.arith .row2.win .n1{color:var(--ok)}
+.arith .row2.win{font-weight:700}
+.gain{background:var(--ok);color:#fff;border-radius:7px;padding:10px 13px;font-size:11.5px;line-height:1.5;margin-top:10px}
+.gain b{font-size:15px}
+/* blocked panel */
+.blk{position:relative;border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin-top:14px}
+.blk h3{font-size:9.5px;letter-spacing:.9px;color:var(--mid);font-weight:700;padding:10px 14px;background:#F1F3F8;border-bottom:1px solid var(--bd)}
+.blkbody{padding:0;filter:blur(3.2px);opacity:.5;pointer-events:none;transition:.3s}
+.blk.show .blkbody{filter:none;opacity:1}
+.blkover{position:absolute;inset:34px 0 0 0;background:rgba(251,243,230,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;transition:.3s}
+.blk.show .blkover{opacity:0;pointer-events:none}
+.blkover .k2{font-size:9px;letter-spacing:1px;font-weight:700;color:var(--amb)}
+.blkover .h2b{font-size:14px;font-weight:800;color:#8A6216;margin:5px 0 4px}
+.blkover .b2{font-size:11px;color:var(--ink);line-height:1.55;max-width:640px}
+.blkover button{margin-top:11px;border:1px solid var(--amb);background:#fff;color:#8A6216;border-radius:6px;padding:7px 15px;font-size:11px;font-weight:700}
+.hatch td{background-image:repeating-linear-gradient(45deg,rgba(201,120,30,.07) 0 6px,transparent 6px 12px)}
+/* ================= PLATFORM ================= */
+.plat{padding:14px 16px}
+.pstrip{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.pstrip div{padding:12px 14px;border-right:1px solid var(--bd)}
+.pstrip div:last-child{border-right:0}
+.pstrip .v{font-size:24px;font-weight:800;color:var(--ordk);line-height:1}
+.pstrip .l{font-size:9.5px;color:var(--mid);margin-top:3px;line-height:1.3}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.pcard{border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:#fff}
+.pcard h3{font-size:9.5px;letter-spacing:.9px;color:var(--mid);font-weight:700;padding:10px 14px;background:#F1F3F8;border-bottom:1px solid var(--bd)}
+.pcard .bd2{padding:11px 14px}
+.mreg{width:100%;border-collapse:collapse}
+.mreg th{position:static;font-size:8.5px;padding:7px 10px}
+.mreg td{padding:6px 10px;font-size:10.5px}
+.tagm{font-size:8px;font-weight:700;letter-spacing:.5px;border-radius:9px;padding:2px 7px;white-space:nowrap}
+.tagm.p1{background:#EDE9F8;color:#5B3FA8}
+.tagm.p2{background:#E6F0FB;color:#1E5C93}
+.tagm.p3{background:var(--orlt);color:var(--ordk)}
+.st2{font-size:9px;font-weight:700;border-radius:9px;padding:2px 8px;white-space:nowrap}
+.st2.live{background:var(--oklt);color:#155F52}
+.st2.pilot{background:var(--orlt);color:var(--ordk)}
+.st2.build{background:#F1F3F8;color:var(--mid)}
+.st2.blkd{background:var(--amblt);color:#8A6216}
+.feed{max-height:250px;overflow-y:auto}
+.fe{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid #EFF1F6;font-size:10.5px;line-height:1.45}
+.fe:last-child{border-bottom:0}
+.fe .tm{font-variant-numeric:tabular-nums;color:var(--mid);width:38px;flex:none}
+.fe .who{color:var(--ordk);font-weight:700}
+.dec{display:grid;grid-template-columns:26px 1fr 92px 62px;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid #EFF1F6;font-size:10.5px;line-height:1.45}
+.dec:last-child{border-bottom:0}
+.dec .no{width:22px;height:22px;border-radius:50%;background:var(--or);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dec .un{margin-top:4px;display:flex;gap:4px}
+.dec .ow{color:var(--mid);font-size:10px}
+.dec .wk2{font-weight:700;color:var(--bad);font-size:10px;text-align:right}
+.lay{display:grid;grid-template-columns:150px repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:6px;overflow:hidden;font-size:10px}
+.lay div{background:#fff;padding:7px 9px;line-height:1.4}
+.lay .hd2{background:#F1F3F8;font-weight:700;font-size:9px;letter-spacing:.5px;color:var(--mid)}
+.lay .ent{background:#FBFCFE;font-weight:700;color:var(--ordk)}
+.lay .y{color:var(--ok);font-weight:700;text-align:center}
+.lay .n{color:#C8CBD8;text-align:center}
+.cgb{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #EFF1F6;font-size:10.5px}
+.cgb:last-child{border-bottom:0}
+.cgb .bn{width:96px;font-weight:700;color:var(--ordk)}
+.cgb .tr2{flex:1;height:16px;background:#F1F3F8;border-radius:3px;position:relative;overflow:hidden}
+.cgb .tr2 i{position:absolute;left:0;top:0;bottom:0;background:var(--or);border-radius:3px}
+.cgb .lf{width:110px;text-align:right;font-weight:700;color:var(--ok)}
+
+</style></head>
+<body>
+<div class="wrap">
+
+<div class="top">
+ <div class="logo"><div class="m">Aavas</div><div class="tg">SAPNE AAPKE, SAATH HAMARA</div></div>
+ <div class="appname"><div class="a">AI Decision Platform</div><div class="b">one data layer · one model registry · one approval log</div></div>
+ <div class="mods">
+  <button id="mb0" onclick="setMod(0)">Field leads<small>P-2 · LEAD PRIORITISATION</small></button>
+  <button id="mb1" onclick="setMod(1)">Pricing<small>P-1 · DYNAMIC YIELD</small></button>
+  <button id="mb2" class="on" onclick="setMod(2)">Completion<small>P-3 · POST-SANCTION</small></button>
+  <button id="mb3" onclick="setMod(3)">Platform<small>SHARED FOUNDATION</small></button>
+ </div>
+ <div class="sp"></div>
+ <div class="live paused"><div class="dot" id="ldot"></div><b id="ltxt">DEMO SIMULATION · PAUSED</b><button id="lbtn" onclick="toggleLive()">run</button></div>
+ <button class="cpbtn" onclick="toggleCP()">✦ Copilot</button>
+ <div class="clock"><div class="t" id="clk">09:12:04</div><div class="d">Demo scenario · Tuesday 4 August 2026 · Jaipur South</div></div>
+</div>
+<div class="ribbon"><span>CONCEPT PROTOTYPE · ILLUSTRATIVE DATA, NOT AAVAS RECORDS · NO PILOT HAS RUN</span><span id="ribmid" style="font-weight:700;letter-spacing:1px">P-3 · POST-SANCTION DROP-OFF PREDICTION AND INTERVENTION PRIORITISATION</span><span>SaxeCap · Aug 2026</span></div>
+<div class="subbar">
+ <div><div class="mt" id="sb_t">Sanction Completion Desk</div><div class="ms" id="sb_s">predict which sanctioned files will stall, and rank them by what a call can change</div></div>
+ <div class="roles2" id="rolebar"></div>
+ <div class="sp" style="flex:1"></div>
+ <div class="ready" id="ready"></div>
+</div>
+<div class="ticker" id="ticker"><b>09:07</b> &nbsp;File AAV-JPS-269310 · e-sign completed 41 minutes after sanction &nbsp;&nbsp;·&nbsp;&nbsp; <b>09:04</b> &nbsp;New sanction entered the queue · ₹14.2 L · Sanganer</div>
+
+<!-- ############### MODULE: COMPLETION (P-3) ############### -->
+<div id="mod2">
+<!-- ================= CREDIT MANAGER ================= -->
+<div id="view0">
+<div class="agent" id="agentband"></div>
+<div class="kpis" id="kpis"></div>
+<div class="bar">
+ <span class="ttl">Today's queue</span>
+ <input class="srch" id="srch" placeholder="Search name, file, area…" oninput="renderRows()">
+ <button class="chip on" data-f="all" onclick="setF(this)">All <span class="n" id="n_all"></span></button>
+ <button class="chip" data-f="comp" onclick="setF(this)">Competitor risk <span class="n" id="n_comp"></span></button>
+ <button class="chip" data-f="docs" onclick="setF(this)">Documents pending <span class="n" id="n_docs"></span></button>
+ <button class="chip" data-f="legal" onclick="setF(this)">Legal query <span class="n" id="n_legal"></span></button>
+ <button class="chip" data-f="silent" onclick="setF(this)">No contact 7d+ <span class="n" id="n_silent"></span></button>
+ <button class="chip" data-f="persuade" onclick="setF(this)">Persuadable <span class="n" id="n_persuade"></span></button>
+ <button class="chip" data-f="hival" onclick="setF(this)">Above ₹15 L <span class="n" id="n_hival"></span></button>
+ <div class="sp"></div>
+ <select class="sortsel" id="sortsel" onchange="renderRows()">
+  <option value="score">Sort: what a call can change (default)</option>
+  <option value="value">Sort: value at risk</option>
+  <option value="days">Sort: days waiting</option>
+  <option value="risk">Sort: drop-off risk only</option>
+  <option value="save">Sort: save chance</option>
+ </select>
+</div>
+<div class="main">
+ <div class="list"><table>
+  <thead><tr><th style="width:34px"></th><th>CUSTOMER &amp; FILE</th><th class="r">AMOUNT</th><th class="r">DAYS</th><th>DROP-OFF RISK</th><th>SAVE CHANCE</th><th class="r">₹ A CALL PROTECTS</th><th>REASON &amp; NEXT ACTION</th></tr></thead>
+  <tbody id="tb"></tbody></table>
+ </div>
+ <div class="drawer" id="drawer"></div>
+</div>
+</div>
+
+<!-- ================= CUSTOMER ================= -->
+<div id="view1" style="display:none">
+<div class="custwrap">
+ <div>
+  <div class="filesel"><b>Viewing as customer of file:</b><br>
+   <select id="csel" onchange="cSel=this.value;renderCust()"></select>
+  </div>
+  <div class="phone">
+   <div class="sbar"><span id="pclk">09:12</span><span>Aavas Loan App</span><span>▮▮▮ 4G</span></div>
+   <div class="phead"><div class="lg">Aavas <small id="L_tag">Sapne Aapke, Saath Hamara</small></div>
+    <div class="langs">
+     <button id="lgH" class="on" onclick="setLang('hi')">हिन्दी</button>
+     <button id="lgE" onclick="setLang('en')">English</button>
+     <button onclick="voiceNote()" id="lgV">🔊 <span id="L_voice">सुनिए</span></button>
+    </div>
+   </div>
+   <div id="pbody"></div>
+   <div class="pfoot" id="L_foot"></div>
+  </div>
+ </div>
+ <div class="cnotes">
+  <h2 id="cn_t">What the customer sees, the day we approve them</h2>
+  <div class="sub2">Sent the same day the file is sanctioned, in the language chosen at login. This page and the credit manager's queue are two windows on the same file, upload a document here and watch the desk update.</div>
+  <div class="nb"><div class="t">The terms arrive before the doubt does</div><div class="b">Today the customer waits two or three days after approval. That is the window a competitor can still use. This page closes it.</div></div>
+  <div class="nb"><div class="t">One thing asked at a time</div><div class="b">The page names the single item holding the file, and nothing else.</div></div>
+  <div class="nb"><div class="t">Try it</div><div class="b">Press <b>“Take a photo and send”</b> on the phone, then switch to the Credit Manager view, the file's checklist updates, the queue re-ranks and a toast confirms it. Switch the language and the whole page follows.</div></div>
+  <div class="nb" style="border-left-color:var(--gold)"><div class="t" style="color:var(--gold)">Please note</div><div class="b">All names and figures are invented for illustration. No Aavas customer record was used.</div></div>
+ </div>
+</div>
+</div>
+
+<!-- ================= BRANCH MANAGER ================= -->
+<div id="view2" style="display:none">
+<div class="bmwrap">
+ <div class="bmgrid" id="bmtiles"></div>
+ <div class="bmrow">
+  <div class="bmcard"><h3>WHY FILES ARE STOPPING · CODED REASONS · ILLUSTRATIVE MIX</h3><div id="reasons"></div>
+   <div style="font-size:10px;color:var(--mid);margin-top:8px">Files lost on price are routed to the pricing review, not to more calling.<br><b style="color:var(--ordk)">The unit economics:</b> a saved file is worth about ₹49,400 of first-year margin; a contact costs about ₹75. Capacity is the constraint, not cost, which is why the queue is ranked rather than the calling doubled.</div></div>
+  <div class="bmcard"><h3>COMPLETION · PILOT vs CONTROL GROUP, WEEKLY · ILLUSTRATIVE</h3>
+   <div class="wk" id="wk"></div>
+   <div class="leg"><div><span style="background:var(--or)"></span>Pilot branches</div><div><span style="background:#D8DBEC"></span>Control group</div><div style="margin-left:auto;font-weight:700;color:var(--ok)">+2.4 pp · illustrative</div></div>
+   <div style="font-size:10px;color:var(--mid);margin-top:7px;line-height:1.5"><b style="color:var(--ordk)">Illustrative evidence view.</b> No pilot has run. This is the shape of the readout a 90-day pilot would produce. <b>Decision rule: ≥2 points scale · 1 to 2 extend · below 1 point, or a complaint breach, stop.</b></div></div>
+ </div>
+ <div class="bmrow">
+  <div class="bmcard"><h3>BRANCH LEAGUE · SANCTION TO DISBURSEMENT</h3>
+   <table class="bmt"><thead><tr><th>BRANCH</th><th class="r">OPEN FILES</th><th class="r">AT RISK ₹</th><th class="r">MEDIAN DAYS</th><th class="r">COMPLETION 30D</th></tr></thead>
+   <tbody id="league"></tbody></table></div>
+  <div class="bmcard"><h3>NEEDS A DECISION TODAY</h3><div id="needs"></div></div>
+ </div>
+ <div class="bmcard" style="margin-bottom:14px"><h3>✦ WHAT THE MODEL LEARNED THIS MONTH · RETRAINED 1 AUGUST · DRIFT: NONE</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;font-size:10.5px;line-height:1.55">
+   <div><b style="color:var(--or)">A new pattern.</b> A bureau enquiry by another lender within 5 days of our sanction now predicts drop-out 2.1×, it became the second-strongest signal and moved 4 files up the queue this week.</div>
+   <div><b style="color:var(--or)">A correction.</b> Files quiet for 10+ days were over-flagged: a third were simply migrant workers away from home. The model now weighs the customer opening their status page as contact.</div>
+   <div><b style="color:var(--or)">A handoff.</b> Files coded “lost on rate” cluster in two branches and one product. That cluster was passed to the pricing review, chasing it harder was the wrong tool.</div>
+  </div></div>
+</div>
+</div>
+</div><!-- /mod2 -->
+
+<!-- ############### MODULE: PROSPECTS (P-2) ############### -->
+<div id="mod0" style="display:none">
+ <div class="p2wrap">
+  <div class="p2left">
+   <div class="dayhd">
+    <div class="cap">Capacity today: 4 visits</div>
+    <div class="modeswitch">
+     <button id="m2a" onclick="setP2('now')">Today's rule</button>
+     <button id="m2b" class="on" onclick="setP2('rank')">Ranked queue</button>
+    </div>
+   </div>
+   <div style="font-size:10px;color:var(--mid);margin-bottom:10px;line-height:1.5">Ten leads reached this officer overnight. He has time for four. <b>Today</b> he works whichever four arrived first. <b>Ranked</b> he works the four most likely to reach sanction. Same day, same fuel, same four visit slots, different leads in them. Field capacity covers roughly 40% of leads (management estimate).</div>
+   <div id="p2list"></div>
+   <div style="font-size:9.5px;color:var(--mid);margin-top:6px;line-height:1.5;border-top:1px solid var(--bd);padding-top:8px">⬥ Dashed gold leads are the <b>held-back control group</b>, low-scoring leads that still get normal effort, so the improvement can be measured rather than asserted.</div>
+  </div>
+  <div class="p2right">
+   <div class="arith" id="p2ar"></div>
+   <div class="aibox"><div class="k">✦ WHY THIS ORDER · THE MODEL EXPLAINS ITSELF</div><div id="p2why"></div></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+    <div class="pcard"><h3>WHAT THE OFFICER CAN OVERRIDE</h3><div class="bd2" id="p2ov"></div></div>
+    <div class="pcard"><h3>WORKING OFFLINE · THE FIELD IS NOT ALWAYS ONLINE</h3><div class="bd2" id="p2off"></div></div>
+   </div>
+   <div class="blk" id="chanblk">
+    <h3>SOURCING-CHANNEL SCORECARD · WHICH CHANNEL ACTUALLY PRODUCES LOANS</h3>
+    <div class="blkbody"><table class="mreg hatch"><thead><tr><th>CHANNEL</th><th class="r">LEADS</th><th class="r">SANCTIONED</th><th class="r">FUNDED</th><th class="r">COST PER FUNDED LOAN</th><th class="r">90+ AT 12M</th><th>DECISION</th></tr></thead><tbody id="chantb"></tbody></table></div>
+    <div class="blkover">
+     <div class="k2">THIS SCREEN CANNOT RUN TODAY</div>
+     <div class="h2b">Blocked on decision 4: twelve months of lead records with source and outcome</div>
+     <div class="b2">Every lead already carries its source in Salesforce from the moment it arrives. The signal exists; it has simply never been joined to what the loan finally did. One extraction turns this from the largest unsized opportunity in the readout into a sized initiative. <b>Owner: Sales and Data · Week 2.</b> Channel optimisation is sequenced after lead lineage is stable and is not valued in the first pilot.</div>
+     <button onclick="document.getElementById('chanblk').classList.add('show')">Show what the extraction would produce</button>
+    </div>
+   </div>
+  </div>
+  <div class="p2drawer" id="p2drawer"></div>
+ </div>
+</div><!-- /mod0 -->
+
+<!-- ############### MODULE: PRICING (P-1) ############### -->
+<div id="mod1" style="display:none">
+ <div id="p1a">
+  <div class="pgrid">
+   <div class="pcol">
+    <div class="fileh"><div class="nm">Sunita Prajapat</div><div class="id">AAV-JPS-271044 · ready to price · sanctioned amount ₹13,13,000</div></div>
+    <h3>THE FILE</h3>
+    <div style="margin-bottom:12px" id="p1file"></div>
+    <h3>HOW THE GRID GETS TO ITS REFERENCE RATE · CONSTRUCTED ILLUSTRATION</h3>
+    <div class="stack" id="p1stack"></div>
+    <div style="font-size:9.5px;color:var(--mid);margin-top:8px;line-height:1.5">The risk-based pricing grid does not go away. It becomes the floor the recommendation has to respect and the reference every deviation is measured against. <b>Figures on this screen are constructed on Aavas's ₹13.13 lakh average loan; Aavas's own curve requires the offer capture the pilot builds.</b><br><br><b style="color:var(--ordk)">Decision rule at the gate: scale only at ≥10 bps of net retained yield; charge recovery is validated separately at ≥5 bps.</b></div>
+   </div>
+   <div class="pcol">
+    <h3>THE RATE DIAL · MOVE IT AND WATCH WHAT IT COSTS</h3>
+    <div class="dial">
+     <div class="dialtop">
+      <div><div class="bigr" id="p1rate">12.95%</div></div>
+      <div class="bigsub" id="p1sub"></div>
+     </div>
+     <div class="rngwrap">
+      <input type="range" id="p1rng" min="1220" max="1385" step="5" value="1295" oninput="p1Draw()">
+      <div class="rngmk" id="p1mk"></div>
+     </div>
+     <div class="evs" id="p1ev"></div>
+     <svg class="curve" id="p1curve" viewBox="0 0 520 118" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="auth" id="p1auth"></div>
+    <div class="ladder" id="p1lad"></div>
+    <div class="aibox"><div class="k">✦ WHY THE ENGINE RECOMMENDS 12.95%</div><div id="p1why"></div></div>
+   </div>
+   <div class="pcol">
+    <h3>THE SAME LOAN, THREE OFFERS</h3>
+    <table class="offtab"><thead><tr><th>RATE</th><th class="r">WIN</th><th class="r">MARGIN IF WON</th><th class="r">EXPECTED</th></tr></thead><tbody id="p1tab"></tbody></table>
+    <div style="font-size:9.5px;color:var(--mid);margin-top:7px;line-height:1.5">The middle offer wins less often and earns more overall. The engine does not cut price and it does not raise price, it stops spending discount where it does not change the customer's decision.</div>
+    <h3 style="margin-top:14px">WHAT THE CUSTOMER IS TOLD, ON DAY ONE</h3>
+    <div id="p1cust"></div>
+    <h3 style="margin-top:14px">RECORD WHAT HAPPENED</h3>
+    <div class="outc">
+     <button onclick="p1Out('acc')"><b>✓ Accepted</b><span>booked at the offered rate</span></button>
+     <button onclick="p1Out('neg')"><b>Negotiating</b><span>asked for better</span></button>
+     <button class="rf" onclick="p1Out('ref')"><b>✕ Refused</b><span>went elsewhere</span></button>
+    </div>
+    <div class="refbox" id="p1ref">
+     <div class="k">THE ROW THAT DOES NOT EXIST IN AAVAS TODAY</div>
+     <div class="q">Record the offer that was refused</div>
+     <div class="rw"><span style="font-size:10.5px;width:96px">Rate we offered</span><input id="rf_r" style="width:78px" readonly></div>
+     <div class="rw"><span style="font-size:10.5px;width:96px">Rate they named</span><input id="rf_c" style="width:78px" value="12.55%"></div>
+     <div class="rw"><span style="font-size:10.5px;width:96px">Lender</span><select id="rf_l"><option>Aadhar Housing</option><option>Home First</option><option>Shubham Housing</option><option>A local co-operative bank</option><option>Would not say</option></select></div>
+     <button class="sv" onclick="p1Save()">Record the refusal</button>
+     <div class="newrow">Aavas records what was booked. It does not record what was offered and refused. Without that pair there is no way to tell a discount that won the loan from one that was simply given away, and no way to train anything. Capturing it is worth doing whether or not a model is ever built.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div id="p1b" style="display:none">
+  <div class="inbox">
+   <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+    <div><div style="font-size:14px;font-weight:800;color:var(--ordk)">Discount approvals waiting on you</div><div style="font-size:10.5px;color:var(--mid)">Meena Rathore · State Head, Rajasthan South · authority to 2.00% · <span id="apcount">4 decisions waiting</span></div></div>
+    <div class="sp" style="flex:1"></div>
+    <div style="text-align:right"><div style="font-size:20px;font-weight:800;color:var(--ordk)" id="apval">₹0.94 Cr</div><div style="font-size:9.5px;color:var(--mid)">of first-year margin decided in this queue this month</div></div>
+   </div>
+   <div id="apbox"></div>
+  </div>
+ </div>
+</div><!-- /mod1 -->
+
+<!-- ############### MODULE: PLATFORM ############### -->
+<div id="mod3" style="display:none">
+ <div class="plat">
+  <div class="pstrip" id="plstrip"></div>
+  <div class="prow">
+   <div class="pcard"><h3>ONE REGISTRY · TEN ESTIMATION AND GENERATION MODELS PLUS ONE RULES SERVICE · ALL PROPOSED</h3>
+    <table class="mreg"><thead><tr><th>MODEL</th><th>INITIATIVE</th><th>OWNER</th><th>STATE</th><th>CONTROL GROUP</th></tr></thead><tbody id="mregtb"></tbody></table></div>
+   <div>
+    <div class="pcard" style="margin-bottom:14px"><h3>ONE APPROVAL AND OVERRIDE LOG · ACROSS ALL THREE · ILLUSTRATIVE EVENTS</h3><div class="bd2"><div class="feed" id="plfeed"></div></div></div>
+    <div class="pcard"><h3>ONE CONTROL-GROUP FRAMEWORK · NOTHING SCALES ON THE ESTIMATE ALONE</h3><div class="bd2" id="plcg"></div></div>
+   </div>
+  </div>
+  <div class="prow">
+   <div class="pcard"><h3>ONE CASE AND CUSTOMER DATA LAYER · BUILT ONCE, READ BY THREE</h3><div class="bd2"><div class="lay" id="pllay"></div>
+    <div style="font-size:9.5px;color:var(--mid);margin-top:9px;line-height:1.5">Three initiatives, three front ends, one set of entities. This is why the full build is ₹12.5 to 16.8 Cr for three rather than three times over, and why the shared foundation is sequenced alongside the pilots rather than after them.</div></div></div>
+   <div class="pcard"><h3>THE FIVE DECISIONS THAT UNBLOCK THE BUILD</h3><div class="bd2" id="pldec"></div></div>
+  </div>
+ </div>
+</div><!-- /mod3 -->
+
+</div>
+
+<div class="cpanel" id="cpanel">
+ <div class="cph"><b>✦ Aavas Copilot</b><small>answers computed from this branch's book · concept</small><button onclick="toggleCP()">✕</button></div>
+ <div class="cpm" id="cpm">
+  <div class="cb a"><b>Good morning.</b> 40 files are between sanction and disbursement. Ask me anything about the book, or tap a question below.</div>
+ </div>
+ <div class="sugg">
+  <button onclick="cpAsk('What should I do first today?')">What should I do first today?</button>
+  <button onclick="cpAsk('Which files are we losing on rate?')">Losing on rate?</button>
+  <button onclick="cpAsk('Why is Ramesh at risk?')">Why is Ramesh at risk?</button>
+  <button onclick="cpAsk('Draft a WhatsApp for Ramesh')">Draft a WhatsApp</button>
+  <button onclick="cpAsk('What did the agent do overnight?')">Agent overnight?</button>
+  <button onclick="cpAsk('Where are we giving away discount?')">Giving away discount?</button>
+  <button onclick="cpAsk('Which sourcing channel is worth paying for?')">Which channel pays?</button>
+  <button onclick="cpAsk('Why is this one platform and not three?')">One platform, not three?</button>
+ </div>
+ <div class="cpi"><input id="cpin" placeholder="Ask about the book…" onkeydown="if(event.key==='Enter')cpAsk(this.value)"><button onclick="cpAsk($('cpin').value)">Ask</button></div>
+</div>
+
+<div class="cmodal" id="cmodal">
+ <div class="cmbox">
+  <div class="cmh"><div class="pulse"></div><div><b id="cm_nm">Assisted call</b><br><small id="cm_sub">live transcript · AI listens, the credit manager speaks</small></div><button onclick="endCall()">✕</button></div>
+  <div class="cmb" id="cmb"></div>
+  <div class="prop" id="prop">
+   <div class="pt">PROPOSED OUTCOME · DRAFTED FROM THE CALL · YOU CONFIRM</div>
+   <div class="pv"><b id="prop_lbl"></b><button class="cfm" onclick="confirmCall()">Confirm &amp; log</button><button class="chg" onclick="endCall();$('modal').classList.add('on')">Choose different</button></div>
+  </div>
+ </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<!-- outcome modal -->
+<div class="modal" id="modal">
+ <div class="mbox">
+  <h3>Log the outcome</h3>
+  <p>Two taps. The reason you pick becomes the training label the models learn from.</p>
+  <div class="og2">
+   <button onclick="logOut('saved','Document received · file moving again')"><b>✓ Moving again</b><span>document received or block cleared</span></button>
+   <button onclick="logOut('comp','Lost to competitor, on rate')"><b>Competitor · rate</b><span>customer had a better offer</span></button>
+   <button onclick="logOut('amt','Amount shortfall')"><b>Amount gap</b><span>sanctioned below what they wanted</span></button>
+   <button onclick="logOut('later','Call back scheduled')"><b>Call back</b><span>customer asked for time</span></button>
+   <button onclick="logOut('legal','Routed to legal desk')"><b>Internal block</b><span>routed to owning team, no customer call</span></button>
+   <button onclick="logOut('closed','File closed · reason coded')"><b>✕ Close file</b><span>no response after final attempt</span></button>
+  </div>
+ </div>
+</div>
+
+<script>
+/* ---------------- data ---------------- */
+let seed=42; function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+const FN=["Ramesh","Sunita","Mohd Irfan","Lakshmi Devi","Kailash","Pooja","Bhanwar Lal","Santosh","Guddi Devi","Rajendra","Mamta","Om Prakash","Rekha","Dinesh","Kamla","Suresh","Anita","Babulal","Sarita","Mahendra","Nirmala","Prakash","Geeta Devi","Ashok","Manju","Ratan Lal","Seema","Vikram","Chandra","Hansraj","Sushila","Gopal","Radha","Bhagwan","Krishna","Devendra","Meera","Shankar","Phool Chand","Savitri"];
+const LN=["Sharma","Prajapat","Qureshi","Agarwal","Meena","Choudhary","Saini","Gurjar","Jat","Vaishnav","Regar","Kumawat","Bairwa","Khatik","Nagar","Rathore","Solanki","Panwar","Verma","Joshi"];
+const AREA=["Sanganer","Mansarovar","Jagatpura","Vaishali Nagar","Jhotwara","Tonk Road","Pratap Nagar","Malviya Nagar","Sitapura","Amer Road","Bassi","Chomu"];
+const PROD=[["Home Loan",.5],["Loan Against Property",.25],["Home Improvement",.15],["MSME Loan",.1]];
+const RC=[["comp","Competitor offer","Call today · retention range approved"],
+["docs","Document stall","Send upload link · assign field pickup"],
+["legal","Legal query raised","Route to legal desk · no customer call"],
+["amt","Amount expectation gap","Discuss top-up before rate"],
+["silent","Gone quiet","Final attempt · then close and code"],
+["rate","Rate expectation gap","Confirm charges · flag to pricing"]];
+const FILES=[];
+function mkFile(i,fresh){
+ const nm=FN[i%FN.length]+" "+LN[Math.floor(rnd()*LN.length)];
+ const amt=+(6+rnd()*22).toFixed(1);
+ const days=fresh?0:Math.floor(rnd()*20);
+ const rci=Math.floor(rnd()*RC.length);
+ const score=Math.min(.93,Math.max(.08,(days/22)*.5+rnd()*.45+(rci===0?.15:0)));
+ const prod=rnd()<.5?PROD[0][0]:PROD[Math.floor(rnd()*4)][0];
+ return {id:"AAV-JPS-"+(268100+Math.floor(rnd()*1800)),nm,amt,days,prod,
+  area:AREA[Math.floor(rnd()*AREA.length)],
+  seg:rnd()<.68?"Self-employed · assessed income":"Salaried · documented income",
+  ch:rnd()<.45?"Direct · RO":"Connector",
+  rc:RC[rci],score,rate:(12.2+rnd()*2.6).toFixed(2),
+  asked:+(amt*(1+rnd()*.25)).toFixed(1),
+  esign:rnd()<.7,ownc:rnd()<.5,legal:rnd()<.35?"open":"clear",
+  contacted:rnd()<.6,status:"open",outcome:null};
+}
+for(let i=0;i<40;i++) FILES.push(mkFile(i,false));
+FILES[0]=Object.assign(FILES[0],{nm:"Ramesh Chandra Sharma",id:"AAV-JPS-268841",amt:18.4,days:11,rc:RC[0],score:.78,rate:"13.75",asked:22.0,esign:true,ownc:false,legal:"open",prod:"Loan Against Property",seg:"Self-employed · assessed income",area:"Sanganer",ch:"Direct · RO"});
+
+/* ---------------- state ---------------- */
+let sel=FILES[0].id, filt="all", live=true, cSel=FILES[0].id, lang="hi";
+const $=id=>document.getElementById(id);
+
+/* ---------------- helpers ---------------- */
+/* --- what a call can change ------------------------------------------------
+   uplift = estimated chance a permitted contact changes this file's outcome.
+   It is deliberately NOT the drop-off risk: a file can be near-certain to fail
+   and still be unmovable. Ranking on risk alone spends the day on files that
+   were always going to be lost.  (Readout, post-sanction pilot design.)       */
+const UPB={docs:.74,comp:.62,amt:.52,silent:.36,rate:.22,legal:.07};
+function uplift(f){
+ let u=(UPB[f.rc[0]]||.3);
+ u*= f.days<=7?1: f.days<=14?.82:.64;          // the first week is when a case is still movable
+ if(f.contacted) u*=.82;                        // already tried once
+ if(f.ownc&&f.rc[0]==="docs") u*=.45;
+ return Math.max(.03,Math.min(.88,u));
+}
+function evSaved(f){return f.amt*f.score*uplift(f);}   /* ₹ lakh of sanctioned value a call is expected to protect */
+function quad(f){
+ if(f.rc[0]==="legal") return ["ROUTE, DO NOT CALL","q2"];      // the block is on our side
+ const hi=f.score>.42, mv=uplift(f)>.27;
+ return hi&&mv?["PERSUADABLE","q1"]:hi?["LOST REGARDLESS","q2"]:mv?["EASY WIN","q3"]:["COMPLETES ANYWAY","q4"];
+}
+function pri(f){return evSaved(f);}
+function riskCls(s){return s>.6?"hi":(s>.35?"md":"lo");}
+function fmt(n){return "₹"+n.toFixed(1)+" L";}
+function toast(msg,cls){
+ const t=document.createElement("div");t.className="toast "+(cls||"");t.innerHTML=msg;
+ $("toasts").appendChild(t);setTimeout(()=>t.remove(),6000);
+}
+function tick(msg){
+ const now=$("clk").textContent.slice(0,5);
+ $("ticker").innerHTML="<b>"+now+"</b> &nbsp;"+msg+" &nbsp;&nbsp;·&nbsp;&nbsp; "+$("ticker").innerHTML;
+}
+
+/* ---------------- KPI ---------------- */
+function renderKpis(){
+ const open=FILES.filter(f=>f.status==="open");
+ const hi=open.filter(f=>f.score>.6);
+ const atRisk=hi.reduce((a,f)=>a+f.amt,0)/100;
+ const silent=open.filter(f=>f.days>=7&&!f.contacted);
+ const saved=FILES.filter(f=>f.outcome==="saved").length;
+ const k=[[open.length,"sanctioned files open<br>at this branch",""],
+ ["₹"+atRisk.toFixed(1)+" Cr","value at risk in the<br>high-risk band","warn"],
+ [open.filter(f=>quad(f)[1]==="q1"||quad(f)[1]==="q3").length,"files a call could still move<br>persuadable or easy win",""],
+ [silent.length,"past day 7 with no<br>contact recorded","warn"],
+ [saved+6,"files moved again after<br>contact, this week","good"],
+ ["+2.4 pp","illustrative pilot vs control<br>scale threshold is +2.0 pp","good"]];
+ $("kpis").innerHTML=k.map(x=>`<div class="kpi ${x[2]}"><div class="v">${x[0]}</div><div class="l">${x[1]}</div></div>`).join("");
+}
+
+/* ---------------- queue ---------------- */
+function setF(el){document.querySelectorAll(".bar .chip").forEach(c=>c.classList.remove("on"));el.classList.add("on");filt=el.dataset.f;renderRows();}
+function match(f){
+ if(filt==="persuade") return f.status==="open"&&quad(f)[1]==="q1";
+ if(f.status!=="open") return filt==="all";
+ switch(filt){case "comp":return f.rc[0]==="comp"||f.rc[0]==="rate";
+ case "docs":return f.rc[0]==="docs"||!f.ownc;
+ case "legal":return f.legal==="open";
+ case "silent":return f.days>=7&&!f.contacted;
+ case "hival":return f.amt>=15;default:return true;}
+}
+function renderCounts(){
+ const o=FILES.filter(f=>f.status==="open");
+ $("n_all").textContent="("+o.length+")";
+ $("n_comp").textContent="("+o.filter(f=>f.rc[0]==="comp"||f.rc[0]==="rate").length+")";
+ $("n_docs").textContent="("+o.filter(f=>f.rc[0]==="docs"||!f.ownc).length+")";
+ $("n_legal").textContent="("+o.filter(f=>f.legal==="open").length+")";
+ $("n_silent").textContent="("+o.filter(f=>f.days>=7&&!f.contacted).length+")";
+ $("n_persuade").textContent="("+o.filter(f=>quad(f)[1]==="q1").length+")";
+ $("n_hival").textContent="("+o.filter(f=>f.amt>=15).length+")";
+}
+function renderRows(){
+ renderCounts();
+ const q=($("srch").value||"").toLowerCase();
+ const mode=$("sortsel").value;
+ let rows=FILES.filter(f=>match(f)&&(f.nm.toLowerCase().includes(q)||f.id.toLowerCase().includes(q)||f.area.toLowerCase().includes(q)));
+ rows.sort((a,b)=>mode==="value"?b.amt-a.amt:mode==="days"?b.days-a.days:mode==="risk"?b.score-a.score:mode==="save"?uplift(b)-uplift(a):pri(b)-pri(a));
+ $("tb").innerHTML=rows.map((f,i)=>{
+  if(f.status!=="open") return `<tr class="row ${f.id===sel?'sel':''}" onclick="openF('${f.id}')">
+   <td><span class="rank" style="background:#B5B8D6">·</span></td>
+   <td><div class="cust" style="color:var(--mid)">${f.nm}</div><div class="sub">${f.id} · ${f.area}</div></td>
+   <td class="r" style="color:var(--mid)">${fmt(f.amt)}</td><td class="r">${f.days}</td>
+   <td colspan="4" class="done">✓ ${f.outLbl||"Resolved"}</td></tr>`;
+  return `<tr class="row ${f.id===sel?'sel':''} ${f.fresh?'new':''}" onclick="openF('${f.id}')">
+  <td><span class="rank">${i+1}</span></td>
+  <td><div class="cust">${f.nm}</div><div class="sub">${f.id} · ${f.area} · ${f.prod}</div></td>
+  <td class="r"><b>${fmt(f.amt)}</b><div class="sub">${f.ch.split(" · ")[0]}</div></td>
+  <td class="r ${f.days>=7?'stale':''}">${f.days}</td>
+  <td><span class="risk ${riskCls(f.score)}">${f.score>.6?"HIGH":f.score>.35?"MED":"LOW"} ${f.score.toFixed(2)}</span></td>
+  <td><span class="sv ${uplift(f)>.4?'h':uplift(f)>.22?'m':'l'}">${Math.round(uplift(f)*100)}%</span><span class="qd ${quad(f)[1]}">${quad(f)[0]}</span></td>
+  <td class="r"><b>${fmt(evSaved(f))}</b></td>
+  <td><div class="reason">${f.rc[1]}</div><div class="act">${f.rc[2]}</div></td></tr>`;
+ }).join("");
+}
+
+/* ---------------- drawer ---------------- */
+function openF(id){sel=id;renderRows();renderDrawer();}
+function renderDrawer(){
+ const f=FILES.find(x=>x.id===sel); if(!f){$("drawer").innerHTML="";return;}
+ const drv=[["Days since sanction with open items","+0."+Math.floor(f.days*1.6)],
+  [f.rc[0]==="comp"?"Bureau enquiry by another lender":"Pattern match to "+f.rc[1].toLowerCase(),"+0.3"],
+  [f.seg.startsWith("Salaried")?"Salaried, documented income":"Assessed income profile","+0.1"],
+  [f.ch.startsWith("Direct")?"Direct-sourced, historically higher completion":"Connector-sourced","−0.1"]];
+ $("drawer").innerHTML=`
+ <div class="dh"><div class="n">${f.nm}</div><div class="m">${f.id} · sanctioned ${f.days} days ago · ${f.seg}</div>
+ <button class="cbtn" onclick="cSel='${f.id}';setRole(1)">📱 View as this customer</button></div>
+ <div class="dsec"><h4>THE FILE</h4>
+  <div class="kv"><span>Sanctioned</span><span>${fmt(f.amt)} · ${f.prod}</span></div>
+  <div class="kv"><span>Customer asked for</span><span>${fmt(f.asked)}</span></div>
+  <div class="kv"><span>Booked rate</span><span>${f.rate}%</span></div>
+  <div class="kv"><span>Sourcing</span><span>${f.ch}</span></div></div>
+ <div class="dsec"><h4>WHY THIS FILE IS AT RISK</h4>
+  <div class="why"><b>${f.rc[1]}.</b> ${f.rc[0]==="comp"?"Another lender checked this customer's credit record after our sanction, and the requested amount was above what we approved.":f.rc[0]==="docs"?"Repeated reminders with no document movement, the pattern of access, not lost intent.":f.rc[0]==="legal"?"The block is on our side. Calling the customer now adds worry without moving the file.":f.rc[0]==="amt"?"The gap between what was asked and what was approved is often the whole story.":f.rc[0]==="rate"?"Booked above the usual range for this profile, the fix is pricing, not chasing.":"No movement on any item for two weeks."}</div>
+  <div class="drv">${drv.map(d=>"· "+d[0]+", <i>"+d[1]+"</i>").join("<br>")}</div>
+  <div class="cf"><b>✦ WHAT WOULD CHANGE IT</b>: ${cfText(f)}</div></div>
+ <div class="dsec"><h4>WHAT A CALL CAN CHANGE · THIS IS WHAT THE QUEUE RANKS ON</h4>
+  <div class="kv"><span>Chance this file stalls</span><span><b>${(f.score*100).toFixed(0)}%</b></span></div>
+  <div class="kv"><span>Chance a permitted contact changes that</span><span><b style="color:var(--ok)">${(uplift(f)*100).toFixed(0)}%</b></span></div>
+  <div class="kv" style="border-top:1px solid var(--bd);margin-top:4px;padding-top:5px"><span><b>Sanctioned value a call is expected to protect</b></span><span><b>${fmt(evSaved(f))}</b></span></div>
+  <div style="font-size:10px;color:var(--mid);margin-top:6px;line-height:1.5">Quadrant: <b>${quad(f)[0].toLowerCase()}</b>. Risk and persuadability are different questions. Ranking on risk alone spends the day on files that were always going to be lost. <i>Concept framework; the pilot estimates where each file actually sits.</i></div></div>
+ <div class="dsec"><h4>CONDITIONS AND PAPERS</h4>
+  <div class="chk"><span class="dot2 ok"></span>Sanction letter delivered</div>
+  <div class="chk"><span class="dot2 ${f.esign?'ok':'no'}"></span>e-sign ${f.esign?"completed":"pending"}</div>
+  <div class="chk"><span class="dot2 ${f.ownc?'ok':'no'}"></span>Own contribution proof ${f.ownc?"received":"not received · customer holds it · reminder 2 of 6 used"}</div>
+  <div class="chk"><span class="dot2 ${f.legal==='clear'?'ok':'wt'}"></span>Legal ${f.legal==="clear"?"clear":"query open · legal desk owns it · 48h clock running"}</div>
+  <div class="chk"><span class="dot2 ${f.contacted?'ok':'no'}"></span>${f.contacted?"Customer contacted":"No contact recorded"}</div></div>
+ <div class="dsec"><h4>SUGGESTED APPROACH</h4>
+  <div class="script"><div class="lbl">GENERATED FOR THIS FILE · THE CREDIT MANAGER DECIDES</div>
+  ${f.rc[0]==="comp"?"Open by confirming the approved terms in Hindi. The gap is amount, not rate, check whether a top-up against the same collateral resolves it before discussing rate. A competitor is active: same-day call.":f.rc[0]==="legal"?"No customer call today. Route to the legal desk with the query attached and a 48-hour clock. Send the customer a status update instead of a chase call.":f.rc[0]==="docs"?"One document away. Send the upload link by SMS; if unused by evening, book a field pickup. Do not re-explain the terms.":"Confirm the full charge schedule now, before the customer compares elsewhere, and log what you hear."}</div></div>
+ <div class="dsec"><h4>✦ AI-DRAFTED MESSAGE · EDIT AND SEND</h4>
+  <div class="draft">
+   <div class="dt2">
+    <button class="${draftLang==='hi'?'on':''}" onclick="draftLang='hi';renderDrawer()">हिन्दी</button>
+    <button class="${draftLang==='en'?'on':''}" onclick="draftLang='en';renderDrawer()">English</button>
+    <span class="wm">WhatsApp · within contact cap</span>
+   </div>
+   <textarea id="draftbox">${draftMsg(f,draftLang)}</textarea>
+  </div></div>
+ <div class="btns">
+  <button class="btn p" onclick="startCall('${f.id}')">▶ Assisted call</button>
+  <button class="btn s" onclick="sendDraft('${f.id}')">Send message</button>
+  <button class="btn s" onclick="$('modal').classList.add('on')">Log outcome</button>
+  <button class="btn g" onclick="toast('Deferred 24h, returns to tomorrow\\'s queue.')">Defer 24h</button></div>
+ ${f.outcome?`<div class="logged"><b>Outcome recorded.</b> ${f.outLbl}. Written back as a training label.</div>`:""}`;
+}
+function logOut(code,lbl){
+ const f=FILES.find(x=>x.id===sel);
+ $("modal").classList.remove("on");
+ f.outcome=code;f.outLbl=lbl;f.contacted=true;
+ if(code==="saved"){f.ownc=true;f.status="open";toast("<b>"+f.nm+"</b>, moving again. Queue re-ranked.","ok");}
+ else if(code==="closed"){f.status="done";toast("<b>"+f.nm+"</b>, closed, reason coded. The label is what the model learns from.","bad");}
+ else if(code==="comp"){f.status="done";toast("<b>"+f.nm+"</b>, coded: lost on rate. Routed to the pricing review.","bad");}
+ else if(code==="legal"){f.contacted=true;toast("<b>"+f.nm+"</b>, routed to legal desk, 48-hour clock started.","ok");}
+ else toast("<b>"+f.nm+"</b>, outcome recorded.");
+ tick("Outcome coded on "+f.id+" · "+lbl);
+ renderKpis();renderRows();renderDrawer();
+}
+
+/* ---------------- customer view ---------------- */
+const HI={approved:"आपका लोन स्वीकृत हो गया है",
+sub:d=>(d===0?"आज स्वीकृत।":d===1?"कल स्वीकृत।":d+" दिन पहले स्वीकृत।")+" नीचे आपकी पक्की शर्तें हैं, जब तक आप न कहें, इनमें कोई बदलाव नहीं होगा।",
+terms:"आपकी स्वीकृत शर्तें",amount:"लोन राशि",rate:"ब्याज दर",tenure:"अवधि",emi:"मासिक किस्त (EMI)",fee:"प्रोसेसिंग शुल्क",legalf:"लीगल और तकनीकी",
+where:"आपकी फाइल कहाँ है",s1:"स्वीकृत",s1d:"आपकी शर्तें पक्की हो गईं",s2:"समझौते पर हस्ताक्षर",s2d:"ऑनलाइन, शाखा जाने की ज़रूरत नहीं",
+s3:"एक दस्तावेज़ बाकी",s3d:"हमें आपके अपने योगदान का प्रमाण चाहिए। बस यही एक चीज़ बाकी है।",
+s3done:"दस्तावेज़ मिल गया",s3doned:"धन्यवाद! फाइल आगे बढ़ रही है।",
+s4:"संपत्ति के कागज़ों की जाँच",s4d:"हमारे वकील कागज़ देखेंगे, लगभग 2 दिन",
+s5:"पैसा आपके खाते में",s5d:"जाँच पूरी होने के 24 घंटे के भीतर",
+need:"हमें आपसे क्या चाहिए",doc:"अपने योगदान का प्रमाण",
+doch:"बैंक स्टेटमेंट या रसीद जिसमें आपकी जमा राशि दिखे। बस फोटो खींचकर भेज दें, शाखा आने की ज़रूरत नहीं।",
+send:"फोटो खींचकर भेजें",collect:"कोई मुझसे लेने आए",
+sent:"मिल गया! आपकी फाइल आगे बढ़ गई है। अगली जानकारी हम आपको यहीं देंगे।",
+foot:"कोई सवाल? इसी पेज पर जवाब दें या अपनी शाखा को फोन करें। जब तक यह एक काम पूरा नहीं होता, हम आपको किसी और चीज़ के लिए परेशान नहीं करेंगे।",
+voice:"सुनिए",vplay:"संदेश चल रहा है…"};
+const EN={approved:"Your loan is approved",
+sub:d=>(d===0?"Approved today.":d===1?"Approved yesterday.":"Approved "+d+" days ago.")+" Your exact terms are below, nothing changes unless you ask us to change it.",
+terms:"Your approved terms",amount:"Loan amount",rate:"Interest rate",tenure:"Tenure",emi:"Monthly EMI",fee:"Processing fee",legalf:"Legal & technical",
+where:"Where your file is",s1:"Approved",s1d:"your terms are locked",s2:"Agreement signed",s2d:"online, no branch visit needed",
+s3:"One document left",s3d:"We need proof of your own contribution. This is the only thing left.",
+s3done:"Document received",s3doned:"Thank you! Your file is moving.",
+s4:"Property paperwork check",s4d:"our lawyer reviews the papers, about 2 days",
+s5:"Money in your account",s5d:"within 24 hours of the check above",
+need:"What we need from you",doc:"Proof of your own contribution",
+doch:"A bank statement or receipt showing your deposit. Just send a photo, no branch visit needed.",
+send:"Take a photo and send",collect:"Ask someone to collect it",
+sent:"Received! Your file is moving again. We will update you right here.",
+foot:"Questions? Reply on this page or call your branch. We will only contact you about this one item until it is done.",
+voice:"Listen",vplay:"Playing message…"};
+function setLang(l){lang=l;$("lgH").classList.toggle("on",l==="hi");$("lgE").classList.toggle("on",l==="en");renderCust();}
+function voiceNote(){$("L_voice").textContent=(lang==="hi"?HI:EN).vplay;setTimeout(()=>{$("L_voice").textContent=(lang==="hi"?HI:EN).voice;},2600);}
+function emi(amt,rate,yrs){const P=amt*100000,r=rate/1200,n=yrs*12;return Math.round(P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1));}
+function renderCust(){
+ const T=lang==="hi"?HI:EN, f=FILES.find(x=>x.id===cSel)||FILES[0];
+ const dz=f.days;
+ $("csel").innerHTML=FILES.slice(0,12).map(x=>`<option value="${x.id}" ${x.id===cSel?'selected':''}>${x.nm} · ${x.id} · ${fmt(x.amt)}</option>`).join("");
+ const gotDoc=f.ownc;
+ $("pbody").innerHTML=`
+ <div class="win"><div class="t">${T.approved}</div><div class="s">${T.sub(dz)}</div></div>
+ <div class="psec"><h4>${T.terms.toUpperCase()}</h4><div class="terms">
+  <div class="tr2"><span>${T.amount}</span><b>₹${(f.amt*100000).toLocaleString("en-IN")}</b></div>
+  <div class="tr2"><span>${T.rate}</span><b>${f.rate}%</b></div>
+  <div class="tr2"><span>${T.tenure}</span><b>18 ${lang==="hi"?"वर्ष":"years"}</b></div>
+  <div class="tr2"><span>${T.emi}</span><b>₹${emi(f.amt,+f.rate,18).toLocaleString("en-IN")}</b></div>
+  <div class="tr2"><span>${T.fee}</span><b>₹${Math.round(f.amt*100000*.0165).toLocaleString("en-IN")}</b></div>
+  <div class="tr2"><span>${T.legalf}</span><b>₹4,500</b></div></div></div>
+ <div class="psec"><h4>${T.where.toUpperCase()}</h4><div class="steps">
+  <div class="st done"><div class="dt"></div><div class="n">${T.s1}</div><div class="d">${T.s1d}</div></div>
+  <div class="st ${f.esign?'done':'now'}"><div class="dt"></div><div class="n">${T.s2}</div><div class="d">${T.s2d}</div></div>
+  <div class="st ${gotDoc?'done':'now'}"><div class="dt"></div><div class="n">${gotDoc?T.s3done:T.s3}</div><div class="d">${gotDoc?T.s3doned:T.s3d}</div></div>
+  <div class="st todo"><div class="dt"></div><div class="n">${T.s4}</div><div class="d">${T.s4d}</div></div>
+  <div class="st todo"><div class="dt"></div><div class="n">${T.s5}</div><div class="d">${T.s5d}</div></div></div></div>
+ ${gotDoc?`<div class="psec"><div class="upok" style="display:block">✅ ${T.sent}</div></div>`:`
+ <div class="psec"><div class="ask"><div class="k">${T.need.toUpperCase()}</div><div class="q">${T.doc}</div><div class="h">${T.doch}</div>
+  <button class="up" onclick="custUpload('${f.id}')">📷 ${T.send}</button>
+  <button class="alt2">${T.collect}</button>
+  <div class="upok" id="upok">✅ ${T.sent}</div></div></div>`}`;
+ $("L_foot").textContent=T.foot;
+ $("L_voice").textContent=T.voice;
+}
+function custUpload(id){
+ const f=FILES.find(x=>x.id===id);
+ const ask=document.querySelector(".ask"); if(!ask) return;
+ const box=document.createElement("div"); box.className="aic"; box.style.display="block"; ask.appendChild(box);
+ const HIC=["⏳ जाँच हो रही है…","<span class='ck'>✓</span> फोटो साफ है, पढ़ी जा सकती है","<span class='ck'>✓</span> राशि दिख रही है, ₹2,10,000","<span class='ck'>✓</span> तारीख इसी महीने की है","<b style='color:var(--ok)'>स्वीकृत, आपकी फाइल आगे बढ़ गई! ✅</b>"];
+ const ENC=["⏳ Checking your photo…","<span class='ck'>✓</span> Photo is clear and readable","<span class='ck'>✓</span> Amount visible, ₹2,10,000","<span class='ck'>✓</span> Dated this month","<b style='color:var(--ok)'>Accepted, your file is moving! ✅</b>"];
+ const steps=lang==="hi"?HIC:ENC; let i=0;
+ const iv=setInterval(()=>{
+  box.innerHTML=steps.slice(0,++i).join("<br>");
+  if(i>=steps.length){clearInterval(iv);
+   setTimeout(()=>{
+    f.ownc=true;f.score=Math.max(.1,f.score-.3);f.rc=["docs","Document received","Verify and move to legal"];
+    toast("<b>"+f.nm+"</b> uploaded a document, <b>AI checked and accepted it in 4 seconds.</b> No human touched it.","ok");
+    tick("AI document check passed on "+f.id+" · accepted without manual review");
+    renderKpis();renderRows();renderDrawer();renderCust();
+   },700);}
+ },800);
+}
+
+/* ---------------- branch manager ---------------- */
+function renderBM(){
+ const open=FILES.filter(f=>f.status==="open");
+ const atRisk=open.filter(f=>f.score>.6).reduce((a,f)=>a+f.amt,0)/100;
+ $("bmtiles").innerHTML=[
+ [open.length,"files between sanction and disbursement, this branch",""],
+ ["₹"+atRisk.toFixed(1)+" Cr","value in the high-risk band","color:var(--bad)"],
+ ["7.1 days","illustrative cycle after the pilot, from 10.1 today","color:var(--ok)"],
+ ["82.1%","illustrative completion vs 79.7% control · no pilot has run","color:var(--ok)"]]
+ .map(t=>`<div class="bmtile"><div class="v" style="${t[2]}">${t[0]}</div><div class="l">${t[1]}</div></div>`).join("");
+ const rs=[["Competitor, on rate",34,"var(--bad)"],["Document access, not intent",27,"#4A4FA0"],["Amount expectation gap",17,"var(--amb)"],["Legal / internal block",12,"#6F73B8"],["Customer gone quiet",10,"#8B8680"]];
+ $("reasons").innerHTML=rs.map(r=>`<div class="hbar"><div class="lb">${r[0]}</div><div class="tk"><div class="fl" style="width:${r[1]*2.4}%;background:${r[2]}"></div></div><div class="vl">${r[1]}%</div></div>`).join("");
+ const wk=[[62,60],[64,61],[67,62],[70,61],[73,62],[76,63]];
+ $("wk").innerHTML=wk.map((w,i)=>`<div class="wkc"><div class="bars"><div class="b1" style="height:${w[0]}px"></div><div class="b2" style="height:${w[1]}px"></div></div><div class="lb">W${i+1}</div></div>`).join("");
+ const lg=[["Jaipur South · pilot",open.length,atRisk,7.4,"82.1%","var(--ok)"],
+ ["Sanganer · pilot",158,5.1,7.9,"81.4%","var(--ok)"],
+ ["Jodhpur City",171,6.8,10.2,"79.9%",""],["Udaipur",149,5.5,9.8,"80.1%",""],["Ajmer",132,4.9,10.6,"79.2%",""]];
+ $("league").innerHTML=lg.map(r=>`<tr><td><b>${r[0]}</b></td><td class="r">${r[1]}</td><td class="r">₹${r[2].toFixed(1)} Cr</td><td class="r">${r[3]}</td><td class="r" style="font-weight:700;color:${r[5]||'var(--ink)'}">${r[4]}</td></tr>`).join("");
+ const needs=FILES.filter(f=>f.status==="open"&&f.days>=10&&f.score>.6).slice(0,4);
+ $("needs").innerHTML=needs.map(f=>`<div class="hbar" style="cursor:pointer" onclick="sel='${f.id}';setRole(0);openF('${f.id}')"><div class="lb" style="width:190px"><b>${f.nm}</b><br><span style="font-size:9px;color:var(--mid)">${f.id} · day ${f.days}</span></div><div class="tk"><div class="fl" style="width:${f.score*100}%;background:var(--bad)"></div></div><div class="vl">${fmt(f.amt)}</div></div>`).join("")+
+ `<div style="font-size:10px;color:var(--mid);margin-top:6px">Click any file to open it on the credit manager's desk.</div>`;
+}
+
+/* ---------------- roles ---------------- */
+function setRole(r){
+ ROLE=r;
+ [0,1,2].forEach(i=>{$("view"+i).style.display=i===r?"":"none";const b=$("rb"+i);if(b)b.classList.toggle("on",i===r);});
+ if(r===1) renderCust(); if(r===2) renderBM();
+}
+
+/* ---------------- live engine ---------------- */
+function toggleLive(){live=!live;$("lbtn").textContent=live?"pause":"resume";$("ltxt").textContent=live?"LIVE":"PAUSED";$("ldot").style.animationPlayState=live?"running":"paused";$("ldot").style.background=live?"#FF6B61":"#B5B8D6";}
+let evI=0;
+const EVENTS=[
+ ()=>{const f=mkFile(Math.floor(rnd()*40),true);f.fresh=true;FILES.unshift(f);
+   toast("<b>New sanction</b>, "+f.nm+" · "+fmt(f.amt)+" · "+f.area+". Scored and added to the queue.","");
+   tick("New sanction "+f.id+" scored on arrival · "+fmt(f.amt));
+   setTimeout(()=>f.fresh=false,2000);},
+ ()=>{const o=FILES.filter(f=>f.status==="open"&&!f.esign);if(!o.length)return;const f=o[Math.floor(rnd()*o.length)];f.esign=true;
+   toast("<b>"+f.nm.split(" ")[0]+"</b> completed e-sign, "+(2+Math.floor(rnd()*5))+"h after sanction.","ok");},
+ ()=>{const o=FILES.filter(f=>f.status==="open");const f=o[Math.floor(rnd()*o.length)];
+   toast("<b>"+f.nm.split(" ")[0]+"</b> opened their status page ("+(lang==="hi"?"हिन्दी":"Hindi")+"). Earliest read on intent.","");},
+ ()=>{const o=FILES.filter(f=>f.status==="open"&&f.rc[0]!=="comp");if(!o.length)return;const f=o[Math.floor(rnd()*o.length)];
+   f.rc=RC[0];f.score=Math.min(.95,f.score+.25);
+   toast("<b>Bureau alert</b>, another lender checked "+f.nm+"'s record. Risk raised, file moved up the queue.","bad");
+   tick("Bureau enquiry alert on "+f.id+" · queue re-ranked");},
+ ()=>{const o=FILES.filter(f=>f.status==="open"&&!f.ownc);if(!o.length)return;const f=o[Math.floor(rnd()*o.length)];f.ownc=true;f.score=Math.max(.08,f.score-.25);
+   toast("<b>"+f.nm.split(" ")[0]+"</b> uploaded a document from the app, no call was needed.","ok");},
+ ()=>{const o=FILES.filter(f=>f.status==="open"&&f.legal==="open");if(!o.length)return;const f=o[Math.floor(rnd()*o.length)];f.legal="clear";
+   toast("<b>Legal cleared</b> on "+f.id+", completeness check had already cured the query.","ok");},
+ ()=>{toast("<b>✦ Agent</b> sent 2 checklist reminders, both inside the weekly contact cap. No approval needed.","");
+   tick("Agent activity · 2 reminders sent autonomously");}
+];
+setInterval(()=>{
+ const d=new Date(2026,7,4,9,12,4+Math.floor((Date.now()-t0)/1000));
+ $("clk").textContent=d.toTimeString().slice(0,8);
+ const pc=document.getElementById("pclk"); if(pc) pc.textContent=d.toTimeString().slice(0,5);
+},1000);
+const t0=Date.now();
+setInterval(()=>{
+ if(!live) return;
+ EVENTS[evI++%EVENTS.length]();
+ if(evI%2===0){renderKpis();renderRows();}
+ const v=document.querySelectorAll(".kpi .v");if(v.length){const x=v[Math.floor(rnd()*v.length)];x.classList.add("flash");setTimeout(()=>x.classList.remove("flash"),700);}
+},5200);
+
+
+/* ---------------- AI native ---------------- */
+let draftLang="hi";
+function firstN(f){return f.nm.split(" ")[0];}
+function cfText(f){
+ if(!f.ownc) return "if the contribution proof arrives, risk falls "+f.score.toFixed(2)+" → "+Math.max(.08,f.score-.32).toFixed(2)+" and this file leaves today's top ten.";
+ if(f.legal==="open") return "if the legal query clears, risk falls "+f.score.toFixed(2)+" → "+Math.max(.08,f.score-.25).toFixed(2)+", and the block is on our side, not the customer's.";
+ return "a confirmed customer reply today would move risk "+f.score.toFixed(2)+" → "+Math.max(.08,f.score-.2).toFixed(2)+".";
+}
+function draftMsg(f,l){
+ const fn=firstN(f), gap=(f.asked-f.amt).toFixed(1);
+ if(l==="hi"){
+  if(f.rc[0]==="comp"||f.rc[0]==="rate") return "नमस्ते "+fn+" जी 🙏 आपका ₹"+f.amt+" लाख का लोन स्वीकृत है और शर्तें पक्की हैं। हमें पता है आप विकल्प देख रहे हैं, कटौती से पहले एक बार ज़रूर बात करें, आपके लिए बेहतर समाधान संभव है। आज ही इस नंबर पर कॉल करें।, आवास फाइनेंसियर्स";
+  if(f.rc[0]==="docs") return "नमस्ते "+fn+" जी 🙏 आपकी फाइल में बस एक दस्तावेज़ बाकी है, अपने योगदान का प्रमाण। फोटो खींचकर इसी ऐप से भेज दें, शाखा आने की ज़रूरत नहीं। भेजते ही फाइल आगे बढ़ जाएगी।, आवास फाइनेंसियर्स";
+  if(f.rc[0]==="amt") return "नमस्ते "+fn+" जी 🙏 आपका ₹"+f.amt+" लाख का लोन तैयार है। आपको ₹"+f.asked+" लाख चाहिए थे, उसी संपत्ति पर टॉप-अप की संभावना पर आज बात कर सकते हैं।, आवास फाइनेंसियर्स";
+  if(f.rc[0]==="legal") return "नमस्ते "+fn+" जी 🙏 आपकी फाइल सुरक्षित आगे बढ़ रही है, कागज़ों की जाँच चल रही है, लगभग 2 दिन। आपको कुछ नहीं करना है, हम खुद जानकारी देंगे।, आवास फाइनेंसियर्स";
+  return "नमस्ते "+fn+" जी 🙏 आपका ₹"+f.amt+" लाख का लोन स्वीकृत है। कोई भी सवाल हो तो इसी नंबर पर जवाब दें, हम मदद के लिए तैयार हैं।, आवास फाइनेंसियर्स";
+ }
+ if(f.rc[0]==="comp"||f.rc[0]==="rate") return "Namaste "+fn+" ji 🙏 Your ₹"+f.amt+" L loan is approved and your terms are locked. We know you are comparing options, please talk to us once before deciding; a better resolution is possible. Call us today., Aavas Financiers";
+ if(f.rc[0]==="docs") return "Namaste "+fn+" ji 🙏 Just one document is holding your file, proof of your own contribution. Take a photo and send it from this app; no branch visit needed. Your file moves the moment it arrives., Aavas Financiers";
+ if(f.rc[0]==="amt") return "Namaste "+fn+" ji 🙏 Your ₹"+f.amt+" L loan is ready. You had asked for ₹"+f.asked+" L, we can discuss a top-up on the same property today., Aavas Financiers";
+ if(f.rc[0]==="legal") return "Namaste "+fn+" ji 🙏 Your file is moving safely, the property papers are being checked, about 2 days. Nothing is needed from you; we will keep you posted., Aavas Financiers";
+ return "Namaste "+fn+" ji 🙏 Your ₹"+f.amt+" L loan is approved. Reply here with any question, we are ready to help., Aavas Financiers";
+}
+function sendDraft(id){
+ const f=FILES.find(x=>x.id===id); f.contacted=true;
+ toast("<b>WhatsApp sent</b> to "+firstN(f)+" in "+(draftLang==="hi"?"Hindi":"English")+", delivery and reply feed back into the model.","ok");
+ tick("AI-drafted message sent on "+f.id+" · edited by the credit manager before send");
+ renderKpis();renderRows();renderDrawer();
+}
+/* ---- copilot ---- */
+function toggleCP(){$("cpanel").classList.toggle("on");}
+function cpBubble(html,cls){const d=document.createElement("div");d.className="cb "+cls;d.innerHTML=html;$("cpm").appendChild(d);$("cpm").scrollTop=1e6;return d;}
+function cpType(html){
+ const t=document.createElement("div");t.className="typing";t.innerHTML="<span></span><span></span><span></span>";$("cpm").appendChild(t);$("cpm").scrollTop=1e6;
+ setTimeout(()=>{t.remove();
+  const d=cpBubble("","a"); const words=html.split(" "); let i=0;
+  const iv=setInterval(()=>{d.innerHTML=words.slice(0,++i).join(" ");$("cpm").scrollTop=1e6;if(i>=words.length)clearInterval(iv);},26);
+ },650);
+}
+function findFile(q){
+ q=q.toLowerCase();
+ return FILES.find(f=>q.includes(f.nm.split(" ")[0].toLowerCase()))||FILES.find(f=>q.includes(f.id.slice(-4)))||FILES.find(f=>f.id===sel);
+}
+function cpAsk(q){
+ if(!q||!q.trim())return; $("cpin").value="";
+ cpBubble(q,"u");
+ const open=FILES.filter(f=>f.status==="open"), ql=q.toLowerCase();
+ let a;
+ if(ql.includes("rate")||ql.includes("compet")||ql.includes("losing")){
+  const r=open.filter(f=>f.rc[0]==="comp"||f.rc[0]==="rate").sort((x,y)=>y.amt-x.amt);
+  const tot=r.reduce((s2,f)=>s2+f.amt,0);
+  a="<b>"+r.length+" open files</b> are at risk where price is the story, ₹"+(tot/100).toFixed(1)+" Cr together. The three largest: "+r.slice(0,3).map(f=>f.nm+" (₹"+f.amt+" L, day "+f.days+")").join(", ")+". My suggestion: retention calls on the top two today; the rest are coded to the <b>pricing review</b>, not to more calling.";
+ } else if(ql.includes("why")){
+  const f=findFile(q);
+  a="<b>"+f.nm+"</b> is at "+f.score.toFixed(2)+" because: "+(f.rc[0]==="comp"?"another lender checked their credit record after our sanction, ":"")+"the file has waited "+f.days+" days"+(f.ownc?"":" with the contribution proof still missing")+", and they asked for ₹"+f.asked+" L against ₹"+f.amt+" L approved. <span class='m2'>Counterfactual: "+cfText(f)+"</span>";
+ } else if(ql.includes("draft")||ql.includes("whatsapp")||ql.includes("message")){
+  const f=findFile(q); sel=f.id; renderRows(); renderDrawer();
+  a="Done, I've drafted it in Hindi and English and opened <b>"+f.nm+"</b>'s file. The draft is in the drawer on the right: edit anything, then press Send. It references their actual gap (₹"+(f.asked-f.amt).toFixed(1)+" L on amount), not a template.";
+ } else if(ql.includes("silent")||ql.includes("contact")){
+  const sl=open.filter(f=>f.days>=7&&!f.contacted);
+  a="<b>"+sl.length+" files</b> are past day 7 with no recorded contact. I can send the checklist reminder to all of them now, within the weekly contact cap, and flag the "+Math.min(3,sl.length)+" where a human call is worth more: "+sl.slice(0,3).map(f=>firstN(f)+" (₹"+f.amt+" L)").join(", ")+".";
+ } else if(ql.includes("first")||ql.includes("today")||ql.includes("morning")||ql.includes("priorit")){
+  const top=open.sort((x,y)=>pri(y)-pri(x)).slice(0,3);
+  a="<b>Three files matter most this morning.</b> "+top.map((f,i)=>(i+1)+") "+f.nm+", "+f.rc[1].toLowerCase()+", ₹"+f.amt+" L, day "+f.days).join(". ")+". Everything else is carried by the checklist and reminders today, your hours go where a call changes the outcome.";
+ } else if(ql.includes("agent")||ql.includes("overnight")||ql.includes("night")){
+  a="Overnight I sent <b>14 day-zero messages</b>, <b>6 reminders</b> and reissued <b>2 upload links</b>, all within contact caps. <b>3 actions are waiting for your approval</b> in the amber strip above the queue: a retention offer, a field pickup, and one contact-cap override. I never send those without you.";
+ } else if(ql.includes("control")||ql.includes("doing")||ql.includes("week")||ql.includes("performance")){
+  a="The pilot is running <b>+2.4 pp ahead of the control group</b> on 30-day completion. Yesterday's 14 contacts: 6 files moved again, 5 were coded as lost on rate, those route to the pricing review, and that routing is worth more than the calls.";
+ } else {
+  a="I answer from this branch's live book. Try: <i>what should I do first today</i> · <i>which files are we losing on rate</i> · <i>why is Ramesh at risk</i> · <i>draft a WhatsApp for Ramesh</i> · <i>what did the agent do overnight</i>.";
+ }
+ cpType(a);
+}
+/* ---- overnight agent ---- */
+let APPR=[["Retention-range offer, Seema Saini","−25 bps, inside the approved band · needs human sign-off"],
+["Field pickup, Sushila Rathore","tomorrow 11:00, document collection at the customer's shop"],
+["Third reminder, Rajendra Rathore","weekly contact cap reached · needs an override"]];
+function renderAgent(){
+ $("agentband").innerHTML=`<div class="hd"><b>✦ WHILE YOU WERE AWAY · THE AGENT'S NIGHT</b>
+ <span class="st">sent <i>14</i> day-zero messages · <i>6</i> reminders · reissued <i>2</i> upload links · <i>5</i> customers opened their status page, all inside contact caps</span></div>
+ ${APPR.length?`<div class="appr">${APPR.map((a,i)=>`<div class="apc"><div><b>${a[0]}</b><span>${a[1]}</span></div>
+  <button class="ab y" onclick="apprv(${i},1)">Approve</button><button class="ab n" onclick="apprv(${i},0)">Decline</button></div>`).join("")}
+  </div>`:`<div class="appr"><div class="apc" style="border-left-color:var(--ok)"><div><b>Nothing waiting for you.</b><span>the agent acts inside guardrails and escalates the rest</span></div></div></div>`}`;
+}
+function apprv(i,yes){
+ const a=APPR[i]; APPR.splice(i,1);
+ toast(yes?("<b>Approved</b>, "+a[0]+". The agent is executing it now."):("<b>Declined</b>, "+a[0]+". The agent will not retry without you."),yes?"ok":"");
+ tick((yes?"Human approved: ":"Human declined: ")+a[0]);
+ renderAgent();
+}
+/* ---- assisted call ---- */
+let CALL=null;
+function callScript(f){
+ const fn=firstN(f), gap=(f.asked-f.amt).toFixed(1);
+ if(f.rc[0]==="comp"||f.rc[0]==="rate") return {lines:[
+  ["M","Namaste "+fn+" ji, main Aavas se bol raha hoon. Aapka ₹"+f.amt+" lakh ka loan sanction ho chuka hai, terms lock hain."],
+  ["C","Haan ji… par doosri jagah se bhi offer aaya hai. Woh 13.25% keh rahe hain."],
+  ["AI","<b>Objection detected, competitor rate 13.25%.</b> Retention range for this file allows up to −35 bps. But the bigger driver is amount: he asked ₹"+f.asked+" L, we approved ₹"+f.amt+" L. Lead with the top-up, not the rate."],
+  ["M","Rate par baat ho sakti hai, par pehle ek baat: aapko ₹"+f.asked+" lakh chahiye the. Usi property par top-up possible hai. Main aaj hi check karke batata hoon."],
+  ["C","Accha! Agar top-up ho jaye to yahin karna theek rahega. Kal tak pakka batata hoon."],
+  ["AI","<b>Intent: positive.</b> Customer will confirm tomorrow. Proposed outcome drafted below, with the reason code already filled in."]],
+  prop:["later","Call back scheduled, retention range and top-up offered · reason: competitor pressure"]};
+ if(f.rc[0]==="docs") return {lines:[
+  ["M","Namaste "+fn+" ji, aapki file mein bas ek document baki hai, apne yogdaan ka praman."],
+  ["C","Haan pata hai, par branch aane ka time nahi mil raha…"],
+  ["AI","<b>Pattern: access, not intent.</b> Send the upload link now, while on the call, files where the link arrives during the call complete 3× more often."],
+  ["M","Branch aane ki zaroorat nahi hai! Abhi ek link bhej raha hoon, photo kheench kar bhej dijiye, main line par hoon."],
+  ["C","Arre waah… ho gaya, bhej diya!"],
+  ["AI","<b>Document received during the call.</b> Checklist updated. Proposed outcome below."]],
+  prop:["saved","Document received on the call, file moving again"]};
+ return {lines:[
+  ["M","Namaste "+fn+" ji, aapka ₹"+f.amt+" lakh ka loan taiyaar hai."],
+  ["C","Haan ji, par humne to ₹"+f.asked+" lakh maange the…"],
+  ["AI","<b>Amount gap ₹"+gap+" L is the whole story.</b> Same-collateral top-up is available for this profile. Do not discuss rate."],
+  ["M","Samajh gaya. Usi property par top-up ki guњjaish hai, main process aaj shuru karta hoon, aap kahin aur mat jaiye."],
+  ["C","Theek hai, aap dekhiye, main intezaar karta hoon."],
+  ["AI","<b>Intent: holding.</b> Proposed outcome below, top-up under discussion, file stays open."]],
+  prop:["amt","Amount shortfall, top-up under discussion"]};
+}
+function startCall(id){
+ const f=FILES.find(x=>x.id===id); CALL={f,sc:callScript(f)};
+ $("cm_nm").textContent="Assisted call, "+f.nm;
+ $("cm_sub").textContent=f.id+" · AI listens and suggests · the credit manager speaks";
+ $("cmb").innerHTML=""; $("prop").classList.remove("on");
+ $("cmodal").classList.add("on");
+ let i=0;
+ CALL.iv=setInterval(()=>{
+  if(i>=CALL.sc.lines.length){clearInterval(CALL.iv);
+   $("prop_lbl").textContent=CALL.sc.prop[1];
+   $("prop").classList.add("on");return;}
+  const [w,txt]=CALL.sc.lines[i++];
+  const d=document.createElement("div");
+  if(w==="AI"){d.className="aich";d.innerHTML="✦ "+txt;}
+  else{d.className="tl "+w;d.innerHTML="<div class='w'>"+(w==="M"?"CREDIT MANAGER":"CUSTOMER")+"</div>"+txt;}
+  $("cmb").appendChild(d);$("cmb").scrollTop=1e6;
+ },1900);
+}
+function endCall(){if(CALL&&CALL.iv)clearInterval(CALL.iv);$("cmodal").classList.remove("on");}
+function confirmCall(){
+ const [code,lbl]=CALL.sc.prop; sel=CALL.f.id; endCall();
+ logOut(code,lbl);
+ toast("<b>Reason code written by the call itself</b>, the credit manager only confirmed it. This is what feeds the models.","ok");
+}
+
+
+/* ================================================================
+   PLATFORM SHELL: module switching
+   ================================================================ */
+let MOD=2, p1role=0;
+const MODMETA=[
+ {t:"Field Lead Prioritisation",s:"rank the leads the field force works each day, inside unchanged capacity, territory and credit policy",
+  rib:"P-2 · FIELD LEAD PRIORITISATION · PROPOSED 90-DAY PILOT",
+  ready:["wait","Needs <b>decision 4</b>: twelve months of lead records with source and outcome. Sales and Data, week 2."],roles:[]},
+ {t:"Dynamic Yield and Pricing",s:"recommend a rate range inside policy, govern who may discount, and confirm charges on day one",
+  rib:"P-1 · DYNAMIC YIELD AND PRICING · PROPOSED 90-DAY PILOT",
+  ready:["wait","Needs <b>decision 3</b>: offer history, discount records and fee-deviation data. Pricing and Finance, week 2."],
+  roles:["Relationship Officer","Approver"]},
+ {t:"Post-Sanction Drop-Off Prediction",s:"predict which sanctioned files will stall, and rank them by what a call can actually change",
+  rib:"P-3 · POST-SANCTION DROP-OFF PREDICTION · PROPOSED 90-DAY PILOT",
+  ready:["wait","Needs <b>decision 5</b>: the linked case record, reason codes and randomisation design. Business, Operations and Data, week 3."],
+  roles:["Credit Manager","Customer","Branch Manager"]},
+ {t:"Shared Foundation",s:"what gets built once and used by all three, and what each pilot has to create before a model can run",
+  rib:"THE SHARED FOUNDATION · BUILT ONCE, NOT THREE TIMES",
+  ready:["wait","Pilot phase and data foundations are <b>decision 1</b>: ₹2.0 to 3.0 Cr. Chief Executive and executive committee, week 1."],roles:[]}
+];
+function setMod(m){
+ MOD=m;
+ [0,1,2,3].forEach(i=>{const el=$("mod"+i); if(el) el.style.display=i===m?"":"none"; $("mb"+i).classList.toggle("on",i===m);});
+ const M=MODMETA[m];
+ $("sb_t").textContent=M.t; $("sb_s").textContent=M.s; $("ribmid").textContent=M.rib;
+ $("ready").className="ready "+M.ready[0];
+ $("ready").innerHTML=(M.ready[0]==="go"?"● ":"◑ ")+M.ready[1];
+ const rb=$("rolebar");
+ if(!M.roles.length){rb.style.display="none";}
+ else{rb.style.display="";rb.innerHTML=M.roles.map((r,i)=>'<button id="rb'+i+'" class="'+((m===2?ROLE:p1role)===i?"on":"")+'" onclick="'+(m===2?"setRole":"setP1role")+'('+i+')">'+r+'</button>').join("");}
+ if(m===0) p2Render();
+ if(m===1){p1Draw();p1Approvals();}
+ if(m===3) plRender();
+}
+let ROLE=0;
+function setP1role(r){p1role=r;$("p1a").style.display=r===0?"":"none";$("p1b").style.display=r===1?"":"none";
+ [0,1].forEach(i=>{const b=$("rb"+i); if(b)b.classList.toggle("on",i===r);});}
+
+/* ================================================================
+   P-1 · PRICING
+   ================================================================ */
+const GRIDREF=13.85, LOANAMT=1313000, TENOR=216;
+const P1FILE=[["Product","Self-construction · semi-urban"],["Loan amount","₹13,13,000"],["Tenure","18 years"],
+ ["Bureau score","728"],["Income","Assessed, informal, no salary slip"],["Property category","B"],
+ ["Branch","Sanganer · Jaipur South"],["Local competition","High, 3 lenders active in this pincode"],["Loan to value","71%"]];
+const P1STACK=[["Prime lending rate, the base","11.75",""],["Product: self-construction","+2.10","vup"],
+ ["Bureau score 728, above our threshold","−0.55","vdn"],["Income assessed, not documented","+1.50","vup"],
+ ["Property category B","+0.60","vup"],["Local competition, 3 lenders active","−1.55","vdn"]];
+const AUTH=[[1.00,"Branch Manager","b0","This sits inside the branch manager's own authority. It can be decided here, today, without leaving the branch."],
+ [2.00,"State Head","b1","This crosses the branch limit. It routes to the state head, roughly a day, and the file waits."],
+ [3.00,"National Head","b2","This crosses the state limit and routes to national. Two to three days, and the customer is waiting throughout."],
+ [4.00,"Head Office","b2","Head office authority. Rarely used, and slow enough that the loan is usually decided elsewhere first."],
+ [99,"CxO","b2","Beyond the published ladder. Requires a named executive."]];
+function winP(r){const L=1.046-2.066*(r-12.95);return 1/(1+Math.exp(-L));}
+function marginL(r){return 2.03+0.8857*(r-12.95);}
+function evL(r){return winP(r)*marginL(r);}
+function emiP1(r){const i=r/1200,f=Math.pow(1+i,TENOR);return LOANAMT*i*f/(f-1);}
+function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN");}
+function p1Boot(){
+ $("p1file").innerHTML=P1FILE.map(f=>'<div class="fr"><span>'+f[0]+'</span><b>'+f[1]+'</b></div>').join("");
+ let tot=0;
+ $("p1stack").innerHTML='<div class="sh">RISK-BASED PRICING GRID · REFERENCE RATE</div>'+
+  P1STACK.map(r=>{tot+=parseFloat(r[1].replace("−","-"));return '<div class="sr"><span class="lb">'+r[0]+'</span><span class="vl '+r[2]+'">'+r[1]+'</span></div>';}).join("")+
+  '<div class="sr tot"><span class="lb">Grid reference rate for this file</span><span class="vl">'+GRIDREF.toFixed(2)+'</span></div>';
+ $("p1tab").innerHTML=[[12.60,86,1.72,1.48],[12.95,74,2.03,1.50],[13.30,58,2.34,1.36]].map(o=>
+  '<tr class="'+(o[0]===12.95?"hi":"")+'"><td>'+o[0].toFixed(2)+'%</td><td class="r">'+o[1]+'%</td><td class="r">₹'+o[2].toFixed(2)+' L</td><td class="r">₹'+o[3].toFixed(2)+' L</td></tr>').join("");
+ $("p1mk").innerHTML=[[12.20,"floor",0,0],[12.85,"branch authority ends",0,1],[12.95,"recommended",1,0],[13.85,"grid reference",0,0]].map(m=>{
+  const pc=(m[0]-12.20)/(13.85-12.20)*100;
+  return '<i class="'+(m[2]?"rec hi2 ":"")+(m[3]?"lo2":"")+'" style="left:'+pc+'%"><b>'+m[0].toFixed(2)+'%</b>'+m[1]+'</i>';}).join("");
+ $("p1why").innerHTML="Comparable files, bureau above 700, assessed income, category B property, three lenders in the pincode, accepted <b>12.95%</b> in about three quarters of cases. Below that point each extra 5 basis points of discount buys roughly 1.5 points of win rate and gives up more margin than it wins back.<br><br>Expected value is almost flat between <b>12.85%</b> and <b>13.00%</b>. The engine takes the higher rate inside that band, because it earns the same and stays within the branch manager's own authority, so the file does not wait for an approval it does not need.";
+ p1Draw();p1Approvals();
+}
+function p1Draw(){
+ const r=$("p1rng").value/100, w=winP(r), m=marginL(r), ev=evL(r), disc=GRIDREF-r;
+ $("p1rate").textContent=r.toFixed(2)+"%";
+ const gap=Math.abs(r-12.95);
+ $("p1sub").innerHTML=(gap<0.03?"<b style='color:#1F7A6B'>The engine's recommendation</b>":
+   r<12.95?"<b style='color:#ED1C24'>"+Math.round((12.95-r)*100)+" bps below the recommendation</b>":"<b style='color:#C9781E'>"+Math.round((r-12.95)*100)+" bps above the recommendation</b>")+
+  "<br>Grid reference "+GRIDREF.toFixed(2)+"% · discount "+(disc*100).toFixed(0)+" bps<br>Monthly EMI "+inr(emiP1(r));
+ const best=evL(12.95);
+ $("p1ev").innerHTML=
+  '<div class="ev"><div class="v">'+Math.round(w*100)+'%</div><div class="l">chance we win this file at this rate</div></div>'+
+  '<div class="ev"><div class="v">₹'+m.toFixed(2)+'L</div><div class="l">margin over the life of the loan, if won</div></div>'+
+  '<div class="ev '+(ev>=best-0.005?"best":"")+'"><div class="v">₹'+ev.toFixed(2)+'L</div><div class="l">expected value, the number the engine maximises</div></div>';
+ let ti=0; for(let i=0;i<AUTH.length;i++){if(disc<=AUTH[i][0]+1e-9){ti=i;break;}}
+ const A=AUTH[ti];
+ $("p1auth").className="auth "+A[2];
+ $("p1auth").innerHTML='<div class="h">'+(ti===0?"✓ ":"↗ ")+'Approval needed: '+A[1]+'</div>'+A[3]+
+   '<div style="margin-top:6px;font-size:10px;color:var(--mid)">Every recommendation, every override and the reason for it is written against the file. Pricing authority does not move, the record of it is what is new. <i>Ladder as described by management; exact thresholds confirmed at week-one scoping.</i></div>';
+ $("p1lad").innerHTML=AUTH.map((a,i)=>'<div class="'+(i===ti?"on":"")+'"><b>'+(a[0]===99?">4%":"≤"+a[0].toFixed(2)+"%")+'</b>'+a[1]+'</div>').join("");
+ /* curve */
+ const W=520,H=118,lo=12.20,hi=13.85,y0=0.82,y1=1.58;
+ const X=v=>(v-lo)/(hi-lo)*W, Y=v=>H-8-(v-y0)/(y1-y0)*(H-22);
+ let d=""; for(let v=lo;v<=hi+1e-9;v+=0.01){d+=(d?"L":"M")+X(v).toFixed(1)+","+Y(evL(v)).toFixed(1);}
+ $("p1curve").innerHTML=
+  '<path d="'+d+'" fill="none" stroke="#2E3192" stroke-width="2"/>'+
+  '<line x1="'+X(12.85)+'" y1="4" x2="'+X(12.85)+'" y2="'+(H-8)+'" stroke="#C9781E" stroke-width="1" stroke-dasharray="3 3"/>'+
+  '<text x="'+(X(12.85)+4)+'" y="14" font-size="9" fill="#C9781E" font-family="Arial">branch authority ends</text>'+
+  '<circle cx="'+X(r)+'" cy="'+Y(ev)+'" r="5" fill="#ED1C24"/>'+
+  '<text x="8" y="'+(H-2)+'" font-size="9" fill="#6E6E6E" font-family="Arial">12.20%</text>'+
+  '<text x="'+(W-40)+'" y="'+(H-2)+'" font-size="9" fill="#6E6E6E" font-family="Arial">13.85%</text>'+
+  '<text x="8" y="12" font-size="9" fill="#6E6E6E" font-family="Arial">expected value per file</text>';
+ /* customer day-one explanation */
+ $("p1cust").innerHTML='<div style="border:1px solid var(--bd);border-radius:8px;overflow:hidden">'+
+  '<div style="background:var(--or);color:#fff;padding:7px 11px;font-size:10.5px"><b>आवास होम लोन</b> · आपकी मंज़ूरी की जानकारी</div>'+
+  '<div style="padding:10px 12px;font-size:11px;line-height:1.6">'+
+  '<div class="fr"><span>ब्याज दर</span><b>'+r.toFixed(2)+'%</b></div>'+
+  '<div class="fr"><span>मासिक किस्त (EMI)</span><b>'+inr(emiP1(r))+'</b></div>'+
+  '<div class="fr"><span>प्रोसेसिंग फ़ीस</span><b>₹21,665</b></div>'+
+  '<div class="fr"><span>कानूनी और तकनीकी शुल्क</span><b>₹4,500</b></div>'+
+  '<div style="margin-top:8px;font-size:10px;color:var(--mid)">इसके अलावा कोई शुल्क नहीं है। यह जानकारी मंज़ूरी वाले दिन ही भेजी जाती है।</div></div></div>'+
+  '<div style="font-size:9.5px;color:var(--mid);margin-top:6px;line-height:1.5">Charges explained late produce questions, reopened terms and avoidable follow-up after sanction. This is generated on the day of sanction, in the language the customer chose, and their reply is recorded against the offer that produced it.</div>';
+}
+function p1Out(k){
+ const r=($("p1rng").value/100).toFixed(2)+"%";
+ if(k==="ref"){$("rf_r").value=r;$("p1ref").classList.add("on");return;}
+ $("p1ref").classList.remove("on");
+ if(k==="acc"){toast("<b>Booked at "+r+"</b>, accepted rate, win/loss and realised risk are now linked back to the offer that produced them.","ok");
+  tick("Offer accepted at "+r+" · linked to recommendation and approver");}
+ else{toast("<b>Negotiation open at "+r+"</b>, the engine will re-score once the customer names a number.","");}
+}
+function p1Save(){
+ const r=$("rf_r").value,c=$("rf_c").value,l=$("rf_l").value;
+ $("p1ref").classList.remove("on");
+ toast("<b>Refusal recorded</b>, offered "+r+", customer named "+c+" at "+l+". This is the row Aavas does not have today.","bad");
+ tick("Refused offer captured · "+r+" vs "+c+" · "+l+" · 48th this week in the pilot branches");
+}
+/* --- approver inbox --- */
+const APPRQ=[
+ {nm:"Kailash Meena",id:"AAV-JPS-270918",br:"Sanganer",off:"Dinesh Saini",grid:14.10,prop:12.85,amt:"₹11.4 L",out:true,
+  why:"Comparable files were approved at this level 22 times in the last 90 days. The engine estimates <b>14 of them would have been won at 13.35%</b>. Expected value at 13.35% is ₹0.19 L higher on this file. This officer's discounted files convert at 58% against a branch average of 71%."},
+{nm:"Guddi Devi Regar",id:"AAV-JPS-270903",br:"Bassi",off:"Santosh Nagar",grid:14.20,prop:13.35,amt:"₹7.8 L",out:false,misrouted:true,
+  why:"85 bps, this sits <b>inside the branch manager's own authority</b>. Routing it up adds a day to the file without changing the answer. The guardrail flags it back down rather than queueing it here."},
+ {nm:"Om Prakash Bairwa",id:"AAV-JPS-270884",br:"Malviya Nagar",off:"Rekha Solanki",grid:13.95,prop:12.35,amt:"₹28.5 L",out:false,
+  why:"A competitor quote is <b>recorded on this file</b>, Home First at 12.40%. That pairing is new: until now a refused offer left no trace. The engine recommends <b>12.70%</b>, which still beats the quote and holds 35 bps more margin on a file of this size."},
+ {nm:"Mamta Kumawat",id:"AAV-JPS-270941",br:"Jhotwara",off:"Bhanwar Lal Jat",grid:14.00,prop:12.90,amt:"₹9.2 L",out:true,
+  why:"Bureau 781, documented income, category A property. The engine puts the chance of winning this file <b>at the grid rate</b> at 88%. The discount buys about 4 points of win rate and gives up ₹0.31 L of margin, this is the pattern the whole initiative is about."}];
+function p1Approvals(){
+ const live=APPRQ.filter(a=>!a.done);
+ $("apval").textContent="₹"+(0.94*live.length/4).toFixed(2)+" Cr";
+ $("apcount").textContent=live.length+(live.length===1?" decision":" decisions")+" waiting";
+ $("apbox").innerHTML=APPRQ.map((a,i)=>{const d=(a.grid-a.prop);
+  if(a.done) return '<div class="apq resolved"><div><div class="t1">'+a.nm+'</div><div class="t2">'+a.id+' · '+a.br+'</div></div>'+
+   '<div class="rsv">✓ Decision recorded<span>'+a.done+' · logged against the file with a reason</span></div></div>';
+  const tier=d<=1?"Branch Manager":d<=2?"State Head":"National Head";
+  return '<div class="apq '+(a.out?"out":"")+(a.misrouted?" mis":"")+'">'+
+  '<div><div class="t1">'+a.nm+(a.out?'<span class="flagp">OUTSIDE NORMAL</span>':'')+(a.misrouted?'<span class="flagm">MISROUTED · BELOW STATE AUTHORITY</span>':'')+'</div>'+
+  '<div class="t2">'+a.id+' · '+a.br+' · raised by '+a.off+' · '+a.amt+'</div>'+
+  '<div class="ev2"><div><b>'+a.grid.toFixed(2)+'%</b><span>grid reference</span></div>'+
+  '<div><b style="color:#ED1C24">'+a.prop.toFixed(2)+'%</b><span>proposed</span></div>'+
+  '<div><b>'+Math.round(d*100)+' bps</b><span>discount asked</span></div>'+
+  '<div><b>'+tier+'</b><span>authority required</span></div></div>'+
+  '<div class="apwhy"><b>✦ What the engine sees.</b> '+a.why+'</div></div>'+
+  '<div class="apbtn">'+(a.misrouted?'<button class="ok" onclick="apDone('+i+',\'sent back to the branch manager\')">Send back to branch</button>':'')+'<button class="'+(a.misrouted?'':'ok')+'" onclick="apDone('+i+',\'approved as proposed\')">Approve '+a.prop.toFixed(2)+'%</button>'+
+  '<button class="rd" onclick="apDone('+i+',\'reduced to the engine\\\'s recommendation\')">Approve at engine rate</button>'+
+  '<button onclick="apDone('+i+',\'declined, held at grid\')">Hold at grid</button>'+
+  '<button onclick="apDone('+i+',\'escalated\')">Escalate</button></div></div>';}).join("");
+}
+function apDone(i,what){
+ const a=APPRQ[i]; a.done=what;
+ toast("<b>"+a.nm.split(" ")[0]+", "+what+".</b> Decision, reason and approver written against the file. It leaves the queue.","ok");
+ tick("Discount decision on "+a.id+" · "+what+" · Meena Rathore");
+ p1Approvals();
+}
+
+/* ================================================================
+   P-2 · FIELD PROPENSITY
+   ================================================================ */
+let p2mode="rank";
+let selL=0;
+let FORCED=[];
+const OFFICERS=["Officer 2 · Sanganer","Officer 5 · Bassi","Officer 7 · Jhotwara"];
+const LEADS=[
+ {sc:65,nm:"Hansraj Gurjar",ar:"Sanganer",src:"In-house sales app",amt:"₹16.5 L",pr:"Purchase",km:3.2,arr:7,
+  rz:[["This pincode converts at 51% against a 38% branch average","pos"],["Own-contribution proof already uploaded at lead stage","pos"],["Referred by an existing borrower","pos"]]},
+ {sc:58,nm:"Savitri Meena",ar:"Jagatpura",src:"Referral",amt:"₹12.8 L",pr:"Self-construction",km:5.8,arr:9,
+  rz:[["Same product and ticket size as 4 files this branch sanctioned last month","pos"],["Documented income","pos"],["First contact was 2 days ago and she called back","pos"]]},
+ {sc:52,nm:"Bhagwan Sahay Jat",ar:"Bassi",src:"Website",amt:"₹9.4 L",pr:"Purchase",km:18.4,arr:3,
+  rz:[["Complete application at first touch","pos"],["18 km, half a morning of travel","neg"]]},
+ {sc:45,nm:"Phool Chand Regar",ar:"Mansarovar",src:"In-house sales app",amt:"₹21.0 L",pr:"Purchase",km:4.1,arr:6,
+  rz:[["Ticket size above branch average, worth more if it converts","pos"],["No property identified yet","neg"]]},
+ {sc:40,nm:"Krishna Kumawat",ar:"Tonk Road",src:"Partner · DSA",amt:"₹11.2 L",pr:"Improvement",km:7.6,arr:1,
+  rz:[["Partner channel converts at 29% here","neg"],["Enquiry is 9 days old with no response to two calls","neg"]]},
+ {sc:34,nm:"Devendra Saini",ar:"Chomu",src:"Website",amt:"₹8.6 L",pr:"Purchase",km:26.0,arr:4,
+  rz:[["26 km, a full half day for one visit","neg"],["Income type not yet stated","neg"]]},
+ {sc:30,nm:"Meera Khatik",ar:"Pratap Nagar",src:"Walk-in",amt:"₹6.9 L",pr:"Improvement",km:2.4,arr:8,
+  rz:[["Small ticket, close by, cheap to work","pos"],["Two earlier enquiries from this household did not proceed","neg"]]},
+ {sc:25,nm:"Shankar Lal Bairwa",ar:"Amer Road",src:"External agent",amt:"₹10.1 L",pr:"Purchase",km:14.2,arr:2,ctrl:true,
+  rz:[["Agent-sourced files here convert at 22%","neg"],["The same file is being shopped to two other lenders","neg"]]},
+ {sc:20,nm:"Radha Vaishnav",ar:"Sitapura",src:"Partner · DSA",amt:"₹7.4 L",pr:"Purchase",km:11.0,arr:10,ctrl:true,
+  rz:[["Bureau thin, no credit history to read","neg"],["Property in an unapproved layout","neg"]]},
+ {sc:14,nm:"Gopal Choudhary",ar:"Jhotwara",src:"External agent",amt:"₹5.2 L",pr:"Improvement",km:9.3,arr:5,
+  rz:[["Below our minimum ticket for this product","neg"],["No contact achieved in four attempts","neg"]]}];
+const CHAN=[
+ ["In-house sales app",4820,2140,1780,9400,"1.1%","Increase allocation","pos"],
+ ["Referral",1960,980,870,4300,"0.9%","Build a proper programme","pos"],
+ ["Walk-in",2140,760,620,6800,"1.4%","Hold","" ],
+ ["Website",3210,1190,940,11200,"1.3%","Hold","" ],
+ ["Partner · DSA",6940,2010,1420,24800,"1.9%","Renegotiate the fee","neg"],
+ ["External agent",5180,1340,810,31400,"2.8%","Reprice or exit","neg"]];
+function p2Sel(){
+ const base = p2mode==="rank" ? LEADS.slice().sort((a,b)=>b.sc-a.sc) : LEADS.slice().sort((a,b)=>a.arr-b.arr);
+ const sel = base.slice(0,4);
+ FORCED.forEach(i=>{const l=LEADS[i]; if(sel.indexOf(l)<0){ sel.sort((a,b)=>a.sc-b.sc); sel.shift(); sel.push(l); }});
+ return sel;
+}
+function setP2(m){p2mode=m;$("m2a").classList.toggle("on",m==="now");$("m2b").classList.toggle("on",m==="rank");p2Render();}
+function p2Force(i){
+ const r=$("ovreason"); if(r&&!r.value){toast("Pick a reason first. An override with no reason teaches the model nothing.","bad");return;}
+ if(FORCED.indexOf(i)<0) FORCED.push(i);
+ const dropped=p2Render();
+ toast("<b>"+LEADS[i].nm+"</b> moved into today, reason: <i>"+(r?r.options[r.selectedIndex].text:"manager judgement")+"</i>. "+(dropped?"<b>"+dropped+"</b> comes out of the day, because capacity did not change.":""),"");
+ tick("Manager override · "+LEADS[i].nm+" into today · "+(r?r.value:"judgement")+" · logged as training data");
+}
+function p2Clear(){FORCED=[];p2Render();toast("Override cleared. The day returns to the ranked order.","");}
+function p2Render(){
+ const sel=p2Sel(), ids=sel.map(l=>l.nm);
+ const order = p2mode==="rank" ? LEADS.slice().sort((a,b)=>b.sc-a.sc) : LEADS.slice().sort((a,b)=>a.arr-b.arr);
+ $("p2list").innerHTML=order.map((l,i)=>{
+  const on=ids.indexOf(l.nm)>=0, li=LEADS.indexOf(l);
+  return '<div class="lead '+(on?"pick":"")+' '+(l.sc<35?"lo":"")+' '+(l.ctrl?"ctrl":"")+' '+(li===selL?"selL":"")+'" onclick="p2Open('+li+')">'+
+  (l.ctrl?'<div class="ctrlpill">CONTROL</div>':'<div class="ord">'+(p2mode==="rank"?"rank "+(i+1):"arrived "+l.arr)+'</div>')+
+  '<div class="lh"><div class="sc">'+l.sc+'</div><div><div class="nm2">'+l.nm+(on?' <span style="color:#1F7A6B;font-size:10px">· working today</span>':'')+'</div>'+
+  '<div class="mt2">'+l.ar+' · '+l.km+' km · '+l.amt+' · '+l.pr+' · '+l.src+(l.owner?' · <b style=\"color:#8A6216\">reassigned to '+l.owner+'</b>':'')+'</div></div></div>'+
+  '<div class="rz">'+l.rz.map(r=>'<span class="'+r[1]+'">'+r[0]+'</span>').join("")+'</div>'+(l.out?'<div class="obadge">✓ '+l.out+'</div>':'')+'</div>';}).join("");
+ p2Drawer();
+ const avg=a=>a.reduce((x,y)=>x+y.sc,0)/a.length;
+ const rk=avg(LEADS.slice().sort((a,b)=>b.sc-a.sc).slice(0,4));
+ const cur=avg(sel);
+ const all=avg(LEADS);
+ $("p2ar").innerHTML=
+  '<div style="font-size:9.5px;letter-spacing:.9px;color:var(--mid);font-weight:700;margin-bottom:7px">TEN LEADS ARRIVE. THE OFFICER HAS TIME FOR FOUR.</div>'+
+  '<div class="row2"><span class="lb2"><b>Today</b>, any four of the ten, in the order they arrived</span><span class="n1">'+all.toFixed(1)+'%</span><span class="n1">'+(all*4/100).toFixed(2)+'</span></div>'+
+  '<div class="row2 win"><span class="lb2"><b>Ranked</b>, the top four by score: 65, 58, 52, 45</span><span class="n1">'+rk.toFixed(1)+'%</span><span class="n1">'+(rk*4/100).toFixed(2)+'</span></div>'+
+  (FORCED.length?'<div class="row2" style="color:var(--amb)"><span class="lb2"><b>After your override</b>, the four actually going out today</span><span class="n1">'+cur.toFixed(1)+'%</span><span class="n1">'+(cur*4/100).toFixed(2)+'</span></div>':'')+
+  '<div style="display:flex;gap:14px;font-size:9px;color:var(--mid);margin-top:4px"><span style="flex:1"></span><span style="width:62px;text-align:right">AVG CHANCE</span><span style="width:62px;text-align:right">SANCTIONS</span></div>'+
+  '<div class="gain">Same four visit slots, same fuel, same day: <b>about two thirds of an extra sanction per officer per day</b>, from which leads fill them. The four going out right now average <b>'+cur.toFixed(1)+'%</b>. Scores are constructed and average to Aavas\'s FY26 application-to-sanction rate of <b>38.34%</b>. <i>Scale at ≥1.5 points measured against control; 0.75 to 1.5 extend or revise; below 0.75, stop.</i></div>';
+ $("p2why").innerHTML="The model uses <b>only what is known before anyone spends a day on the lead</b>, source, geography, product, amount sought, consented bureau data and how this branch and this officer have converted similar prospects. Application scores, credit notes and appraisal memos all exist only <i>after</i> the point where the officer decides whom to work; using them would describe the past rather than help in the field.<br><br>Every score carries the two or three factors that drove it, so an officer can see why a prospect ranks where it does, and disagree with it on the record.";
+ $("p2ov").innerHTML='<div style="font-size:11px;line-height:1.55">The officer can reorder the day and the branch manager can reassign a lead. <b>Neither is possible without a reason.</b> Overrides are not friction to be designed out, they are the fastest feedback the model gets.</div>'+
+  '<div style="margin-top:9px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+
+  '<select id="ovreason" class="sortsel" style="flex:1;min-width:150px"><option value="">Reason for the override…</option><option value="called_branch">Customer called the branch directly</option><option value="referral">Referred by an existing borrower</option><option value="builder">Builder tie-up, time-critical</option><option value="revisit">Promised revisit today</option></select>'+
+  '<button style="border:1px solid var(--or);background:var(--or);color:#fff;border-radius:6px;padding:7px 12px;font-size:11px;font-weight:700" onclick="p2Force(4)">Move Krishna into today</button>'+
+  (FORCED.length?'<button style="border:1px solid var(--bd);background:#fff;border-radius:6px;padding:7px 10px;font-size:11px" onclick="p2Clear()">Clear</button>':'')+'</div>'+
+  (FORCED.length?'<div style="font-size:10px;color:var(--amb);margin-top:7px;line-height:1.5"><b>Capacity did not change.</b> Something had to come out of the day, and the expected sanctions for the day moved with it. That trade is now on the record.</div>':'');
+ $("p2off").innerHTML='<div style="font-size:11px;line-height:1.6"><b style="color:var(--amb)">◑ Offline · 3 outcomes queued</b><br>The queue, the scores and the reasons are all held on the handset. Contact outcomes captured in a village with no signal sync when the officer is back in range. Field software that assumes a connection does not get used.</div>';
+ const _dropped=(window._prevSel||[]).filter(n=>ids.indexOf(n)<0)[0]||null;
+ window._prevSel=ids.slice();
+ $("chantb").innerHTML=CHAN.map(c=>'<tr><td><b>'+c[0]+'</b></td><td class="r">'+c[1].toLocaleString("en-IN")+'</td><td class="r">'+c[2].toLocaleString("en-IN")+'</td><td class="r">'+c[3].toLocaleString("en-IN")+'</td><td class="r">'+inr(c[4])+'</td><td class="r">'+c[5]+'</td><td><span class="st2 '+(c[7]==="pos"?"live":c[7]==="neg"?"blkd":"build")+'">'+c[6]+'</span></td></tr>').join("");
+ return _dropped;
+}
+function p2Ov(){toast("<b>Override recorded</b>, Krishna Kumawat moved into today, reason: <i>customer called the branch directly</i>. The model sees the override and the outcome.","");}
+
+function p2Open(i){selL=i;p2Render();}
+function p2Drawer(){
+ const l=LEADS[selL]; if(!l){$("p2drawer").innerHTML="";return;}
+ const base=38.4, lift=(l.sc-base).toFixed(0);
+ const wts=l.rz.map((r,i)=>[r[0],(r[1]==="pos"?"+":"−")+(0.32-i*0.09).toFixed(2),r[1]]);
+ const plan = l.ctrl
+  ? "Control-group lead. Worked exactly as the officer would have worked it under today's rule, with no ranking applied. Its outcome is what the pilot is measured against."
+  : l.pr==="Self-construction"
+  ? "Visit with the plot papers checklist and the stage-payment explainer. Ask to see the site: construction files that show a started plinth convert at nearly twice the rate."
+  : l.pr==="Improvement"
+  ? "Short call before travelling. Improvement tickets this size usually decide on speed, not rate. Confirm the estimate exists in writing before the visit."
+  : "Carry the document checklist and the fee card. Purchase files stall on own-contribution proof more than anything else; ask for it at the first meeting, not the second.";
+ const rt = l.km<5?"Fits the morning loop with "+(p2Sel()[0]?p2Sel()[0].ar:"the first visit")+". Under 15 minutes of travel.":l.km<15?"Mid-day slot. Pair it with another "+l.ar+" lead if one arrives.":"Half a day of travel. Worth it only if the customer confirms the appointment the evening before, so ask the system to send the confirmation now.";
+ $("p2drawer").innerHTML=`
+ <div class="dh"><div class="n">${l.nm}</div><div class="m">${l.ar} · ${l.km} km · ${l.amt} · ${l.pr} · via ${l.src}</div></div>
+ <div class="dsec"><h4>WHY THIS SCORE ${l.sc}</h4>
+  <div class="kv"><span>Branch base rate, all leads</span><span>${base}%</span></div>
+  ${wts.map(w=>'<div class="kv"><span>'+w[0]+'</span><span style="font-weight:700;color:'+(w[2]==="pos"?"var(--ok)":"var(--bad)")+'">'+w[1]+'</span></div>').join("")}
+  <div class="kv" style="border-top:1px solid var(--bd);margin-top:4px;padding-top:6px"><span><b>Chance of reaching sanction</b></span><span><b>${l.sc}%</b> (${lift>0?"+":""}${lift} vs base)</span></div>
+  <div style="font-size:9.5px;color:var(--mid);margin-top:6px;line-height:1.5">Built only from what is known before anyone spends a day on the lead. The officer can disagree with any of it, on the record.</div></div>
+ <div class="dsec"><h4>PROPOSED ALLOCATION · THE BRANCH MANAGER DECIDES</h4>
+  <div class="kv"><span>Proposed to</span><span><b>${l.owner||"This officer"}</b> · territory fit, capacity 4/4</span></div>
+  <div class="kv"><span>Alternative</span><span>Officer 2, Sanganer · capacity 2/4</span></div>
+  <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+   <select id="rsofficer" class="sortsel" style="flex:1;min-width:132px">${OFFICERS.map(o=>'<option>'+o+'</option>').join("")}</select>
+   <select id="rsreason" class="sortsel" style="flex:1;min-width:132px"><option value="">Reason…</option><option value="territory">Territory conflict</option><option value="capacity">Capacity, this officer is full</option><option value="language">Language or relationship fit</option><option value="known">Officer already knows the customer</option></select>
+   <button style="border:1px solid var(--or);background:var(--or);color:#fff;border-radius:6px;padding:7px 11px;font-size:10.5px;font-weight:700" onclick="p2Reassign(${selL})">Reassign</button></div>
+  ${l.owner?'<div style="font-size:10px;color:#8A6216;margin-top:7px"><b>Reassigned to '+l.owner+'</b> · reason recorded: '+l.reassigned+'</div>':''}</div>
+ ${l.ctrl?'<div class="dsec"><div class="why" style="background:#FDFBF5;border-left-color:var(--gold)"><b>Held-back control lead.</b> '+plan+'</div></div>'
+ :'<div class="dsec"><h4>VISIT PLAN · GENERATED FOR THIS LEAD</h4><div class="script"><div class="lbl">THE OFFICER DECIDES THE DAY</div>'+plan+'</div><div style="font-size:10px;color:var(--ink);margin-top:7px;line-height:1.5"><b>Route.</b> '+rt+'</div></div>'}
+ <div class="dsec"><h4>WHAT SIMILAR LEADS DID</h4>
+  <div style="font-size:10.5px;line-height:1.6">Of the last 30 leads like this one at this branch (same source, product and ticket band): <b>${Math.max(3,Math.round(l.sc*0.3))} reached sanction</b>, ${Math.round(l.sc*0.12)} are still open, and the rest closed. Median time from first visit to application: <b>4 days</b>.</div></div>
+ <div class="dsec"><h4>RECORD THE OUTCOME · THIS IS WHAT LINKS THE SOURCE TO THE RESULT</h4>
+  <div class="p2og">
+  <button onclick="p2Out(${selL},'Applied')"><b>✓ Visited, application started</b><span>the lead becomes a file, source attached</span></button>
+  <button onclick="p2Out(${selL},'Follow-up')"><b>Visited, thinking it over</b><span>a follow-up date goes on the queue</span></button>
+  <button onclick="p2Out(${selL},'Not interested')"><b>Not interested, reason coded</b><span>rate, another lender, not ready, wrong product</span></button>
+  <button onclick="p2Out(${selL},'Unreachable')"><b>Could not reach</b><span>counts against the channel, not the officer</span></button>
+  </div>
+  <div style="font-size:9.5px;color:var(--mid);line-height:1.5">Today the funnel starts at application, so a lead that dies leaves no trace. Each of these buttons writes the row that decision 3 needs.</div></div>`;
+}
+function p2Reassign(i){
+ const r=$("rsreason"), o=$("rsofficer");
+ if(!r||!r.value){toast("Pick a reason. The reason is the point: it is the fastest feedback the model gets.","bad");return;}
+ LEADS[i].owner=o.value;
+ LEADS[i].reassigned=r.options[r.selectedIndex].text;
+ p2Render();
+ toast("<b>"+LEADS[i].nm+"</b> reassigned to <b>"+o.value+"</b>. Reason recorded: <i>"+LEADS[i].reassigned+"</i>.","ok");
+ tick("Lead reassigned · "+LEADS[i].nm+" → "+o.value+" · "+r.value);
+}
+function p2Out(i,lbl){
+ LEADS[i].out=lbl;
+ toast("<b>"+LEADS[i].nm+"</b> · outcome recorded: "+lbl+". Source ("+LEADS[i].src+") is now linked to the result.", lbl==="Applied"?"ok":"");
+ tick("Lead outcome coded · "+LEADS[i].nm+" · "+lbl+" · source "+LEADS[i].src);
+ p2Render();
+}
+
+/* ================================================================
+   PLATFORM
+   ================================================================ */
+const MODELS=[
+ ["Price recommendation and margin","p1","P-1","Pricing team","build","blkd","Branches held unchanged"],
+ ["Discount authority and exception <i>(rules service, not a model)</i>","p1","P-1","Pricing and Risk","build","build","n/a, rules not a model"],
+ ["Customer explanation generation","p1","P-1","Service","build","build","Held-back cohort"],
+ ["Offer reply classification","p1","P-1","Service","build","build","n/a"],
+ ["Prospect propensity with reasons","p2","P-2","Sales analytics","pilot","pilot","Low-scoring leads worked regardless"],
+ ["Sourcing-channel quality and cost","p2","P-2","Sales and Data","blocked","blkd","n/a until data exists"],
+ ["Allocation and daily action optimiser","p2","P-2","Sales operations","build","build","Branches held unchanged"],
+ ["Drop-off risk and cause","p3","P-3","Operations","pilot","pilot","Branches held unchanged"],
+ ["Intervention uplift: can a call save it","p3","P-3","Operations","pilot","pilot","Required, both groups needed"],
+ ["Customer intent and response","p3","P-3","Service","pilot","pilot","Held-back cohort"],
+ ["Next blocker prediction","p3","P-3","Operations and Legal","build","build","n/a"]];
+const STLBL={build:"Proposed build",pilot:"Proposed pilot",blocked:"Blocked on data",live:"Live today"};
+const PLFEED=[
+ ["09:41","Pricing","Discount of 125 bps on AAV-JPS-270918 <b>reduced to the engine rate</b>","Meena Rathore · State Head"],
+ ["09:33","Completion","Outcome coded <i>lost to competitor, on rate</i> on AAV-JPS-269884; routed to the pricing review, not to more calling","Anil Verma · Credit Manager"],
+ ["09:26","Prospects","Lead reassigned out of the ranked order, reason <i>customer called the branch directly</i>","Pushpa Sharma · Branch Manager"],
+ ["09:18","Pricing","Offer <b>refused</b> at 12.95% recorded against AAV-JPS-270771: competitor named","Dinesh Saini · Relationship Officer"],
+ ["09:04","Completion","Contact cap reached on AAV-JPS-269310: no further automated contact permitted","System · guardrail"],
+ ["08:52","Platform","Drop-off risk model v4 promoted to pilot after independent review; rollback tested","Model Risk and Compliance"]];
+const CGS=[["Pricing",30,"matched cases held at the existing grid","scale at ≥10 bps net"],
+ ["Field leads",15,"low-scored leads still worked normally","scale at ≥1.5 pts"],
+ ["Completion",25,"branches held on today's process","scale at ≥2.0 pts"]];
+const ENT=["Customer and consent","Lead and its source","Application and risk grade","Offer, discount and response",
+ "Sanction and its conditions","Case timeline and contact","Outcome and reason code","Officer roster and capacity"];
+const ENTM=[[1,1,1],[0,1,0],[1,1,1],[1,0,1],[1,0,1],[0,0,1],[1,1,1],[0,1,0]];
+const DECS=[
+ ["Approve the pilot phase and data foundations: ₹2.0 to 3.0 Cr","Chief Executive and executive committee","Week 1",["P-1","P-2","P-3"]],
+ ["Confirm the FY26 disbursement definition and one profit measure","Finance","Week 1",["P-1","P-2","P-3"]],
+ ["Release offer history, discount records and fee-deviation data","Pricing and Finance","Week 2",["P-1"]],
+ ["Extract twelve months of lead records with source and outcome","Sales and Data","Week 2",["P-2"]],
+ ["Approve the linked case record, reason codes and randomisation design","Business, Operations and Data","Week 3",["P-3"]]];
+function plRender(){
+ $("plstrip").innerHTML=[["₹2.0–3.0 Cr","the pilot phase and data foundations, sought today"],["₹12.5–16.8 Cr","full build, released per initiative at the January 2027 gate"],
+  ["₹3.0–3.8 Cr","a year to run, already deducted from every value estimate"],
+  ["1","case and customer data layer, read by all three"],["3","front ends: a desk, a field handset, a customer page"]]
+  .map(t=>'<div><div class="v">'+t[0]+'</div><div class="l">'+t[1]+'</div></div>').join("");
+ $("mregtb").innerHTML=MODELS.map(m=>'<tr><td><b>'+m[0]+'</b></td><td><span class="tagm '+m[1]+'">'+m[2]+'</span></td><td>'+m[3]+'</td>'+
+  '<td><span class="st2 '+m[5]+'">'+STLBL[m[4]]+'</span></td><td style="color:var(--mid)">'+m[6]+'</td></tr>').join("");
+ $("plfeed").innerHTML=PLFEED.map(f=>'<div class="fe"><div class="tm">'+f[0]+'</div><div><span class="tagm '+(f[1]==="Pricing"?"p1":f[1]==="Prospects"?"p2":"p3")+'">'+f[1].toUpperCase()+'</span> '+f[2]+'<br><span class="who">'+f[3]+'</span></div></div>').join("");
+ $("plcg").innerHTML=CGS.map(c=>'<div class="cgb"><div class="bn">'+c[0]+'</div><div class="tr2"><i style="width:'+c[1]+'%"></i></div><div style="width:30px;font-size:10px;color:var(--mid)">'+c[1]+'%</div><div class="lf" style="width:132px;font-size:10px">'+c[3]+'</div></div>').join("")+
+  '<div style="font-size:10px;color:var(--mid);margin-top:9px;line-height:1.5">A fixed share is held back in every initiative. Without it, files nobody works never complete, the next round of training reads that as confirmation, and the model ends up proving itself right. <b>Finance agrees the baseline and the measurement method before any pilot result is turned into an annual number, in either direction.</b> <span style="color:#8A6216"><b>No pilot has run; the thresholds above are the decision rules the gate would apply.</b></span></div>';
+ $("pllay").innerHTML='<div class="hd2">ENTITY</div><div class="hd2">PRICING</div><div class="hd2">PROSPECTS</div><div class="hd2">COMPLETION</div>'+
+  ENT.map((e,i)=>'<div class="ent">'+e+'</div>'+ENTM[i].map(v=>'<div class="'+(v?"y":"n")+'">'+(v?"●":"·")+'</div>').join("")).join("");
+ $("pldec").innerHTML=DECS.map((d,i)=>'<div class="dec"><div class="no">'+(i+1)+'</div>'+
+  '<div>'+d[0]+'<div class="un">'+d[3].map(u=>'<span class="tagm '+(u==="P-1"?"p1":u==="P-2"?"p2":"p3")+'">'+u+'</span>').join("")+'</div></div>'+
+  '<div class="ow">'+d[1]+'</div><div class="wk2">'+d[2]+'</div></div>').join("")+
+  '<div style="font-size:10px;color:var(--mid);margin-top:9px;line-height:1.5">With these five in place, all three pilots report inside ninety days and the <b>January 2027 gate</b> convenes with measured results rather than estimates.</div>';
+}
+
+/* ================================================================
+   COPILOT: now answers across all three modules
+   ================================================================ */
+const _cpCore=cpAsk;
+cpAsk=function(q){
+ const t=(q||"").toLowerCase();
+ const say=(h)=>{cpBubble("u",q);setTimeout(()=>cpType(h),260);$("cpin").value="";};
+ if(/discount|give.?away|margin lost|pricing|rate.*offer|yield/.test(t) && !/losing on rate|lost on rate/.test(t)){
+  return say("Across the four discount requests waiting on the approver, <b>two are outside normal</b>. Kailash Meena's file asks 125 bps where comparable files were won at 50 bps, the engine puts ₹0.19 L of expected value on the smaller discount. Mamta Kumawat's file has a bureau of 781 and documented income; the chance of winning it <b>at the grid rate</b> is 88%, so the 110 bps buys about four points of win rate and gives up ₹0.31 L.<br><br>The pattern is not that discounting is wrong. It is that today there is no way to tell a discount that won the loan from one that was simply given away, because the offers that were refused were never written down. Forty-eight refusals have been captured this week in the pilot branches; that file did not exist a month ago.");}
+ if(/lead|prospect|field|officer.*day|channel|sourcing|dsa|agent/.test(t)){
+  return say("This officer has ten leads and time for four. Worked in arrival order the four average a <b>38.4%</b> chance of reaching sanction, 1.54 sanctions. Ranked, the top four average <b>55.0%</b>, 2.20 sanctions. Same day, same fuel, two thirds of an extra sanction from the order alone.<br><br>On channels I can only show you what the data <i>would</i> say. Every lead already carries its source in Salesforce from the moment it arrives, but that tag has never been joined to what the loan finally did, so I cannot tell you today whether the 35 to 40 basis points paid to a partner is worth it. That is decision 3: twelve months of lead history, Sales and Data, week 2.");}
+ if(/platform|shared|built once|architecture|registry|how many model/.test(t)){
+  return say("Eleven models across the three initiatives, in <b>one registry with one approval route</b>. One case and customer data layer underneath all of them, and three front ends on top, a credit manager's desk, a field handset that works offline, and a page the customer opens on their phone.<br><br>That is why the build is ₹12.5–16.8 Cr for three initiatives rather than three times that figure, and why the shared foundation is sequenced in month 0 alongside the pilots rather than after them. Four of the eleven models are blocked on data that does not exist yet, and every one of those blocks maps to a named decision with an owner and a week.");}
+ return _cpCore(q);
+};
+
+/* ---------------- boot ---------------- */
+renderKpis();renderRows();renderDrawer();renderCust();renderAgent();
+p1Boot();p2Render();plRender();setMod(2);
+</script>
+</body></html>
