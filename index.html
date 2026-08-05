@@ -290,6 +290,31 @@ table.bmt th{position:static}
 .ready.go{background:var(--oklt);border-color:#BFDDD5;color:#155F52}
 .ready.wait{background:var(--amblt);border-color:#EBD9BC;color:#8A6216}
 .ready b{font-weight:700}
+
+/* ===== P-1 file rail and mini charts ===== */
+.pgrid{grid-template-columns:206px 296px 1fr 322px !important}
+.rail{padding:0;border-right:1px solid var(--bd);background:#FBFCFE;max-height:900px;overflow-y:auto}
+.railh{padding:11px 12px 8px;font-size:9px;letter-spacing:.9px;color:var(--mid);font-weight:700;border-bottom:1px solid var(--bd);background:#F4F6FC;position:sticky;top:0;z-index:2}
+.railh small{display:block;font-weight:400;letter-spacing:0;font-size:9px;margin-top:3px;line-height:1.4}
+.pf{padding:9px 12px;border-bottom:1px solid #EFF1F6;cursor:pointer}
+.pf:hover{background:#F2F5FD}
+.pf.on{background:var(--orlt);box-shadow:inset 3px 0 0 var(--or)}
+.pf .n{font-size:11.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.pf .m{font-size:9px;color:var(--mid);margin-top:2px}
+.pf .r{display:flex;justify-content:space-between;align-items:baseline;margin-top:5px}
+.pf .r b{font-size:13px;color:var(--or);font-variant-numeric:tabular-nums}
+.pf .r span{font-size:9px;color:var(--mid)}
+.pf .tag{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.3px;border-radius:8px;padding:1px 6px;margin-top:4px}
+.pf .tag.steep{background:var(--badlt);color:#A31217}
+.pf .tag.flat{background:var(--oklt);color:#155F52}
+.pf .tag.mid{background:#F1F3F8;color:var(--mid)}
+.chartbox{border:1px solid var(--bd);border-radius:8px;padding:9px 11px;background:#fff}
+.chartbox h5{font-size:8.5px;letter-spacing:.7px;color:var(--mid);font-weight:700;margin-bottom:2px}
+.chartbox .cap{font-size:9px;color:var(--mid);line-height:1.45;margin-top:5px}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.lgd{display:flex;gap:11px;font-size:8.5px;color:var(--mid);margin-top:3px}
+.lgd i{display:inline-block;width:14px;height:2.5px;vertical-align:middle;margin-right:4px}
+
 /* ================= P-1 PRICING ================= */
 .pgrid{display:grid;grid-template-columns:330px 1fr 340px;gap:0;align-items:stretch}
 .pcol{padding:14px 16px;border-right:1px solid var(--bd)}
@@ -322,6 +347,8 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
 .rngmk i.lo2{top:15px;transform:translateX(-96%);text-align:right}
 .rngmk i.lo2:before{height:21px;left:96%}
 .rngmk i.hi2{transform:translateX(-6%);text-align:left}
+.rngmk i.rt{transform:translateX(-97%);text-align:right}
+.rngmk i.rt:before{left:97%}
 .rngmk i.hi2:before{left:6%}
 .rngmk i b{display:block;color:var(--ordk)}
 .rngmk i.rec b{color:var(--ok)}
@@ -385,7 +412,18 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
 .apbtn button.rd{border-color:var(--amb);color:var(--amb)}
 .flagp{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.6px;background:var(--badlt);color:#A31217;border:1px solid #F5C9CB;border-radius:10px;padding:2px 8px;margin-left:7px}
 /* ================= P-2 PROSPECTS ================= */
-.p2wrap{display:grid;grid-template-columns:380px 1fr 360px;gap:0}
+.p2wrap{display:grid;grid-template-columns:356px 1fr 372px;gap:0}
+.arith.slim{padding:9px 12px;margin-bottom:11px}
+.arith.slim .row2{padding:4px 0;font-size:10.5px}
+.arith.slim .row2 .n1{font-size:14px;width:56px}
+.gain.slim{padding:7px 11px;font-size:10.5px;line-height:1.45;margin-top:7px}
+.gain.slim b{font-size:12.5px}
+.lead .sel2{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--or)}
+.midhd{display:flex;align-items:baseline;gap:9px;margin:2px 0 9px}
+.midhd .nm3{font-size:16px;font-weight:800;color:var(--ordk)}
+.midhd .mt3{font-size:10px;color:var(--mid)}
+.c3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c3f{grid-column:1 / -1}
 .p2drawer{border-left:1px solid var(--bd);background:#FBFCFE;max-height:820px;overflow-y:auto}
 .lead{cursor:pointer}
 .lead.selL{outline:2px solid var(--or);outline-offset:-2px}
@@ -620,8 +658,20 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
    <div style="font-size:9.5px;color:var(--mid);margin-top:6px;line-height:1.5;border-top:1px solid var(--bd);padding-top:8px">⬥ Dashed gold leads are the <b>held-back control group</b>, low-scoring leads that still get normal effort, so the improvement can be measured rather than asserted.</div>
   </div>
   <div class="p2right">
-   <div class="arith" id="p2ar"></div>
-   <div class="aibox"><div class="k">✦ WHY THIS ORDER · THE MODEL EXPLAINS ITSELF</div><div id="p2why"></div></div>
+   <div class="arith slim" id="p2ar"></div>
+   <div class="midhd"><div class="nm3" id="p2nm"></div><div class="mt3" id="p2mt"></div></div>
+   <div class="c3">
+    <div class="chartbox"><h5>HOW THIS SCORE IS BUILT, FROM THE BRANCH'S OWN BASE RATE</h5>
+     <svg id="p2score" viewBox="0 0 262 122" style="width:100%;height:122px"></svg>
+     <div class="cap" id="p2scorecap"></div></div>
+    <div class="chartbox"><h5>WHAT THE LAST THIRTY LEADS LIKE THIS ONE DID</h5>
+     <svg id="p2fun" viewBox="0 0 262 122" style="width:100%;height:122px"></svg>
+     <div class="cap" id="p2funcap"></div></div>
+    <div class="chartbox c3f"><h5>HOW LONG LEADS LIKE THIS TAKE TO REACH AN APPLICATION</h5>
+     <svg id="p2time" viewBox="0 0 540 92" style="width:100%;height:92px"></svg>
+     <div class="cap" id="p2timecap"></div></div>
+   </div>
+   <div class="aibox" style="margin-top:11px"><div class="k">✦ WHY THIS ORDER · THE MODEL EXPLAINS ITSELF</div><div id="p2why"></div></div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
     <div class="pcard"><h3>WHAT THE OFFICER CAN OVERRIDE</h3><div class="bd2" id="p2ov"></div></div>
     <div class="pcard"><h3>WORKING OFFLINE · THE FIELD IS NOT ALWAYS ONLINE</h3><div class="bd2" id="p2off"></div></div>
@@ -645,13 +695,16 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
 <div id="mod1" style="display:none">
  <div id="p1a">
   <div class="pgrid">
+   <div class="rail" id="p1rail"></div>
    <div class="pcol">
-    <div class="fileh"><div class="nm">Sunita Prajapat</div><div class="id">AAV-JPS-271044 · ready to price · sanctioned amount ₹13,13,000</div></div>
+    <div class="fileh" id="p1head"></div>
     <h3>THE FILE</h3>
     <div style="margin-bottom:12px" id="p1file"></div>
     <h3>HOW THE GRID GETS TO ITS REFERENCE RATE · CONSTRUCTED ILLUSTRATION</h3>
     <div class="stack" id="p1stack"></div>
-    <div style="font-size:9.5px;color:var(--mid);margin-top:8px;line-height:1.5">The risk-based pricing grid does not go away. It becomes the floor the recommendation has to respect and the reference every deviation is measured against. <b>Figures on this screen are constructed on Aavas's ₹13.13 lakh average loan; Aavas's own curve requires the offer capture the pilot builds.</b><br><br><b style="color:var(--ordk)">Decision rule at the gate: scale only at ≥10 bps of net retained yield; charge recovery is validated separately at ≥5 bps.</b></div>
+    <div class="chartbox" style="margin-top:11px"><h5>WHAT THE DISCOUNT COSTS, IN MARGIN</h5>
+     <svg id="p1bridge" viewBox="0 0 262 96" style="width:100%;height:96px"></svg>
+     <div class="cap" id="p1bridgecap"></div></div>
    </div>
    <div class="pcol">
     <h3>THE RATE DIAL · MOVE IT AND WATCH WHAT IT COSTS</h3>
@@ -667,14 +720,23 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
      <div class="evs" id="p1ev"></div>
      <svg class="curve" id="p1curve" viewBox="0 0 520 118" preserveAspectRatio="none"></svg>
     </div>
+    <div class="c2">
+     <div class="chartbox"><h5>PRICE SENSITIVITY IS NOT THE SAME FOR EVERY CUSTOMER</h5>
+      <svg id="p1sens" viewBox="0 0 250 118" style="width:100%;height:118px"></svg>
+      <div class="lgd" id="p1senslgd"></div>
+      <div class="cap" id="p1senscap"></div></div>
+     <div class="chartbox"><h5>WHERE COMPARABLE FILES ACTUALLY LANDED</h5>
+      <svg id="p1hist" viewBox="0 0 250 118" style="width:100%;height:118px"></svg>
+      <div class="cap" id="p1histcap"></div></div>
+    </div>
     <div class="auth" id="p1auth"></div>
     <div class="ladder" id="p1lad"></div>
-    <div class="aibox"><div class="k">✦ WHY THE ENGINE RECOMMENDS 12.95%</div><div id="p1why"></div></div>
+    <div class="aibox"><div class="k">✦ WHY THE ENGINE RECOMMENDS THIS RATE</div><div id="p1why"></div></div>
    </div>
    <div class="pcol">
     <h3>THE SAME LOAN, THREE OFFERS</h3>
     <table class="offtab"><thead><tr><th>RATE</th><th class="r">WIN</th><th class="r">MARGIN IF WON</th><th class="r">EXPECTED</th></tr></thead><tbody id="p1tab"></tbody></table>
-    <div style="font-size:9.5px;color:var(--mid);margin-top:7px;line-height:1.5">The middle offer wins less often and earns more overall. The engine does not cut price and it does not raise price, it stops spending discount where it does not change the customer's decision.</div>
+    <div style="font-size:9.5px;color:var(--mid);margin-top:7px;line-height:1.5" id="p1tabcap"></div>
     <h3 style="margin-top:14px">WHAT THE CUSTOMER IS TOLD, ON DAY ONE</h3>
     <div id="p1cust"></div>
     <h3 style="margin-top:14px">RECORD WHAT HAPPENED</h3>
@@ -1300,46 +1362,177 @@ function setP1role(r){p1role=r;$("p1a").style.display=r===0?"":"none";$("p1b").s
 
 /* ================================================================
    P-1 · PRICING
+   Ten constructed files. Each carries its own grid reference, its own
+   demand curve and its own margin, because the whole argument is that
+   the rate which earns the most is not the same for two customers.
+   Figures are constructed; Aavas's own curve needs the offer capture
+   the pilot builds.
    ================================================================ */
-const GRIDREF=13.85, LOANAMT=1313000, TENOR=216;
-const P1FILE=[["Product","Self-construction · semi-urban"],["Loan amount","₹13,13,000"],["Tenure","18 years"],
- ["Bureau score","728"],["Income","Assessed, informal, no salary slip"],["Property category","B"],
- ["Branch","Sanganer · Jaipur South"],["Local competition","High, 3 lenders active in this pincode"],["Loan to value","71%"]];
-const P1STACK=[["Prime lending rate, the base","11.75",""],["Product: self-construction","+2.10","vup"],
- ["Bureau score 728, above our threshold","−0.55","vdn"],["Income assessed, not documented","+1.50","vup"],
- ["Property category B","+0.60","vup"],["Local competition, 3 lenders active","−1.55","vdn"]];
+const COF=8.60;            /* notional cost of funds, for the margin bridge only */
+const LOAD={
+ prod:{"Purchase":1.85,"Self-construction":2.10,"Home improvement":1.95,"Loan against property":2.50,"MSME loan":2.75},
+ inc:{"Documented":0.55,"Assessed":1.50},
+ prop:{A:0.20,B:0.60,C:1.10},
+ comp:{1:-0.35,2:-0.95,3:-1.55,4:-2.15}};
+function bureauAdj(b){return b>=770?-0.85:b>=740?-0.70:b>=710?-0.55:b>=690?-0.30:-0.05;}
+function gridOf(f){return +(11.75+LOAD.prod[f.prd]+bureauAdj(f.bur)+LOAD.inc[f.inc]+LOAD.prop[f.prop]+LOAD.comp[f.lend]).toFixed(2);}
+const PFILES=[
+ {id:"AAV-JPS-271044",nm:"Sunita Prajapat",amt:13.13,ten:18,bur:728,inc:"Assessed",prop:"B",br:"Sanganer · Jaipur South",
+  prd:"Self-construction",lend:3,ltv:71,r50:13.4517,k:2.085,seg:"Competitive · three lenders active",note:"informal income, no salary slip"},
+ {id:"AAV-JPS-270884",nm:"Om Prakash Bairwa",amt:28.5,ten:20,bur:781,inc:"Documented",prop:"A",br:"Malviya Nagar",
+  prd:"Purchase",lend:2,ltv:68,r50:12.75,k:3.20,seg:"Prime salaried · shops openly on rate",note:"salaried, two lenders quoting"},
+ {id:"AAV-JPS-270903",nm:"Guddi Devi Regar",amt:7.8,ten:15,bur:692,inc:"Assessed",prop:"C",br:"Bassi",
+  prd:"Home improvement",lend:1,ltv:63,r50:16.55,k:0.85,seg:"Few alternatives · accepts a higher rate",note:"no other lender active in this pincode"},
+ {id:"AAV-JPS-270918",nm:"Kailash Meena",amt:11.4,ten:18,bur:704,inc:"Assessed",prop:"B",br:"Sanganer · Jaipur South",
+  prd:"Self-construction",lend:3,ltv:74,r50:13.75,k:2.50,seg:"Competitive · three lenders active",note:"a 125 bps discount has been asked for"},
+ {id:"AAV-JPS-270941",nm:"Mamta Kumawat",amt:9.2,ten:16,bur:781,inc:"Documented",prop:"A",br:"Jhotwara",
+  prd:"Purchase",lend:1,ltv:58,r50:14.05,k:1.15,seg:"Few alternatives · already won at grid",note:"clean file, no competitor recorded"},
+ {id:"AAV-JPS-271102",nm:"Hansraj Gurjar",amt:16.5,ten:20,bur:745,inc:"Documented",prop:"B",br:"Mansarovar",
+  prd:"Purchase",lend:2,ltv:70,r50:13.05,k:2.20,seg:"Two lenders quoting",note:"referred by an existing borrower"},
+ {id:"AAV-JPS-271088",nm:"Savitri Meena",amt:12.8,ten:18,bur:719,inc:"Assessed",prop:"B",br:"Jagatpura",
+  prd:"Self-construction",lend:2,ltv:72,r50:14.30,k:1.85,seg:"Two lenders quoting",note:"plinth started, stage payments"},
+ {id:"AAV-JPS-271061",nm:"Bhanwar Lal Jat",amt:21.0,ten:15,bur:766,inc:"Documented",prop:"A",br:"Vaishali Nagar",
+  prd:"Loan against property",lend:2,ltv:66,r50:13.20,k:2.90,seg:"Large ticket · priced against two lenders",note:"shopping the file openly"},
+ {id:"AAV-JPS-271119",nm:"Meera Khatik",amt:6.9,ten:12,bur:681,inc:"Assessed",prop:"C",br:"Pratap Nagar",
+  prd:"Home improvement",lend:1,ltv:60,r50:16.80,k:0.80,seg:"Few alternatives · thin bureau file",note:"small ticket, close to the branch"},
+ {id:"AAV-JPS-271095",nm:"Rekha Solanki",amt:17.6,ten:18,bur:733,inc:"Assessed",prop:"B",br:"Amer Road",
+  prd:"MSME loan",lend:4,ltv:73,r50:13.85,k:3.30,seg:"Four lenders active in this pincode",note:"business income, assessed"}];
+PFILES.forEach(f=>f.grid=gridOf(f));
+let pfi=0;
+function pf(){return PFILES[pfi];}
+function stackOf(f){
+ const rows=[["Prime lending rate, the base",11.75,""],
+  ["Product: "+f.prd.toLowerCase(),LOAD.prod[f.prd],"vup"],
+  ["Bureau score "+f.bur+(f.bur>=710?", above our threshold":", below our threshold"),bureauAdj(f.bur),bureauAdj(f.bur)<0?"vdn":"vup"],
+  ["Income "+(f.inc==="Documented"?"documented":"assessed, not documented"),LOAD.inc[f.inc],"vup"],
+  ["Property category "+f.prop,LOAD.prop[f.prop],"vup"]];
+ rows.push(["Local competition, "+f.lend+(f.lend===1?" lender active":" lenders active"),LOAD.comp[f.lend],"vdn"]);
+ return rows;
+}
+function winP(r,f){f=f||pf();return 1/(1+Math.exp(-(f.k*(f.r50-r))));}
+function marginL(r,f){f=f||pf();return f.amt*0.2153 - f.amt*0.06746*(f.grid-r);}
+function evL(r,f){return winP(r,f)*marginL(r,f);}
+function loRate(f){return +(f.grid-1.80).toFixed(2);}
+function recRate(f){                    /* the highest rate that earns essentially the most */
+ let best=-1,bestR=f.grid;
+ for(let r=loRate(f);r<=f.grid+1e-9;r+=0.01){const e=evL(r,f); if(e>best){best=e;bestR=r;}}
+ let rec=bestR;
+ for(let r=bestR;r<=f.grid+1e-9;r+=0.01){ if(evL(r,f)>=best*0.995) rec=r; }
+ return Math.round(rec*20)/20;          /* to the nearest 5 bps, the slider step */
+}
+function emiP1(r,f){f=f||pf();const P=f.amt*100000,i=r/1200,n=f.ten*12,g=Math.pow(1+i,n);return P*i*g/(g-1);}
+function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN");}
 const AUTH=[[1.00,"Branch Manager","b0","This sits inside the branch manager's own authority. It can be decided here, today, without leaving the branch."],
  [2.00,"State Head","b1","This crosses the branch limit. It routes to the state head, roughly a day, and the file waits."],
  [3.00,"National Head","b2","This crosses the state limit and routes to national. Two to three days, and the customer is waiting throughout."],
  [4.00,"Head Office","b2","Head office authority. Rarely used, and slow enough that the loan is usually decided elsewhere first."],
  [99,"CxO","b2","Beyond the published ladder. Requires a named executive."]];
-function winP(r){const L=1.046-2.066*(r-12.95);return 1/(1+Math.exp(-L));}
-function marginL(r){return 2.03+0.8857*(r-12.95);}
-function evL(r){return winP(r)*marginL(r);}
-function emiP1(r){const i=r/1200,f=Math.pow(1+i,TENOR);return LOANAMT*i*f/(f-1);}
-function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN");}
-function p1Boot(){
- $("p1file").innerHTML=P1FILE.map(f=>'<div class="fr"><span>'+f[0]+'</span><b>'+f[1]+'</b></div>').join("");
+/* comparable-file discount histogram, deterministic per file */
+function histOf(f){
+ const bins=[0,25,50,75,100,125,150,175], out=[];
+ const centre=Math.min(150,Math.max(15,(f.grid-recRate(f))*100));
  let tot=0;
- $("p1stack").innerHTML='<div class="sh">RISK-BASED PRICING GRID · REFERENCE RATE</div>'+
-  P1STACK.map(r=>{tot+=parseFloat(r[1].replace("−","-"));return '<div class="sr"><span class="lb">'+r[0]+'</span><span class="vl '+r[2]+'">'+r[1]+'</span></div>';}).join("")+
-  '<div class="sr tot"><span class="lb">Grid reference rate for this file</span><span class="vl">'+GRIDREF.toFixed(2)+'</span></div>';
- $("p1tab").innerHTML=[[12.60,86,1.72,1.48],[12.95,74,2.03,1.50],[13.30,58,2.34,1.36]].map(o=>
-  '<tr class="'+(o[0]===12.95?"hi":"")+'"><td>'+o[0].toFixed(2)+'%</td><td class="r">'+o[1]+'%</td><td class="r">₹'+o[2].toFixed(2)+' L</td><td class="r">₹'+o[3].toFixed(2)+' L</td></tr>').join("");
- $("p1mk").innerHTML=[[12.20,"floor",0,0],[12.85,"branch authority ends",0,1],[12.95,"recommended",1,0],[13.85,"grid reference",0,0]].map(m=>{
-  const pc=(m[0]-12.20)/(13.85-12.20)*100;
-  return '<i class="'+(m[2]?"rec hi2 ":"")+(m[3]?"lo2":"")+'" style="left:'+pc+'%"><b>'+m[0].toFixed(2)+'%</b>'+m[1]+'</i>';}).join("");
- $("p1why").innerHTML="Comparable files, bureau above 700, assessed income, category B property, three lenders in the pincode, accepted <b>12.95%</b> in about three quarters of cases. Below that point each extra 5 basis points of discount buys roughly 1.5 points of win rate and gives up more margin than it wins back.<br><br>Expected value is almost flat between <b>12.85%</b> and <b>13.00%</b>. The engine takes the higher rate inside that band, because it earns the same and stays within the branch manager's own authority, so the file does not wait for an approval it does not need.";
- p1Draw();p1Approvals();
+ bins.forEach((b,i)=>{const d=Math.abs((b+12.5)-centre); const v=Math.round(46*Math.exp(-(d*d)/1800))+(i*7919%4); out.push(v); tot+=v;});
+ return {bins,out,tot};
 }
+function shape(f){return f.k>=2.8?["steep","STEEP · WALKS EASILY"]:f.k<=1.3?["flat","FLAT · FEW OPTIONS"]:["mid","MODERATE"];}
+
+function p1Rail(){
+ $("p1rail").innerHTML='<div class="railh">TEN FILES READY TO PRICE<small>Constructed illustration. Click any file: the grid reference, the demand curve and the rate that earns the most are all different.</small></div>'+
+ PFILES.map((f,i)=>{const rec=recRate(f), sh=shape(f);
+  return '<div class="pf '+(i===pfi?"on":"")+'" onclick="p1Pick('+i+')">'+
+   '<div class="n">'+f.nm+'</div><div class="m">₹'+f.amt.toFixed(2)+' L · '+f.prd+' · '+f.br.split(" · ")[0]+'</div>'+
+   '<div class="r"><b>'+rec.toFixed(2)+'%</b><span>grid '+f.grid.toFixed(2)+'% · '+Math.round((f.grid-rec)*100)+' bps</span></div>'+
+   '<div class="tag '+sh[0]+'">'+sh[1]+'</div></div>';}).join("");
+}
+function p1Pick(i){pfi=i;p1Boot();}
+
+function p1Boot(){
+ const f=pf(), rec=recRate(f);
+ p1Rail();
+ $("p1head").innerHTML='<div class="nm">'+f.nm+'</div><div class="id">'+f.id+' · ready to price · sanctioned amount ₹'+(f.amt*100000).toLocaleString("en-IN")+'</div>';
+ $("p1file").innerHTML=[["Product",f.prd+" · semi-urban"],["Loan amount","₹"+(f.amt*100000).toLocaleString("en-IN")],
+  ["Tenure",f.ten+" years"],["Bureau score",String(f.bur)],["Income",f.inc.toLowerCase()+" income"],["Property category",f.prop],
+  ["Branch",f.br],["Local competition",f.lend+(f.lend===1?" lender active":" lenders active")],["Note on the file",f.note],["Loan to value",f.ltv+"%"]]
+  .map(r=>'<div class="fr"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join("");
+ const rows=stackOf(f);
+ $("p1stack").innerHTML='<div class="sh">RISK-BASED PRICING GRID · REFERENCE RATE</div>'+
+  rows.map(r=>'<div class="sr"><span class="lb">'+r[0]+'</span><span class="vl '+r[2]+'">'+(r[1]>0&&r[2]?"+":"")+(r[1]<0?"−"+Math.abs(r[1]).toFixed(2):r[1].toFixed(2))+'</span></div>').join("")+
+  '<div class="sr tot"><span class="lb">Grid reference rate for this file</span><span class="vl">'+f.grid.toFixed(2)+'</span></div>';
+ const rng=$("p1rng"); rng.min=Math.round(loRate(f)*100); rng.max=Math.round(f.grid*100); rng.value=Math.round(rec*100);
+ const atGrid=Math.abs(rec-f.grid)<0.02;
+ $("p1mk").innerHTML=[[loRate(f),"floor",0,0],[+(f.grid-1.00).toFixed(2),"branch authority ends",0,1]]
+  .concat(atGrid?[[f.grid,"grid reference · recommended",2,0]]:[[rec,"recommended",1,0],[f.grid,"grid reference",0,0]])
+  .map(m=>{const pc=(m[0]-loRate(f))/(f.grid-loRate(f))*100;
+   return '<i class="'+(m[2]===2?"rec rt ":m[2]?"rec hi2 ":"")+(m[3]?"lo2":"")+'" style="left:'+pc+'%"><b>'+m[0].toFixed(2)+'%</b>'+m[1]+'</i>';}).join("");
+ const o=(f.grid-rec>=0.34)?[rec-0.35,rec,Math.min(f.grid,rec+0.35)]:[rec-0.70,rec-0.35,rec];
+ $("p1tab").innerHTML=o.map(r=>{
+  return '<tr class="'+(Math.abs(r-rec)<1e-6?"hi":"")+'"><td>'+r.toFixed(2)+'%</td><td class="r">'+Math.round(winP(r,f)*100)+'%</td><td class="r">₹'+marginL(r,f).toFixed(2)+' L</td><td class="r">₹'+evL(r,f).toFixed(2)+' L</td></tr>';}).join("");
+ $("p1tabcap").innerHTML=(f.grid-rec>=0.34
+   ? "The middle offer wins less often and earns more overall. The engine does not cut price and it does not raise price, it stops spending discount where it does not change the customer's decision."
+   : "Every discount on this file loses money. Winning more often does not pay for the margin given up, so the engine recommends the grid rate and no discount at all.")+" <b>Constructed on this file's own curve.</b>";
+ p1Draw();
+}
+
+/* ---------- charts ---------- */
+function svgSens(f){
+ const W=250,H=118,L=26,B=18;
+ const contrast = f.k>=2.0 ? {k:0.85,r50:f.grid+0.90,lbl:"a customer with few alternatives"} : {k:3.40,r50:f.grid-0.30,lbl:"a customer with four lenders quoting"};
+ const X=d=>L+(d/180)*(W-L-6), Y=p=>H-B-p*(H-B-10);
+ const path=(kk,r5)=>{let d="";for(let bps=0;bps<=180;bps+=4){const r=f.grid-bps/100;const p=1/(1+Math.exp(-(kk*(r5-r))));d+=(d?"L":"M")+X(bps).toFixed(1)+","+Y(p).toFixed(1);}return d;};
+ const cur=(f.grid-(+$("p1rng").value/100))*100;
+ let g='<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-6)+'" y2="'+(H-B)+'" stroke="#E3E6EF"/>'+
+  '<line x1="'+L+'" y1="8" x2="'+L+'" y2="'+(H-B)+'" stroke="#E3E6EF"/>';
+ [0,0.5,1].forEach(p=>{g+='<text x="'+(L-4)+'" y="'+(Y(p)+3)+'" font-size="7" fill="#9C9C9C" text-anchor="end" font-family="Arial">'+(p*100)+'%</text>';});
+ [0,60,120,180].forEach(b=>{g+='<text x="'+X(b)+'" y="'+(H-6)+'" font-size="7" fill="#9C9C9C" text-anchor="middle" font-family="Arial">'+b+'</text>';});
+ g+='<path d="'+path(contrast.k,contrast.r50)+'" fill="none" stroke="#B9BDD8" stroke-width="1.8" stroke-dasharray="4 3"/>';
+ g+='<path d="'+path(f.k,f.r50)+'" fill="none" stroke="#2E3192" stroke-width="2.2"/>';
+ g+='<line x1="'+X(cur)+'" y1="8" x2="'+X(cur)+'" y2="'+(H-B)+'" stroke="#ED1C24" stroke-width="1" stroke-dasharray="3 3"/>';
+ g+='<circle cx="'+X(cur)+'" cy="'+Y(winP(+$("p1rng").value/100,f))+'" r="3.4" fill="#ED1C24"/>';
+ g+='<text x="'+(W-6)+'" y="12" font-size="7" fill="#9C9C9C" text-anchor="end" font-family="Arial">bps below grid →</text>';
+ $("p1sens").innerHTML=g;
+ $("p1senslgd").innerHTML='<span><i style="background:#2E3192"></i>'+f.nm.split(" ")[0]+'</span><span><i style="background:#B9BDD8"></i>'+contrast.lbl+'</span>';
+ $("p1senscap").innerHTML=(f.k>=2.8?"Steep. Every 25 bps moves this customer a long way, so holding firm loses the loan.":f.k<=1.3?"Flat. Discount barely moves this customer, so every basis point given is given away.":"Moderate. The curve bends inside the first 60 bps and then flattens.")+" The dashed line is the opposite kind of customer, priced today by the same grid.";
+}
+function svgHist(f){
+ const W=250,H=118,L=22,B=18, h=histOf(f), mx=Math.max.apply(null,h.out);
+ const bw=(W-L-8)/h.bins.length;
+ const cur=(f.grid-(+$("p1rng").value/100))*100;
+ let g='<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-6)+'" y2="'+(H-B)+'" stroke="#E3E6EF"/>';
+ h.out.forEach((v,i)=>{const hh=(v/mx)*(H-B-14), x=L+i*bw+2, y=H-B-hh;
+  const inbin = cur>=h.bins[i] && cur<h.bins[i]+25;
+  g+='<rect x="'+x+'" y="'+y+'" width="'+(bw-4)+'" height="'+hh+'" fill="'+(inbin?"#ED1C24":"#C9CCE8")+'" rx="1.5"/>';
+  if(i%2===0) g+='<text x="'+(x+(bw-4)/2)+'" y="'+(H-6)+'" font-size="7" fill="#9C9C9C" text-anchor="middle" font-family="Arial">'+h.bins[i]+'</text>';});
+ g+='<text x="'+(W-6)+'" y="12" font-size="7" fill="#9C9C9C" text-anchor="end" font-family="Arial">bps discount →</text>';
+ $("p1hist").innerHTML=g;
+ const band=h.bins.findIndex(b=>cur>=b&&cur<b+25);
+ const n=band>=0?h.out[band]:0;
+ $("p1histcap").innerHTML="Of "+h.tot+" comparable files priced in the last ninety days, <b>"+n+"</b> were given a discount in the band this offer sits in. <i>Today this comparison does not exist: only booked rates are kept, so nobody can see the shape of this chart.</i>";
+}
+function svgBridge(f){
+ const W=262,H=96,B=20, r=+$("p1rng").value/100;
+ const mg=marginL(f.grid,f), mr=marginL(r,f), giv=mg-mr;
+ const mx=mg*1.12, X=[14,100,186], bw=62;
+ const Y=v=>H-B-(v/mx)*(H-B-14);
+ let g='<line x1="6" y1="'+(H-B)+'" x2="'+(W-6)+'" y2="'+(H-B)+'" stroke="#E3E6EF"/>';
+ const bars=[[mg,"#C9CCE8","At grid"],[giv,"#ED1C24","Given away"],[mr,"#2E3192","Kept"]];
+ bars.forEach((b,i)=>{const hh=Math.max(1,(b[0]/mx)*(H-B-14));
+  g+='<rect x="'+X[i]+'" y="'+(H-B-hh)+'" width="'+bw+'" height="'+hh+'" fill="'+b[1]+'" rx="2"/>';
+  g+='<text x="'+(X[i]+bw/2)+'" y="'+(H-B-hh-4)+'" font-size="9" font-weight="bold" fill="#1D1B1B" text-anchor="middle" font-family="Arial">₹'+b[0].toFixed(2)+'L</text>';
+  g+='<text x="'+(X[i]+bw/2)+'" y="'+(H-6)+'" font-size="7.5" fill="#6E6E6E" text-anchor="middle" font-family="Arial">'+b[2]+'</text>';});
+ $("p1bridge").innerHTML=g;
+ $("p1bridgecap").innerHTML="<b>"+Math.round((f.grid-r)*100)+" bps</b> of discount on ₹"+f.amt.toFixed(2)+" L costs <b>₹"+giv.toFixed(2)+" L</b> of margin over the life of the loan. Whether that is worth paying depends on the curve beside it, not on the size of the ask.";
+}
+
 function p1Draw(){
- const r=$("p1rng").value/100, w=winP(r), m=marginL(r), ev=evL(r), disc=GRIDREF-r;
+ const f=pf(), rec=recRate(f);
+ const r=$("p1rng").value/100, w=winP(r,f), m=marginL(r,f), ev=evL(r,f), disc=f.grid-r;
  $("p1rate").textContent=r.toFixed(2)+"%";
- const gap=Math.abs(r-12.95);
+ const gap=Math.abs(r-rec);
  $("p1sub").innerHTML=(gap<0.03?"<b style='color:#1F7A6B'>The engine's recommendation</b>":
-   r<12.95?"<b style='color:#ED1C24'>"+Math.round((12.95-r)*100)+" bps below the recommendation</b>":"<b style='color:#C9781E'>"+Math.round((r-12.95)*100)+" bps above the recommendation</b>")+
-  "<br>Grid reference "+GRIDREF.toFixed(2)+"% · discount "+(disc*100).toFixed(0)+" bps<br>Monthly EMI "+inr(emiP1(r));
- const best=evL(12.95);
+   r<rec?"<b style='color:#ED1C24'>"+Math.round((rec-r)*100)+" bps below the recommendation</b>":"<b style='color:#C9781E'>"+Math.round((r-rec)*100)+" bps above the recommendation</b>")+
+  "<br>Grid reference "+f.grid.toFixed(2)+"% · discount "+(disc*100).toFixed(0)+" bps<br>Monthly EMI "+inr(emiP1(r,f));
+ const best=evL(rec,f);
  $("p1ev").innerHTML=
   '<div class="ev"><div class="v">'+Math.round(w*100)+'%</div><div class="l">chance we win this file at this rate</div></div>'+
   '<div class="ev"><div class="v">₹'+m.toFixed(2)+'L</div><div class="l">margin over the life of the loan, if won</div></div>'+
@@ -1350,25 +1543,30 @@ function p1Draw(){
  $("p1auth").innerHTML='<div class="h">'+(ti===0?"✓ ":"↗ ")+'Approval needed: '+A[1]+'</div>'+A[3]+
    '<div style="margin-top:6px;font-size:10px;color:var(--mid)">Every recommendation, every override and the reason for it is written against the file. Pricing authority does not move, the record of it is what is new. <i>Ladder as described by management; exact thresholds confirmed at week-one scoping.</i></div>';
  $("p1lad").innerHTML=AUTH.map((a,i)=>'<div class="'+(i===ti?"on":"")+'"><b>'+(a[0]===99?">4%":"≤"+a[0].toFixed(2)+"%")+'</b>'+a[1]+'</div>').join("");
- /* curve */
- const W=520,H=118,lo=12.20,hi=13.85,y0=0.82,y1=1.58;
- const X=v=>(v-lo)/(hi-lo)*W, Y=v=>H-8-(v-y0)/(y1-y0)*(H-22);
- let d=""; for(let v=lo;v<=hi+1e-9;v+=0.01){d+=(d?"L":"M")+X(v).toFixed(1)+","+Y(evL(v)).toFixed(1);}
- $("p1curve").innerHTML=
-  '<path d="'+d+'" fill="none" stroke="#2E3192" stroke-width="2"/>'+
-  '<line x1="'+X(12.85)+'" y1="4" x2="'+X(12.85)+'" y2="'+(H-8)+'" stroke="#C9781E" stroke-width="1" stroke-dasharray="3 3"/>'+
-  '<text x="'+(X(12.85)+4)+'" y="14" font-size="9" fill="#C9781E" font-family="Arial">branch authority ends</text>'+
+ /* expected-value curve */
+ const W=520,Hh=118,lo=loRate(f),hi=f.grid;
+ let evs=[]; for(let v=lo;v<=hi+1e-9;v+=0.01) evs.push(evL(v,f));
+ const y0=Math.min.apply(null,evs)*0.96, y1=Math.max.apply(null,evs)*1.06;
+ const X=v=>(v-lo)/(hi-lo)*W, Y=v=>Hh-8-(v-y0)/(y1-y0)*(Hh-22);
+ let d=""; for(let v=lo;v<=hi+1e-9;v+=0.01){d+=(d?"L":"M")+X(v).toFixed(1)+","+Y(evL(v,f)).toFixed(1);}
+ const ba=+(f.grid-1.00).toFixed(2);
+ $("p1curve").innerHTML='<path d="'+d+'" fill="none" stroke="#2E3192" stroke-width="2"/>'+
+  (ba>lo?'<line x1="'+X(ba)+'" y1="4" x2="'+X(ba)+'" y2="'+(Hh-8)+'" stroke="#C9781E" stroke-width="1" stroke-dasharray="3 3"/><text x="'+(X(ba)+4)+'" y="14" font-size="9" fill="#C9781E" font-family="Arial">branch authority ends</text>':'')+
   '<circle cx="'+X(r)+'" cy="'+Y(ev)+'" r="5" fill="#ED1C24"/>'+
-  '<text x="8" y="'+(H-2)+'" font-size="9" fill="#6E6E6E" font-family="Arial">12.20%</text>'+
-  '<text x="'+(W-40)+'" y="'+(H-2)+'" font-size="9" fill="#6E6E6E" font-family="Arial">13.85%</text>'+
+  '<text x="8" y="'+(Hh-2)+'" font-size="9" fill="#6E6E6E" font-family="Arial">'+lo.toFixed(2)+'%</text>'+
+  '<text x="'+(W-42)+'" y="'+(Hh-2)+'" font-size="9" fill="#6E6E6E" font-family="Arial">'+hi.toFixed(2)+'%</text>'+
   '<text x="8" y="12" font-size="9" fill="#6E6E6E" font-family="Arial">expected value per file</text>';
- /* customer day-one explanation */
+ svgSens(f); svgHist(f); svgBridge(f);
+ $("p1why").innerHTML="Comparable files, bureau "+(f.bur>=740?"above 740":f.bur>=710?"between 710 and 740":"below 710")+", "+f.inc.toLowerCase()+" income, category "+f.prop+" property, "+f.lend+(f.lend===1?" lender":" lenders")+" active in the pincode, accepted <b>"+rec.toFixed(2)+"%</b> about "+Math.round(winP(rec,f)*100)+"% of the time. "+
+  (f.k>=2.8?"This customer's curve is steep, so the engine holds close to the point where the loan is still won.":f.k<=1.3?"This customer's curve is almost flat, so discount buys very little and the engine recommends holding at or near the grid.":"Below the recommendation each extra 5 basis points of discount buys roughly "+(f.k*0.05*100*0.25).toFixed(1)+" points of win rate and gives up more margin than it wins back.")+
+  "<br><br>Expected value is almost flat around the recommendation. The engine takes the <b>higher</b> rate inside that band, because it earns the same and stays inside the lowest approval tier it can.";
+ /* customer day-one card */
  $("p1cust").innerHTML='<div style="border:1px solid var(--bd);border-radius:8px;overflow:hidden">'+
   '<div style="background:var(--or);color:#fff;padding:7px 11px;font-size:10.5px"><b>आवास होम लोन</b> · आपकी मंज़ूरी की जानकारी</div>'+
   '<div style="padding:10px 12px;font-size:11px;line-height:1.6">'+
   '<div class="fr"><span>ब्याज दर</span><b>'+r.toFixed(2)+'%</b></div>'+
-  '<div class="fr"><span>मासिक किस्त (EMI)</span><b>'+inr(emiP1(r))+'</b></div>'+
-  '<div class="fr"><span>प्रोसेसिंग फ़ीस</span><b>₹21,665</b></div>'+
+  '<div class="fr"><span>मासिक किस्त (EMI)</span><b>'+inr(emiP1(r,f))+'</b></div>'+
+  '<div class="fr"><span>प्रोसेसिंग फ़ीस</span><b>'+inr(f.amt*100000*0.0165)+'</b></div>'+
   '<div class="fr"><span>कानूनी और तकनीकी शुल्क</span><b>₹4,500</b></div>'+
   '<div style="margin-top:8px;font-size:10px;color:var(--mid)">इसके अलावा कोई शुल्क नहीं है। यह जानकारी मंज़ूरी वाले दिन ही भेजी जाती है।</div></div></div>'+
   '<div style="font-size:9.5px;color:var(--mid);margin-top:6px;line-height:1.5">Charges explained late produce questions, reopened terms and avoidable follow-up after sanction. This is generated on the day of sanction, in the language the customer chose, and their reply is recorded against the offer that produced it.</div>';
@@ -1377,15 +1575,15 @@ function p1Out(k){
  const r=($("p1rng").value/100).toFixed(2)+"%";
  if(k==="ref"){$("rf_r").value=r;$("p1ref").classList.add("on");return;}
  $("p1ref").classList.remove("on");
- if(k==="acc"){toast("<b>Booked at "+r+"</b>, accepted rate, win/loss and realised risk are now linked back to the offer that produced them.","ok");
-  tick("Offer accepted at "+r+" · linked to recommendation and approver");}
+ if(k==="acc"){toast("<b>Booked at "+r+"</b> on "+pf().nm+", accepted rate, win/loss and realised risk now linked back to the offer that produced them.","ok");
+  tick("Offer accepted at "+r+" · "+pf().id+" · linked to recommendation and approver");}
  else{toast("<b>Negotiation open at "+r+"</b>, the engine will re-score once the customer names a number.","");}
 }
 function p1Save(){
  const r=$("rf_r").value,c=$("rf_c").value,l=$("rf_l").value;
  $("p1ref").classList.remove("on");
- toast("<b>Refusal recorded</b>, offered "+r+", customer named "+c+" at "+l+". This is the row Aavas does not have today.","bad");
- tick("Refused offer captured · "+r+" vs "+c+" · "+l+" · 48th this week in the pilot branches");
+ toast("<b>Refusal recorded</b> on "+pf().nm+": offered "+r+", customer named "+c+" at "+l+". This is the row Aavas does not have today.","bad");
+ tick("Refused offer captured · "+pf().id+" · "+r+" vs "+c+" · "+l);
 }
 /* --- approver inbox --- */
 const APPRQ=[
@@ -1453,6 +1651,28 @@ const LEADS=[
   rz:[["Bureau thin, no credit history to read","neg"],["Property in an unapproved layout","neg"]]},
  {sc:14,nm:"Gopal Choudhary",ar:"Jhotwara",src:"External agent",amt:"₹5.2 L",pr:"Improvement",km:9.3,arr:5,
   rz:[["Below our minimum ticket for this product","neg"],["No contact achieved in four attempts","neg"]]}];
+function facs(l){                       /* signed contributions that sum to the score, from the branch base */
+ const base=38.3, gap=l.sc-base, pos=l.rz.filter(r=>r[1]==="pos"), neg=l.rz.filter(r=>r[1]==="neg");
+ const rows=[]; let acc=base;
+ const wPos=pos.length?Math.max(0,gap)+neg.length*6.5:0, wNeg=neg.length?6.5:0;
+ pos.forEach((r,i)=>{const v=+( (wPos/pos.length) * (1-i*0.12) ).toFixed(1); rows.push([r[0],v]); acc+=v;});
+ neg.forEach((r,i)=>{const v=-6.5; rows.push([r[0],v]); acc+=v;});
+ const drift=+(l.sc-acc).toFixed(1);
+ if(rows.length) rows[0][1]=+(rows[0][1]+drift).toFixed(1);
+ return {base,rows};
+}
+function funnelOf(l){
+ const c=Math.round(30*(0.62+l.sc/260));            /* contacted */
+ const a=Math.round(c*(0.42+l.sc/210));             /* applied */
+ const sn=Math.round(a*(0.30+l.sc/150));            /* sanctioned */
+ const fd=Math.round(sn*0.78);                      /* funded */
+ return [["Reached",30],["Contacted",c],["Applied",a],["Sanctioned",sn],["Funded",fd]];
+}
+function timeOf(l){
+ const peak=Math.max(2,Math.round(11-l.sc/9));      /* days to application */
+ const bins=[1,2,3,4,5,6,7,8,9,10,11,12];
+ return {bins,vals:bins.map(d=>Math.round(24*Math.exp(-Math.pow(d-peak,2)/6))+((d*7919)%3)),peak};
+}
 const CHAN=[
  ["In-house sales app",4820,2140,1780,9400,"1.1%","Increase allocation","pos"],
  ["Referral",1960,980,870,4300,"0.9%","Build a proper programme","pos"],
@@ -1496,7 +1716,8 @@ function p2Render(){
   '<div class="row2 win"><span class="lb2"><b>Ranked</b>, the top four by score: 65, 58, 52, 45</span><span class="n1">'+rk.toFixed(1)+'%</span><span class="n1">'+(rk*4/100).toFixed(2)+'</span></div>'+
   (FORCED.length?'<div class="row2" style="color:var(--amb)"><span class="lb2"><b>After your override</b>, the four actually going out today</span><span class="n1">'+cur.toFixed(1)+'%</span><span class="n1">'+(cur*4/100).toFixed(2)+'</span></div>':'')+
   '<div style="display:flex;gap:14px;font-size:9px;color:var(--mid);margin-top:4px"><span style="flex:1"></span><span style="width:62px;text-align:right">AVG CHANCE</span><span style="width:62px;text-align:right">SANCTIONS</span></div>'+
-  '<div class="gain">Same four visit slots, same fuel, same day: <b>about two thirds of an extra sanction per officer per day</b>, from which leads fill them. The four going out right now average <b>'+cur.toFixed(1)+'%</b>. Scores are constructed and average to Aavas\'s FY26 application-to-sanction rate of <b>38.34%</b>. <i>Scale at ≥1.5 points measured against control; 0.75 to 1.5 extend or revise; below 0.75, stop.</i></div>';
+  '<div class="gain slim">Same four visit slots, same fuel, same day: <b>about two thirds of an extra sanction per officer per day</b>, from which leads fill them. The four going out right now average <b>'+cur.toFixed(1)+'%</b>. Scores are constructed and average to Aavas\'s FY26 application-to-sanction rate of <b>38.34%</b>. <i>Scale at ≥1.5 points measured against control; 0.75 to 1.5 extend or revise; below 0.75, stop.</i></div>';
+ p2Mid(sel);
  $("p2why").innerHTML="The model uses <b>only what is known before anyone spends a day on the lead</b>, source, geography, product, amount sought, consented bureau data and how this branch and this officer have converted similar prospects. Application scores, credit notes and appraisal memos all exist only <i>after</i> the point where the officer decides whom to work; using them would describe the past rather than help in the field.<br><br>Every score carries the two or three factors that drove it, so an officer can see why a prospect ranks where it does, and disagree with it on the record.";
  $("p2ov").innerHTML='<div style="font-size:11px;line-height:1.55">The officer can reorder the day and the branch manager can reassign a lead. <b>Neither is possible without a reason.</b> Overrides are not friction to be designed out, they are the fastest feedback the model gets.</div>'+
   '<div style="margin-top:9px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+
@@ -1513,10 +1734,55 @@ function p2Render(){
 function p2Ov(){toast("<b>Override recorded</b>, Krishna Kumawat moved into today, reason: <i>customer called the branch directly</i>. The model sees the override and the outcome.","");}
 
 function p2Open(i){selL=i;p2Render();}
+function p2Mid(sel){
+ const l=LEADS[selL]; if(!l) return;
+ const working=sel.indexOf(l)>=0;
+ $("p2nm").textContent=l.nm;
+ $("p2mt").innerHTML=l.ar+" · "+l.km+" km · "+l.amt+" · "+l.pr+" · via "+l.src+
+   (working?' · <b style="color:#155F52">working today</b>':' · <span style="color:var(--mid)">not in today\'s four</span>')+
+   (l.ctrl?' · <b style="color:#8A6216">held-back control lead</b>':'')+
+   (l.owner?' · <b style="color:#8A6216">reassigned to '+l.owner+'</b>':'');
+ /* --- score contribution --- */
+ const F=facs(l), W=262,H=122,L=8,B=16;
+ let items=[["Branch base rate, all leads",F.base,"base"]].concat(F.rows.map(r=>[r[0],r[1],r[1]>=0?"pos":"neg"]));
+ items.push(["This lead",l.sc,"tot"]);
+ const rowH=(H-B-6)/items.length, mx=Math.max(70,l.sc+12);
+ let g="";
+ items.forEach((it,i)=>{
+  const y=6+i*rowH, val=it[1];
+  const isRun=it[2]==="base"||it[2]==="tot";
+  const w=(Math.abs(val)/mx)*(W-L-90);
+  const col=it[2]==="base"?"#B9BDD8":it[2]==="tot"?"#2E3192":it[2]==="pos"?"#1F7A6B":"#ED1C24";
+  g+='<rect x="'+L+'" y="'+(y+2)+'" width="'+Math.max(2,w)+'" height="'+(rowH-6)+'" fill="'+col+'" rx="1.5"/>';
+  g+='<text x="'+(L+Math.max(2,w)+5)+'" y="'+(y+rowH/2+1)+'" font-size="7.5" fill="'+(isRun?"#1D1B1B":"#6E6E6E")+'" font-family="Arial"'+(isRun?' font-weight="bold"':'')+'>'+
+     (isRun?val.toFixed(1)+"%":(val>0?"+":"")+val.toFixed(1))+' · '+(it[0].length>34?it[0].slice(0,33)+"…":it[0])+'</text>';
+ });
+ $("p2score").innerHTML=g;
+ $("p2scorecap").innerHTML="Only what is known <b>before</b> anyone spends a day on this lead. Application scores and credit notes exist afterwards; using them would describe the past rather than help in the field.";
+ /* --- funnel --- */
+ const fn=funnelOf(l), W2=262,H2=122,B2=16,bw=(W2-16)/fn.length;
+ let g2="";
+ fn.forEach((f,i)=>{const hh=(f[1]/30)*(H2-B2-16), x=8+i*bw, y=H2-B2-hh;
+  g2+='<rect x="'+x+'" y="'+y+'" width="'+(bw-6)+'" height="'+Math.max(1,hh)+'" fill="'+(i===fn.length-1?"#1F7A6B":"#C9CCE8")+'" rx="2"/>';
+  g2+='<text x="'+(x+(bw-6)/2)+'" y="'+(y-3)+'" font-size="8" font-weight="bold" fill="#1D1B1B" text-anchor="middle" font-family="Arial">'+f[1]+'</text>';
+  g2+='<text x="'+(x+(bw-6)/2)+'" y="'+(H2-4)+'" font-size="6.5" fill="#9C9C9C" text-anchor="middle" font-family="Arial">'+f[0]+'</text>';});
+ $("p2fun").innerHTML=g2;
+ $("p2funcap").innerHTML="Of the last thirty leads at this branch with the same source, product and ticket band, <b>"+fn[3][1]+" reached sanction</b> and "+fn[4][1]+" funded. <i>This comparison is only possible because the outcome is written back against the lead.</i>";
+ /* --- timing --- */
+ const t=timeOf(l), W3=540,H3=92,B3=16, mxv=Math.max.apply(null,t.vals), bw3=(W3-20)/t.bins.length;
+ let g3='<line x1="10" y1="'+(H3-B3)+'" x2="'+(W3-10)+'" y2="'+(H3-B3)+'" stroke="#E3E6EF"/>';
+ t.vals.forEach((v,i)=>{const hh=(v/mxv)*(H3-B3-14), x=10+i*bw3, y=H3-B3-hh;
+  g3+='<rect x="'+x+'" y="'+y+'" width="'+(bw3-5)+'" height="'+Math.max(1,hh)+'" fill="'+(t.bins[i]===t.peak?"#2E3192":"#C9CCE8")+'" rx="1.5"/>';
+  g3+='<text x="'+(x+(bw3-5)/2)+'" y="'+(H3-4)+'" font-size="7" fill="#9C9C9C" text-anchor="middle" font-family="Arial">'+t.bins[i]+'</text>';});
+ g3+='<text x="'+(W3-10)+'" y="11" font-size="7.5" fill="#9C9C9C" text-anchor="end" font-family="Arial">days from first visit to application</text>';
+ $("p2time").innerHTML=g3;
+ $("p2timecap").innerHTML="Most comparable leads apply on <b>day "+t.peak+"</b>. A lead that has not applied by day "+(t.peak+4)+" is behaving differently from its cohort, which is the signal a follow-up queue would run on.";
+}
 function p2Drawer(){
  const l=LEADS[selL]; if(!l){$("p2drawer").innerHTML="";return;}
- const base=38.4, lift=(l.sc-base).toFixed(0);
- const wts=l.rz.map((r,i)=>[r[0],(r[1]==="pos"?"+":"−")+(0.32-i*0.09).toFixed(2),r[1]]);
+ const F=facs(l), base=F.base, lift=(l.sc-base).toFixed(0);
+ const wts=F.rows.map(r=>[r[0],(r[1]>0?"+":"")+r[1].toFixed(1),r[1]>0?"pos":"neg"]);
+ const fn=funnelOf(l), tm=timeOf(l);
  const plan = l.ctrl
   ? "Control-group lead. Worked exactly as the officer would have worked it under today's rule, with no ranking applied. Its outcome is what the pilot is measured against."
   : l.pr==="Self-construction"
@@ -1528,7 +1794,7 @@ function p2Drawer(){
  $("p2drawer").innerHTML=`
  <div class="dh"><div class="n">${l.nm}</div><div class="m">${l.ar} · ${l.km} km · ${l.amt} · ${l.pr} · via ${l.src}</div></div>
  <div class="dsec"><h4>WHY THIS SCORE ${l.sc}</h4>
-  <div class="kv"><span>Branch base rate, all leads</span><span>${base}%</span></div>
+  <div class="kv"><span>Branch base rate, all leads</span><span>${base.toFixed(1)}%</span></div>
   ${wts.map(w=>'<div class="kv"><span>'+w[0]+'</span><span style="font-weight:700;color:'+(w[2]==="pos"?"var(--ok)":"var(--bad)")+'">'+w[1]+'</span></div>').join("")}
   <div class="kv" style="border-top:1px solid var(--bd);margin-top:4px;padding-top:6px"><span><b>Chance of reaching sanction</b></span><span><b>${l.sc}%</b> (${lift>0?"+":""}${lift} vs base)</span></div>
   <div style="font-size:9.5px;color:var(--mid);margin-top:6px;line-height:1.5">Built only from what is known before anyone spends a day on the lead. The officer can disagree with any of it, on the record.</div></div>
@@ -1543,7 +1809,7 @@ function p2Drawer(){
  ${l.ctrl?'<div class="dsec"><div class="why" style="background:#FDFBF5;border-left-color:var(--gold)"><b>Held-back control lead.</b> '+plan+'</div></div>'
  :'<div class="dsec"><h4>VISIT PLAN · GENERATED FOR THIS LEAD</h4><div class="script"><div class="lbl">THE OFFICER DECIDES THE DAY</div>'+plan+'</div><div style="font-size:10px;color:var(--ink);margin-top:7px;line-height:1.5"><b>Route.</b> '+rt+'</div></div>'}
  <div class="dsec"><h4>WHAT SIMILAR LEADS DID</h4>
-  <div style="font-size:10.5px;line-height:1.6">Of the last 30 leads like this one at this branch (same source, product and ticket band): <b>${Math.max(3,Math.round(l.sc*0.3))} reached sanction</b>, ${Math.round(l.sc*0.12)} are still open, and the rest closed. Median time from first visit to application: <b>4 days</b>.</div></div>
+  <div style="font-size:10.5px;line-height:1.6">Of the last thirty leads like this one at this branch (same source, product and ticket band): <b>${fn[3][1]} reached sanction</b> and ${fn[4][1]} funded, from ${fn[1][1]} the officer actually reached. Median time from first visit to application: <b>${tm.peak} days</b>. <i>The chart in the middle panel is the same set of leads.</i></div></div>
  <div class="dsec"><h4>RECORD THE OUTCOME · THIS IS WHAT LINKS THE SOURCE TO THE RESULT</h4>
   <div class="p2og">
   <button onclick="p2Out(${selL},'Applied')"><b>✓ Visited, application started</b><span>the lead becomes a file, source attached</span></button>
