@@ -73,6 +73,13 @@ tr:nth-child(n+4) .rank{background:#4A4FA0}
 tr:nth-child(n+9) .rank{background:#C9CCE8;color:#2E3192}
 .cust{font-weight:700;color:var(--ink)}
 .sub{font-size:9.5px;color:var(--mid);margin-top:1px}
+.pb{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.4px;border-radius:5px;padding:4px 9px;white-space:nowrap}
+.pb.w{background:var(--badlt);color:#A31217;border:1px solid #F5C9CB}
+.pb.q{background:var(--oklt);color:#155F52;border:1px solid #BFDDD5}
+.pb.r2{background:var(--amblt);color:#8A6216;border:1px solid #EBD9BC}
+.pb.n{background:#F1F3F8;color:var(--mid);border:1px solid var(--bd)}
+.svs{font-size:8.5px;color:var(--mid);margin-top:2px;line-height:1.25}
+.dirn{font-size:8px;font-weight:700;letter-spacing:.4px;color:var(--mid)}
 .sv{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:2px 7px;font-variant-numeric:tabular-nums}
 .sv.h{background:var(--oklt);color:#155F52}.sv.m{background:var(--amblt);color:#8A6216}.sv.l{background:#F1F3F8;color:var(--mid)}
 .qd{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.4px;border-radius:8px;padding:1px 6px;margin-left:5px}
@@ -616,9 +623,15 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
   <option value="save">Sort: save chance</option>
  </select>
 </div>
+<div style="padding:7px 16px;border-bottom:1px solid var(--bd);background:#FBFCFE;font-size:9.5px;color:var(--mid);line-height:1.55">
+ <b style="color:var(--bad)">Drop-off risk</b> is the modelled probability this sanctioned file does <b>not</b> reach disbursement under the normal process; higher is worse, and it is not a share of the loan amount.
+ <b style="color:var(--ok)">Intervention suitability</b> is how likely a permitted action is to change that outcome; higher is better.
+ <b style="color:var(--ordk)">Priority</b> combines the two into an instruction rather than a number: work it today, secure it cheaply, route it to whoever owns the block, or leave it alone. <b>No rupee figure is claimed as recovery anywhere on this screen.</b>
+ Responsiveness is illustrative until a controlled pilot measures the incremental effect against a held-back group.
+</div>
 <div class="main">
  <div class="list"><table>
-  <thead><tr><th style="width:34px"></th><th>CUSTOMER &amp; FILE</th><th class="r">AMOUNT</th><th class="r">DAYS</th><th>DROP-OFF RISK</th><th>SAVE CHANCE</th><th class="r">₹ A CALL PROTECTS</th><th>REASON · NEXT ACTION · ✦ WHY AND HOW</th></tr></thead>
+  <thead><tr><th style="width:34px"></th><th>CUSTOMER &amp; FILE</th><th class="r">AMOUNT</th><th class="r">DAYS</th><th>DROP-OFF RISK<div class="dirn" style="color:#ED1C24">HIGHER IS WORSE</div></th><th>INTERVENTION SUITABILITY<div class="dirn" style="color:#1F7A6B">HIGHER IS BETTER</div></th><th>PRIORITY<div class="dirn">WHAT TO DO WITH IT</div></th><th>REASON · NEXT ACTION · ✦ WHY AND HOW</th></tr></thead>
   <tbody id="tb"></tbody></table>
  </div>
  <div class="drawer" id="drawer"></div>
@@ -888,7 +901,7 @@ function aiWH(f){
   case "comp":
    if(!f.esign) return {w:"A competing lender pulled this customer's bureau on day "+Math.max(1,d-3)+", and our own agreement is still unsigned.",
      h:"Call today inside the pre-approved retention range of −25 bps, so the offer lands before their paperwork starts."};
-   if(f.contacted) return {w:"We have spoken once and nothing has moved since. The live gap is ₹"+gap+" L of amount, not rate.",
+   if(f.contacted) return {w:"A contact is logged on this file and no stage has changed since. The open gap on record is ₹"+gap+" L of amount, not rate.",
      h:"Test a top-up against the same collateral before spending any of the retention range on a price this customer has not actually asked about."};
    return {w:"A competitor bureau enquiry landed after our sanction, and ₹"+gap+" L more was asked than we approved.",
      h:"Confirm the approved terms first. The retention range is there if rate turns out to be the real issue, and it costs nothing to check."};
@@ -910,7 +923,7 @@ function aiWH(f){
    return {w:"Only ₹"+gap+" L separates what was asked from what was sanctioned.",
      h:"A top-up against the same collateral usually closes this without touching the rate at all."};
   case "silent":
-   if(f.contacted) return {w:"Contacted once, then "+d+" days of nothing, and the status page has never been opened.",
+   if(f.contacted) return {w:"A contact is logged, then "+d+" days with no stage change, and the status page has never been opened.",
      h:"One final attempt, then close and code it, so the reason enters the record rather than disappearing."};
    return {w:"No contact achieved at all in "+d+" days.",
      h:"Try a different number and a different hour before writing it off. A third of these turn out to be migrant workers away from home."};
@@ -921,6 +934,15 @@ function aiWH(f){
      h:"Charges first, then a pricing flag. This belongs to the pricing desk, not to the calling queue."};
  }
 }
+function priBand(f){
+ if(f.rc[0]==="legal") return ["ROUTE, DO NOT CALL","r2","the block is ours, not the customer's"];
+ const q=quad(f)[1];
+ return q==="q1"?["WORK TODAY","w","at risk, and an action can still move it"]
+      : q==="q3"?["QUICK WIN","q","cheap to secure while capacity allows"]
+      : q==="q2"?["UNLIKELY TO MOVE","n","at risk, but not by anything we can do today"]
+      :          ["NO ACTION NEEDED","n","routine servicing is enough"];
+}
+function suitBand(f){const u=uplift(f);return u>0.45?["HIGH","h"]:u>0.25?["MEDIUM","m"]:["LOW","l"];}
 function riskCls(s){return s>.6?"hi":(s>.35?"md":"lo");}
 function fmt(n){return "₹"+n.toFixed(1)+" L";}
 function toast(msg,cls){
@@ -987,8 +1009,8 @@ function renderRows(){
   <td class="r"><b>${fmt(f.amt)}</b><div class="sub">${f.ch.split(" · ")[0]}</div></td>
   <td class="r ${f.days>=7?'stale':''}">${f.days}</td>
   <td><span class="risk ${riskCls(f.score)}">${f.score>.6?"HIGH":f.score>.35?"MED":"LOW"} ${f.score.toFixed(2)}</span></td>
-  <td><span class="sv ${uplift(f)>.4?'h':uplift(f)>.22?'m':'l'}">${Math.round(uplift(f)*100)}%</span><span class="qd ${quad(f)[1]}">${quad(f)[0]}</span></td>
-  <td class="r"><b>${fmt(evSaved(f))}</b></td>
+  <td><span class="sv ${suitBand(f)[1]}">${suitBand(f)[0]}</span><div class="svs">${Math.round(uplift(f)*100)}% estimated responsiveness · illustrative</div></td>
+  <td><span class="pb ${priBand(f)[1]}">${priBand(f)[0]}</span><div class="svs">${priBand(f)[2]}</div></td>
   <td><div class="reason">${f.rc[1]}</div><div class="act">${f.rc[2]}</div><div class="aiw"><span class="ln"><span class="k3">✦ WHY</span>${aiWH(f).w}</span><span class="ln"><span class="k4">HOW</span>${aiWH(f).h}</span></div></td></tr>`;
  }).join("");
 }
@@ -1015,9 +1037,9 @@ function renderDrawer(){
   <div class="cf"><b>✦ WHAT WOULD CHANGE IT</b>: ${cfText(f)}</div></div>
  <div class="dsec"><h4>WHAT A CALL CAN CHANGE · THIS IS WHAT THE QUEUE RANKS ON</h4>
   <div class="kv"><span>Chance this file stalls</span><span><b>${(f.score*100).toFixed(0)}%</b></span></div>
-  <div class="kv"><span>Chance a permitted contact changes that</span><span><b style="color:var(--ok)">${(uplift(f)*100).toFixed(0)}%</b></span></div>
-  <div class="kv" style="border-top:1px solid var(--bd);margin-top:4px;padding-top:5px"><span><b>Sanctioned value a call is expected to protect</b></span><span><b>${fmt(evSaved(f))}</b></span></div>
-  <div style="font-size:10px;color:var(--mid);margin-top:6px;line-height:1.5">Quadrant: <b>${quad(f)[0].toLowerCase()}</b>. Risk and persuadability are different questions. Ranking on risk alone spends the day on files that were always going to be lost. <i>Concept framework; the pilot estimates where each file actually sits.</i></div></div>
+  <div class="kv"><span>Intervention suitability</span><span><b style="color:var(--ok)">${suitBand(f)[0]}</b> · ${(uplift(f)*100).toFixed(0)}% illustrative</span></div>
+  <div class="kv" style="border-top:1px solid var(--bd);margin-top:4px;padding-top:5px"><span><b>What the queue does with it</b></span><span><b>${priBand(f)[0]}</b></span></div>
+  <div style="font-size:10px;color:var(--mid);margin-top:6px;line-height:1.5">Quadrant: <b>${quad(f)[0].toLowerCase()}</b>. Risk and responsiveness are different questions, and ranking on risk alone spends the day on files that were always going to be lost.<br><br>Internally the queue orders on sanctioned value weighted by both probabilities, so a large file that can still be moved outranks a small one. That weighting is a <b>ranking device only</b>; it is deliberately not shown as a rupee figure, because it is not recovery, revenue or profit and no single call delivers it.<br><br><i>A model trained on completed and dropped files predicts risk; it cannot prove a call caused completion. The true save rate is the <b>incremental</b> completion between a treated group and a held-back control, which the pilot measures. Until then, responsiveness here is illustrative.</i></div></div>
  <div class="dsec"><h4>CONDITIONS AND PAPERS</h4>
   <div class="chk"><span class="dot2 ok"></span>Sanction letter delivered</div>
   <div class="chk"><span class="dot2 ${f.esign?'ok':'no'}"></span>e-sign ${f.esign?"completed":"pending"}</div>
