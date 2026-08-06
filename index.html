@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aavas · Sanction Completion Desk, live concept prototype</title>
+<title>Aavas · AI Decision Platform, concept prototype</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--or:#2E3192;--ordk:#232678;--orlt:#EEF0F9;--ink:#1D1B1B;--mid:#6E6E6E;--bd:#E3E6EF;--bg:#F6F7FB;
@@ -80,6 +80,11 @@ tr:nth-child(n+9) .rank{background:#C9CCE8;color:#2E3192}
 .qd.q3{background:var(--oklt);color:#155F52}.qd.q4{background:#F1F3F8;color:var(--mid)}
 .risk{display:inline-block;padding:2px 8px;border-radius:3px;font-size:9.5px;font-weight:700;color:#fff;white-space:nowrap}
 .risk.hi{background:var(--bad)}.risk.md{background:var(--amb)}.risk.lo{background:var(--ok)}
+.aiw{font-size:9.5px;color:var(--mid);line-height:1.5;margin-top:5px;padding:5px 0 5px 9px;border-left:2px solid #C9CCE8;max-width:352px}
+.aiw .k3{font-size:8px;font-weight:700;letter-spacing:.7px;color:var(--or);margin-right:5px}
+.aiw .k4{font-size:8px;font-weight:700;letter-spacing:.7px;color:var(--ok);margin-right:5px}
+.aiw .ln{display:block;margin-bottom:3px}
+.aiw .ln:last-child{margin-bottom:0}
 .reason{font-size:10.5px;color:var(--ink)}
 .act{font-size:10.5px;color:var(--ordk);font-weight:700}
 .stale{color:var(--bad);font-weight:700}
@@ -411,6 +416,45 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
 .apbtn button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
 .apbtn button.rd{border-color:var(--amb);color:var(--amb)}
 .flagp{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.6px;background:var(--badlt);color:#A31217;border:1px solid #F5C9CB;border-radius:10px;padding:2px 8px;margin-left:7px}
+.appc{border:1px solid var(--bd);border-radius:8px;padding:9px 11px;margin-bottom:8px;background:#fff;cursor:pointer;position:relative}
+.appc:hover{background:#F7F9FE}
+.appc.pick{border-color:var(--or);box-shadow:inset 3px 0 0 var(--or);background:var(--orlt)}
+.appc.selL{outline:2px solid var(--or);outline-offset:-2px}
+.appc .ah{display:flex;align-items:center;gap:9px}
+.appc .asc{width:34px;height:34px;border-radius:8px;background:var(--or);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.appc.lo .asc{background:#B9BDD8}
+.appc .an{font-size:12.5px;font-weight:700;line-height:1.25}
+.appc .am{font-size:9.5px;color:var(--mid)}
+.appc .arow{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.bnd{font-size:8px;font-weight:700;letter-spacing:.4px;border-radius:8px;padding:2px 7px}
+.bnd.p{background:var(--oklt);color:#155F52}.bnd.s{background:#F1F3F8;color:var(--mid)}.bnd.w{background:var(--amblt);color:#8A6216}
+.stg{font-size:9px;background:var(--orlt);color:var(--ordk);border-radius:9px;padding:2px 8px}
+.blk2{font-size:9px;background:var(--badlt);color:#A31217;border-radius:9px;padding:2px 8px}
+.appc .aged{position:absolute;right:10px;top:10px;font-size:9px;color:var(--mid)}
+.appc .aged b{color:var(--bad)}
+.tatrow{display:flex;align-items:center;gap:9px;padding:4px 0;font-size:10.5px}
+.tatrow .tn{width:150px;color:var(--ink)}
+.tatrow .tb{flex:1;height:12px;background:#F1F3F8;border-radius:3px;overflow:hidden}
+.tatrow .tb i{display:block;height:100%;background:var(--or);border-radius:3px}
+.tatrow .tv{width:52px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.appsc{background:var(--orlt);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.appsc .t5{font-size:9px;letter-spacing:.8px;color:var(--ordk);font-weight:700}
+.appsc .v5{font-size:15px;font-weight:800;color:var(--ordk);margin-top:3px}
+.appsc .n5{font-size:9.5px;color:var(--mid);margin-top:4px;line-height:1.5}
+.fstrip{display:flex;align-items:flex-start;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:11px 14px 9px;margin-bottom:11px}
+.fnode{text-align:center;flex:none;width:104px}
+.fnode .dot3{width:11px;height:11px;border-radius:50%;background:var(--or);margin:0 auto 5px}
+.fnode.off .dot3{background:#C9CCE8}
+.fnode .lb3{font-size:10.5px;font-weight:700;color:var(--ordk)}
+.fnode.off .lb3{color:var(--mid)}
+.fnode .sb3{font-size:8.5px;color:var(--or);margin-top:3px;line-height:1.35;font-weight:700}
+.fconn{flex:1;padding-top:4px;min-width:60px}
+.fconn .line{height:2px;background:#C9CCE8;border-radius:2px}
+.fconn.on .line{background:var(--or)}
+.fconn.dash .line{background:none;border-top:2px dashed #B9BDD8;height:0}
+.fconn .cl{font-size:8.5px;color:var(--mid);text-align:center;margin-top:6px;line-height:1.35}
+.fconn.on .cl{color:var(--ordk);font-weight:700}
+.fconn.dash .cl{color:#8A6216}
 /* ================= P-2 PROSPECTS ================= */
 .p2wrap{display:grid;grid-template-columns:356px 1fr 372px;gap:0}
 .arith.slim{padding:9px 12px;margin-bottom:11px}
@@ -530,22 +574,20 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
  <div class="logo"><div class="m">Aavas</div><div class="tg">SAPNE AAPKE, SAATH HAMARA</div></div>
  <div class="appname"><div class="a">AI Decision Platform</div><div class="b">one data layer · one model registry · one approval log</div></div>
  <div class="mods">
-  <button id="mb0" onclick="setMod(0)">Field leads<small>P-2 · LEAD PRIORITISATION</small></button>
+  <button id="mb0" onclick="setMod(0)">Field<small>P-2 · FIELD PROPENSITY</small></button>
   <button id="mb1" onclick="setMod(1)">Pricing<small>P-1 · DYNAMIC YIELD</small></button>
   <button id="mb2" class="on" onclick="setMod(2)">Completion<small>P-3 · POST-SANCTION</small></button>
-  <button id="mb3" onclick="setMod(3)">Platform<small>SHARED FOUNDATION</small></button>
  </div>
  <div class="sp"></div>
  <div class="live paused"><div class="dot" id="ldot"></div><b id="ltxt">DEMO SIMULATION · PAUSED</b><button id="lbtn" onclick="toggleLive()">run</button></div>
  <button class="cpbtn" onclick="toggleCP()">✦ Copilot</button>
  <div class="clock"><div class="t" id="clk">09:12:04</div><div class="d">Demo scenario · Tuesday 4 August 2026 · Jaipur South</div></div>
 </div>
-<div class="ribbon"><span>CONCEPT PROTOTYPE · ILLUSTRATIVE DATA, NOT AAVAS RECORDS · NO PILOT HAS RUN</span><span id="ribmid" style="font-weight:700;letter-spacing:1px">P-3 · POST-SANCTION DROP-OFF PREDICTION AND INTERVENTION PRIORITISATION</span><span>SaxeCap · Aug 2026</span></div>
+
 <div class="subbar">
  <div><div class="mt" id="sb_t">Sanction Completion Desk</div><div class="ms" id="sb_s">predict which sanctioned files will stall, and rank them by what a call can change</div></div>
  <div class="roles2" id="rolebar"></div>
  <div class="sp" style="flex:1"></div>
- <div class="ready" id="ready"></div>
 </div>
 <div class="ticker" id="ticker"><b>09:07</b> &nbsp;File AAV-JPS-269310 · e-sign completed 41 minutes after sanction &nbsp;&nbsp;·&nbsp;&nbsp; <b>09:04</b> &nbsp;New sanction entered the queue · ₹14.2 L · Sanganer</div>
 
@@ -576,7 +618,7 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
 </div>
 <div class="main">
  <div class="list"><table>
-  <thead><tr><th style="width:34px"></th><th>CUSTOMER &amp; FILE</th><th class="r">AMOUNT</th><th class="r">DAYS</th><th>DROP-OFF RISK</th><th>SAVE CHANCE</th><th class="r">₹ A CALL PROTECTS</th><th>REASON &amp; NEXT ACTION</th></tr></thead>
+  <thead><tr><th style="width:34px"></th><th>CUSTOMER &amp; FILE</th><th class="r">AMOUNT</th><th class="r">DAYS</th><th>DROP-OFF RISK</th><th>SAVE CHANCE</th><th class="r">₹ A CALL PROTECTS</th><th>REASON · NEXT ACTION · ✦ WHY AND HOW</th></tr></thead>
   <tbody id="tb"></tbody></table>
  </div>
  <div class="drawer" id="drawer"></div>
@@ -584,87 +626,45 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
 </div>
 
 <!-- ================= CUSTOMER ================= -->
-<div id="view1" style="display:none">
-<div class="custwrap">
- <div>
-  <div class="filesel"><b>Viewing as customer of file:</b><br>
-   <select id="csel" onchange="cSel=this.value;renderCust()"></select>
-  </div>
-  <div class="phone">
-   <div class="sbar"><span id="pclk">09:12</span><span>Aavas Loan App</span><span>▮▮▮ 4G</span></div>
-   <div class="phead"><div class="lg">Aavas <small id="L_tag">Sapne Aapke, Saath Hamara</small></div>
-    <div class="langs">
-     <button id="lgH" class="on" onclick="setLang('hi')">हिन्दी</button>
-     <button id="lgE" onclick="setLang('en')">English</button>
-     <button onclick="voiceNote()" id="lgV">🔊 <span id="L_voice">सुनिए</span></button>
-    </div>
-   </div>
-   <div id="pbody"></div>
-   <div class="pfoot" id="L_foot"></div>
-  </div>
- </div>
- <div class="cnotes">
-  <h2 id="cn_t">What the customer sees, the day we approve them</h2>
-  <div class="sub2">Sent the same day the file is sanctioned, in the language chosen at login. This page and the credit manager's queue are two windows on the same file, upload a document here and watch the desk update.</div>
-  <div class="nb"><div class="t">The terms arrive before the doubt does</div><div class="b">Today the customer waits two or three days after approval. That is the window a competitor can still use. This page closes it.</div></div>
-  <div class="nb"><div class="t">One thing asked at a time</div><div class="b">The page names the single item holding the file, and nothing else.</div></div>
-  <div class="nb"><div class="t">Try it</div><div class="b">Press <b>“Take a photo and send”</b> on the phone, then switch to the Credit Manager view, the file's checklist updates, the queue re-ranks and a toast confirms it. Switch the language and the whole page follows.</div></div>
-  <div class="nb" style="border-left-color:var(--gold)"><div class="t" style="color:var(--gold)">Please note</div><div class="b">All names and figures are invented for illustration. No Aavas customer record was used.</div></div>
- </div>
-</div>
-</div>
+
 
 <!-- ================= BRANCH MANAGER ================= -->
-<div id="view2" style="display:none">
-<div class="bmwrap">
- <div class="bmgrid" id="bmtiles"></div>
- <div class="bmrow">
-  <div class="bmcard"><h3>WHY FILES ARE STOPPING · CODED REASONS · ILLUSTRATIVE MIX</h3><div id="reasons"></div>
-   <div style="font-size:10px;color:var(--mid);margin-top:8px">Files lost on price are routed to the pricing review, not to more calling.<br><b style="color:var(--ordk)">The unit economics:</b> a saved file is worth about ₹49,400 of first-year margin; a contact costs about ₹75. Capacity is the constraint, not cost, which is why the queue is ranked rather than the calling doubled.</div></div>
-  <div class="bmcard"><h3>COMPLETION · PILOT vs CONTROL GROUP, WEEKLY · ILLUSTRATIVE</h3>
-   <div class="wk" id="wk"></div>
-   <div class="leg"><div><span style="background:var(--or)"></span>Pilot branches</div><div><span style="background:#D8DBEC"></span>Control group</div><div style="margin-left:auto;font-weight:700;color:var(--ok)">+2.4 pp · illustrative</div></div>
-   <div style="font-size:10px;color:var(--mid);margin-top:7px;line-height:1.5"><b style="color:var(--ordk)">Illustrative evidence view.</b> No pilot has run. This is the shape of the readout a 90-day pilot would produce. <b>Decision rule: ≥2 points scale · 1 to 2 extend · below 1 point, or a complaint breach, stop.</b></div></div>
- </div>
- <div class="bmrow">
-  <div class="bmcard"><h3>BRANCH LEAGUE · SANCTION TO DISBURSEMENT</h3>
-   <table class="bmt"><thead><tr><th>BRANCH</th><th class="r">OPEN FILES</th><th class="r">AT RISK ₹</th><th class="r">MEDIAN DAYS</th><th class="r">COMPLETION 30D</th></tr></thead>
-   <tbody id="league"></tbody></table></div>
-  <div class="bmcard"><h3>NEEDS A DECISION TODAY</h3><div id="needs"></div></div>
- </div>
- <div class="bmcard" style="margin-bottom:14px"><h3>✦ WHAT THE MODEL LEARNED THIS MONTH · RETRAINED 1 AUGUST · DRIFT: NONE</h3>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;font-size:10.5px;line-height:1.55">
-   <div><b style="color:var(--or)">A new pattern.</b> A bureau enquiry by another lender within 5 days of our sanction now predicts drop-out 2.1×, it became the second-strongest signal and moved 4 files up the queue this week.</div>
-   <div><b style="color:var(--or)">A correction.</b> Files quiet for 10+ days were over-flagged: a third were simply migrant workers away from home. The model now weighs the customer opening their status page as contact.</div>
-   <div><b style="color:var(--or)">A handoff.</b> Files coded “lost on rate” cluster in two branches and one product. That cluster was passed to the pricing review, chasing it harder was the wrong tool.</div>
-  </div></div>
-</div>
-</div>
+
 </div><!-- /mod2 -->
 
 <!-- ############### MODULE: PROSPECTS (P-2) ############### -->
 <div id="mod0" style="display:none">
+<div id="p2lead">
  <div class="p2wrap">
   <div class="p2left">
    <div class="dayhd">
-    <div class="cap">Capacity today: 4 visits</div>
+    <div class="cap" id="p2cap">Capacity today: 4 visits</div>
     <div class="modeswitch">
      <button id="m2a" onclick="setP2('now')">Today's rule</button>
      <button id="m2b" class="on" onclick="setP2('rank')">Ranked queue</button>
     </div>
    </div>
-   <div style="font-size:10px;color:var(--mid);margin-bottom:10px;line-height:1.5">Ten leads reached this officer overnight. He has time for four. <b>Today</b> he works whichever four arrived first. <b>Ranked</b> he works the four most likely to reach sanction. Same day, same fuel, same four visit slots, different leads in them. Field capacity covers roughly 40% of leads (management estimate).</div>
+   <div style="font-size:10px;color:var(--mid);margin-bottom:10px;line-height:1.5" id="p2intro"></div>
    <div id="p2list"></div>
    <div style="font-size:9.5px;color:var(--mid);margin-top:6px;line-height:1.5;border-top:1px solid var(--bd);padding-top:8px">⬥ Dashed gold leads are the <b>held-back control group</b>, low-scoring leads that still get normal effort, so the improvement can be measured rather than asserted.</div>
   </div>
   <div class="p2right">
+   <div class="fstrip">
+    <div class="fnode"><div class="dot3"></div><div class="lb3">Lead</div><div class="sb3">the officer chooses<br>whom to work, here</div></div>
+    <div class="fconn dash"><div class="line"></div><div class="cl">lead to login<br><b>not measured today</b></div></div>
+    <div class="fnode off"><div class="dot3"></div><div class="lb3">Login</div></div>
+    <div class="fconn on"><div class="line"></div><div class="cl">38.34% today<br>the rate this initiative moves</div></div>
+    <div class="fnode"><div class="dot3"></div><div class="lb3">Sanction</div><div class="sb3">the effect is<br>measured here</div></div>
+    <div class="fconn mut"><div class="line"></div><div class="cl">77.94%, held flat<br>belongs to post-sanction</div></div>
+    <div class="fnode off"><div class="dot3"></div><div class="lb3">Disbursement</div></div>
+   </div>
    <div class="arith slim" id="p2ar"></div>
    <div class="midhd"><div class="nm3" id="p2nm"></div><div class="mt3" id="p2mt"></div></div>
    <div class="c3">
-    <div class="chartbox"><h5>HOW THIS SCORE IS BUILT, FROM THE BRANCH'S OWN BASE RATE</h5>
+    <div class="chartbox"><h5>HOW THIS PROSPECT PROPENSITY SCORE IS BUILT</h5>
      <svg id="p2score" viewBox="0 0 262 122" style="width:100%;height:122px"></svg>
      <div class="cap" id="p2scorecap"></div></div>
-    <div class="chartbox"><h5>WHAT THE LAST THIRTY LEADS LIKE THIS ONE DID</h5>
+    <div class="chartbox"><h5 id="p2funh">WHAT THE LAST THIRTY LIKE THIS ONE DID</h5>
      <svg id="p2fun" viewBox="0 0 262 122" style="width:100%;height:122px"></svg>
      <div class="cap" id="p2funcap"></div></div>
     <div class="chartbox c3f"><h5>HOW LONG LEADS LIKE THIS TAKE TO REACH AN APPLICATION</h5>
@@ -681,7 +681,7 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
     <div class="blkbody"><table class="mreg hatch"><thead><tr><th>CHANNEL</th><th class="r">LEADS</th><th class="r">SANCTIONED</th><th class="r">FUNDED</th><th class="r">COST PER FUNDED LOAN</th><th class="r">90+ AT 12M</th><th>DECISION</th></tr></thead><tbody id="chantb"></tbody></table></div>
     <div class="blkover">
      <div class="k2">THIS SCREEN CANNOT RUN TODAY</div>
-     <div class="h2b">Blocked on decision 4: twelve months of lead records with source and outcome</div>
+     <div class="h2b">This needs twelve months of lead history with the sourcing channel and the final outcome</div>
      <div class="b2">Every lead already carries its source in Salesforce from the moment it arrives. The signal exists; it has simply never been joined to what the loan finally did. One extraction turns this from the largest unsized opportunity in the readout into a sized initiative. <b>Owner: Sales and Data · Week 2.</b> Channel optimisation is sequenced after lead lineage is stable and is not valued in the first pilot.</div>
      <button onclick="document.getElementById('chanblk').classList.add('show')">Show what the extraction would produce</button>
     </div>
@@ -689,6 +689,9 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
   </div>
   <div class="p2drawer" id="p2drawer"></div>
  </div>
+</div><!-- /p2lead -->
+
+
 </div><!-- /mod0 -->
 
 <!-- ############### MODULE: PRICING (P-1) ############### -->
@@ -702,6 +705,7 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
     <div style="margin-bottom:12px" id="p1file"></div>
     <h3>HOW THE GRID GETS TO ITS REFERENCE RATE · CONSTRUCTED ILLUSTRATION</h3>
     <div class="stack" id="p1stack"></div>
+    <div style="font-size:9.5px;color:var(--mid);margin-top:8px;line-height:1.5">The grid stays. It becomes the floor the recommendation has to respect and the reference every deviation is measured against. <b style="color:#2E3192">Proposed decision rule at the gate: scale only at &#8805;10 bps of net retained yield, with charge recovery validated separately.</b></div>
     <div class="chartbox" style="margin-top:11px"><h5>WHAT THE DISCOUNT COSTS, IN MARGIN</h5>
      <svg id="p1bridge" viewBox="0 0 262 96" style="width:100%;height:96px"></svg>
      <div class="cap" id="p1bridgecap"></div></div>
@@ -770,24 +774,7 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
 </div><!-- /mod1 -->
 
 <!-- ############### MODULE: PLATFORM ############### -->
-<div id="mod3" style="display:none">
- <div class="plat">
-  <div class="pstrip" id="plstrip"></div>
-  <div class="prow">
-   <div class="pcard"><h3>ONE REGISTRY · TEN ESTIMATION AND GENERATION MODELS PLUS ONE RULES SERVICE · ALL PROPOSED</h3>
-    <table class="mreg"><thead><tr><th>MODEL</th><th>INITIATIVE</th><th>OWNER</th><th>STATE</th><th>CONTROL GROUP</th></tr></thead><tbody id="mregtb"></tbody></table></div>
-   <div>
-    <div class="pcard" style="margin-bottom:14px"><h3>ONE APPROVAL AND OVERRIDE LOG · ACROSS ALL THREE · ILLUSTRATIVE EVENTS</h3><div class="bd2"><div class="feed" id="plfeed"></div></div></div>
-    <div class="pcard"><h3>ONE CONTROL-GROUP FRAMEWORK · NOTHING SCALES ON THE ESTIMATE ALONE</h3><div class="bd2" id="plcg"></div></div>
-   </div>
-  </div>
-  <div class="prow">
-   <div class="pcard"><h3>ONE CASE AND CUSTOMER DATA LAYER · BUILT ONCE, READ BY THREE</h3><div class="bd2"><div class="lay" id="pllay"></div>
-    <div style="font-size:9.5px;color:var(--mid);margin-top:9px;line-height:1.5">Three initiatives, three front ends, one set of entities. This is why the full build is ₹12.5 to 16.8 Cr for three rather than three times over, and why the shared foundation is sequenced alongside the pilots rather than after them.</div></div></div>
-   <div class="pcard"><h3>THE FIVE DECISIONS THAT UNBLOCK THE BUILD</h3><div class="bd2" id="pldec"></div></div>
-  </div>
- </div>
-</div><!-- /mod3 -->
+
 
 </div>
 
@@ -804,7 +791,6 @@ input[type=range]{width:100%;accent-color:#2E3192;height:22px}
   <button onclick="cpAsk('What did the agent do overnight?')">Agent overnight?</button>
   <button onclick="cpAsk('Where are we giving away discount?')">Giving away discount?</button>
   <button onclick="cpAsk('Which sourcing channel is worth paying for?')">Which channel pays?</button>
-  <button onclick="cpAsk('Why is this one platform and not three?')">One platform, not three?</button>
  </div>
  <div class="cpi"><input id="cpin" placeholder="Ask about the book…" onkeydown="if(event.key==='Enter')cpAsk(this.value)"><button onclick="cpAsk($('cpin').value)">Ask</button></div>
 </div>
@@ -872,7 +858,7 @@ for(let i=0;i<40;i++) FILES.push(mkFile(i,false));
 FILES[0]=Object.assign(FILES[0],{nm:"Ramesh Chandra Sharma",id:"AAV-JPS-268841",amt:18.4,days:11,rc:RC[0],score:.78,rate:"13.75",asked:22.0,esign:true,ownc:false,legal:"open",prod:"Loan Against Property",seg:"Self-employed · assessed income",area:"Sanganer",ch:"Direct · RO"});
 
 /* ---------------- state ---------------- */
-let sel=FILES[0].id, filt="all", live=true, cSel=FILES[0].id, lang="hi";
+let sel=FILES[0].id, filt="all", live=false, cSel=FILES[0].id, lang="hi";
 const $=id=>document.getElementById(id);
 
 /* ---------------- helpers ---------------- */
@@ -896,6 +882,45 @@ function quad(f){
  return hi&&mv?["PERSUADABLE","q1"]:hi?["LOST REGARDLESS","q2"]:mv?["EASY WIN","q3"]:["COMPLETES ANYWAY","q4"];
 }
 function pri(f){return evSaved(f);}
+function aiWH(f){
+ const d=f.days, gap=(f.asked-f.amt).toFixed(1);
+ switch(f.rc[0]){
+  case "comp":
+   if(!f.esign) return {w:"A competing lender pulled this customer's bureau on day "+Math.max(1,d-3)+", and our own agreement is still unsigned.",
+     h:"Call today inside the pre-approved retention range of −25 bps, so the offer lands before their paperwork starts."};
+   if(f.contacted) return {w:"We have spoken once and nothing has moved since. The live gap is ₹"+gap+" L of amount, not rate.",
+     h:"Test a top-up against the same collateral before spending any of the retention range on a price this customer has not actually asked about."};
+   return {w:"A competitor bureau enquiry landed after our sanction, and ₹"+gap+" L more was asked than we approved.",
+     h:"Confirm the approved terms first. The retention range is there if rate turns out to be the real issue, and it costs nothing to check."};
+  case "docs":
+   if(f.ownc) return {w:"The contribution proof has already arrived. What is left is verification on our side, not anything the customer still owes us.",
+     h:"Clear it internally and tell them it is done. A "+(d>10?"fourth":"third")+" reminder on a file that is waiting on us is the fastest way to lose it."};
+   if(d>10) return {w:"One document outstanding for "+d+" days, with the reminder allowance already used.",
+     h:"Stop reminding and book a field pickup. At this age a doorstep visit converts several times better than another message."};
+   return {w:"The file is one document short and it is "+d+" days old, which is still inside the window where these move.",
+     h:"Send the upload link now. If it is unused by this evening the system books a pickup for tomorrow morning."};
+  case "legal":
+   if(d>12) return {w:"The query has sat "+d+" days on our side of the file, and the customer has heard nothing while it did.",
+     h:"Escalate inside the legal desk and send a status note. On an internal block, silence reads to the customer as rejection."};
+   return {w:"The block is ours, not the customer's. Nothing they do next changes the outcome.",
+     h:"Route it on a 48-hour clock and send a status note. A chase call here adds worry and moves nothing."};
+  case "amt":
+   if(+gap>3) return {w:"The ask is ₹"+gap+" L above what was sanctioned, which is too wide a gap to close on price.",
+     h:"Re-open the valuation or test a co-applicant before anyone discusses basis points."};
+   return {w:"Only ₹"+gap+" L separates what was asked from what was sanctioned.",
+     h:"A top-up against the same collateral usually closes this without touching the rate at all."};
+  case "silent":
+   if(f.contacted) return {w:"Contacted once, then "+d+" days of nothing, and the status page has never been opened.",
+     h:"One final attempt, then close and code it, so the reason enters the record rather than disappearing."};
+   return {w:"No contact achieved at all in "+d+" days.",
+     h:"Try a different number and a different hour before writing it off. A third of these turn out to be migrant workers away from home."};
+  default:
+   if(f.score>0.6) return {w:"Booked above the usual range for this profile, and the customer has noticed.",
+     h:"Confirm the full charge schedule, then flag it to the pricing review. More calling does not fix a price."};
+   return {w:"Priced above the band this profile normally receives.",
+     h:"Charges first, then a pricing flag. This belongs to the pricing desk, not to the calling queue."};
+ }
+}
 function riskCls(s){return s>.6?"hi":(s>.35?"md":"lo");}
 function fmt(n){return "₹"+n.toFixed(1)+" L";}
 function toast(msg,cls){
@@ -919,7 +944,7 @@ function renderKpis(){
  [open.filter(f=>quad(f)[1]==="q1"||quad(f)[1]==="q3").length,"files a call could still move<br>persuadable or easy win",""],
  [silent.length,"past day 7 with no<br>contact recorded","warn"],
  [saved+6,"files moved again after<br>contact, this week","good"],
- ["+2.4 pp","illustrative pilot vs control<br>scale threshold is +2.0 pp","good"]];
+ ["+2.4 pp","illustrative pilot vs control<br>proposed scale threshold +2.0 pp","good"]];
  $("kpis").innerHTML=k.map(x=>`<div class="kpi ${x[2]}"><div class="v">${x[0]}</div><div class="l">${x[1]}</div></div>`).join("");
 }
 
@@ -964,7 +989,7 @@ function renderRows(){
   <td><span class="risk ${riskCls(f.score)}">${f.score>.6?"HIGH":f.score>.35?"MED":"LOW"} ${f.score.toFixed(2)}</span></td>
   <td><span class="sv ${uplift(f)>.4?'h':uplift(f)>.22?'m':'l'}">${Math.round(uplift(f)*100)}%</span><span class="qd ${quad(f)[1]}">${quad(f)[0]}</span></td>
   <td class="r"><b>${fmt(evSaved(f))}</b></td>
-  <td><div class="reason">${f.rc[1]}</div><div class="act">${f.rc[2]}</div></td></tr>`;
+  <td><div class="reason">${f.rc[1]}</div><div class="act">${f.rc[2]}</div><div class="aiw"><span class="ln"><span class="k3">✦ WHY</span>${aiWH(f).w}</span><span class="ln"><span class="k4">HOW</span>${aiWH(f).h}</span></div></td></tr>`;
  }).join("");
 }
 
@@ -978,7 +1003,7 @@ function renderDrawer(){
   [f.ch.startsWith("Direct")?"Direct-sourced, historically higher completion":"Connector-sourced","−0.1"]];
  $("drawer").innerHTML=`
  <div class="dh"><div class="n">${f.nm}</div><div class="m">${f.id} · sanctioned ${f.days} days ago · ${f.seg}</div>
- <button class="cbtn" onclick="cSel='${f.id}';setRole(1)">📱 View as this customer</button></div>
+ </div>
  <div class="dsec"><h4>THE FILE</h4>
   <div class="kv"><span>Sanctioned</span><span>${fmt(f.amt)} · ${f.prod}</span></div>
   <div class="kv"><span>Customer asked for</span><span>${fmt(f.asked)}</span></div>
@@ -1064,6 +1089,7 @@ function setLang(l){lang=l;$("lgH").classList.toggle("on",l==="hi");$("lgE").cla
 function voiceNote(){$("L_voice").textContent=(lang==="hi"?HI:EN).vplay;setTimeout(()=>{$("L_voice").textContent=(lang==="hi"?HI:EN).voice;},2600);}
 function emi(amt,rate,yrs){const P=amt*100000,r=rate/1200,n=yrs*12;return Math.round(P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1));}
 function renderCust(){
+ if(!$("pbody")) return;
  const T=lang==="hi"?HI:EN, f=FILES.find(x=>x.id===cSel)||FILES[0];
  const dz=f.days;
  $("csel").innerHTML=FILES.slice(0,12).map(x=>`<option value="${x.id}" ${x.id===cSel?'selected':''}>${x.nm} · ${x.id} · ${fmt(x.amt)}</option>`).join("");
@@ -1112,6 +1138,7 @@ function custUpload(id){
 
 /* ---------------- branch manager ---------------- */
 function renderBM(){
+ if(!$("bmtiles")) return;
  const open=FILES.filter(f=>f.status==="open");
  const atRisk=open.filter(f=>f.score>.6).reduce((a,f)=>a+f.amt,0)/100;
  $("bmtiles").innerHTML=[
@@ -1136,7 +1163,7 @@ function renderBM(){
 /* ---------------- roles ---------------- */
 function setRole(r){
  ROLE=r;
- [0,1,2].forEach(i=>{$("view"+i).style.display=i===r?"":"none";const b=$("rb"+i);if(b)b.classList.toggle("on",i===r);});
+ [0,1,2].forEach(i=>{const v=$("view"+i); if(v) v.style.display=i===r?"":"none"; const b=$("rb"+i); if(b) b.classList.toggle("on",i===r);});
  if(r===1) renderCust(); if(r===2) renderBM();
 }
 
@@ -1322,39 +1349,204 @@ function confirmCall(){
 }
 
 
+
+/* ================================================================
+   P-2 · LOGIN TO SANCTION · FILE PROGRESSION
+   A different question from the tab beside it: not which prospect to
+   visit, but which logged application needs attention next and what
+   action moves it. Different inputs, different model, different KPI.
+   Its value is NOT additive to the before-login tab; both sit inside
+   the same ₹15.2 to 49.4 Cr initiative.
+   ================================================================ */
+const BLK={
+ pd:  {lbl:"Personal Discussion pending", own:"Credit Coordinator", alt:"Relationship Officer",
+       act:"Schedule the Personal Discussion. The credit coordinator holds the slot; the officer only has to confirm when the customer can attend."},
+ fv:  {lbl:"Field verification pending", own:"Relationship Officer", alt:"Technical Team",
+       act:"Complete field verification. Territory fit puts this with the local officer; the technical team is the alternative if site access is the obstacle."},
+ legal:{lbl:"Legal query open", own:"Legal Desk", alt:"Credit Coordinator",
+       act:"Route the legal query to the legal desk on a 48-hour clock and tell the customer where the file stands. No chase call: the block is ours, not theirs."},
+ tech:{lbl:"Technical valuation pending", own:"Technical Team", alt:"Relationship Officer",
+       act:"Book the technical valuation. Nothing else on this file can move until the report lands, so chasing anything else is wasted effort."},
+ own: {lbl:"Own-contribution proof outstanding", own:"Relationship Officer", alt:"Credit Coordinator",
+       act:"Own-contribution proof remains outstanding. Ask the customer to upload it through the approved channel today. If it is not received inside the agreed window, keep the file in the follow-up queue."},
+ kyc: {lbl:"Applicant information incomplete", own:"Relationship Officer", alt:"Credit Coordinator",
+       act:"Request the missing applicant information, naming the exact fields. A general reminder on an incomplete file produces another incomplete file."},
+ credit:{lbl:"Credit query raised", own:"Credit Coordinator", alt:"Relationship Officer",
+       act:"Respond to the credit query with the evidence attached. This file is one answer away from a decision."}};
+const APPS=[
+ {id:"AAV-JPS-271044",nm:"Sunita Prajapat",amt:13.1,prd:"Self-construction",ar:"Sanganer",band:"Priority",dr:85,dl:6,stage:"Personal Discussion",resp:"Responsive",blk:"pd"},
+ {id:"AAV-JPS-270884",nm:"Om Prakash Bairwa",amt:28.5,prd:"Purchase",ar:"Malviya Nagar",band:"Priority",dr:95,dl:3,stage:"Credit review",resp:"Responsive",blk:"credit"},
+ {id:"AAV-JPS-270918",nm:"Kailash Meena",amt:11.4,prd:"Self-construction",ar:"Sanganer",band:"Standard",dr:55,dl:14,stage:"Document collection",resp:"Slow",blk:"own"},
+ {id:"AAV-JPS-270903",nm:"Guddi Devi Regar",amt:7.8,prd:"Home improvement",ar:"Bassi",band:"Watch",dr:55,dl:9,stage:"Legal query",resp:"Slow",blk:"legal"},
+ {id:"AAV-JPS-271102",nm:"Hansraj Gurjar",amt:16.5,prd:"Purchase",ar:"Mansarovar",band:"Priority",dr:90,dl:4,stage:"Field verification",resp:"Responsive",blk:"fv"},
+ {id:"AAV-JPS-271088",nm:"Savitri Meena",amt:12.8,prd:"Self-construction",ar:"Jagatpura",band:"Standard",dr:62,dl:11,stage:"Personal Discussion",resp:"Slow",blk:"pd"},
+ {id:"AAV-JPS-271061",nm:"Bhanwar Lal Jat",amt:21.0,prd:"Loan against property",ar:"Vaishali Nagar",band:"Priority",dr:78,dl:7,stage:"Technical valuation",resp:"Responsive",blk:"tech"},
+ {id:"AAV-JPS-271119",nm:"Meera Khatik",amt:6.9,prd:"Home improvement",ar:"Pratap Nagar",band:"Watch",dr:45,dl:15,stage:"Applicant information",resp:"Silent",blk:"kyc"},
+ {id:"AAV-JPS-271095",nm:"Rekha Solanki",amt:17.6,prd:"MSME loan",ar:"Amer Road",band:"Standard",dr:88,dl:5,stage:"Credit review",resp:"Responsive",blk:"credit"},
+ {id:"AAV-JPS-269267",nm:"Phool Chand Regar",amt:25.6,prd:"Purchase",ar:"Mansarovar",band:"Standard",dr:50,dl:12,stage:"Co-applicant KYC",resp:"Slow",blk:"kyc"}];
+let apMode="rank", selA=0;
+function bandCls(b){return b==="Priority"?"p":b==="Watch"?"w":"s";}
+function apFacs(a){
+ const base=38.3, rows=[
+  ["App Score, version 2 · "+a.band+" band", a.band==="Priority"?8:a.band==="Watch"?-5:1],
+  ["Document readiness "+a.dr+"%", +((a.dr-65)*0.18).toFixed(1)],
+  ["Logged "+a.dl+" days ago", a.dl<=5?3:a.dl<=10?0:+(-(a.dl-10)*0.6).toFixed(1)],
+  ["Customer "+a.resp.toLowerCase(), a.resp==="Responsive"?5:a.resp==="Slow"?-3:-7],
+  [BLK[a.blk].lbl, a.blk==="legal"?-7:a.blk==="tech"?-6:a.blk==="kyc"?-5:a.blk==="pd"?-3:a.blk==="fv"?-2:a.blk==="own"?-2:-1]];
+ return {base,rows};
+}
+APPS.forEach(a=>{const F=apFacs(a); a.sc=Math.round(F.base+F.rows.reduce((x,r)=>x+r[1],0));});
+function apFunnel(a){
+ const L=30, d=Math.round(L*(0.55+a.sc/300)), pd=Math.round(d*(0.62+a.sc/400)),
+       cr=Math.round(pd*(0.70+a.sc/500)), sn=Math.round(cr*(0.62+a.sc/350));
+ return [["Logged",L],["Documents ready",d],["PD completed",pd],["Credit reviewed",cr],["Sanctioned",sn]];
+}
+function apTime(a){
+ const peak=Math.max(1,Math.round(9-a.sc/13)+(a.blk==="legal"?4:a.blk==="tech"?3:0));
+ const bins=[1,2,3,4,5,6,7,8,9,10,11,12];
+ return {bins,vals:bins.map(x=>Math.round(24*Math.exp(-Math.pow(x-peak,2)/6))+((x*7919)%3)),peak};
+}
+function apSel(){
+ const base = apMode==="rank" ? APPS.slice().sort((x,y)=>y.sc-x.sc) : APPS.slice().sort((x,y)=>y.dl-x.dl);
+ return base.slice(0,4);
+}
+function setAppMode(m){apMode=m;$("am2a").classList.toggle("on",m==="old");$("am2b").classList.toggle("on",m==="rank");apRender();}
+function apOpen(i){selA=i;apRender();}
+function apRender(){
+ if(!$("aplist")) return;
+ const sel=apSel(), ids=sel.map(a=>a.nm);
+ const order = apMode==="rank" ? APPS.slice().sort((x,y)=>y.sc-x.sc) : APPS.slice().sort((x,y)=>y.dl-x.dl);
+ $("apcap").textContent="Capacity today: 4 priority actions";
+ $("aplist").innerHTML=order.map(a=>{const on=ids.indexOf(a.nm)>=0, ai=APPS.indexOf(a);
+  return '<div class="appc '+(on?"pick":"")+' '+(a.sc<40?"lo":"")+' '+(ai===selA?"selL":"")+'" onclick="apOpen('+ai+')">'+
+   '<div class="aged">day <b>'+a.dl+'</b></div>'+
+   '<div class="ah"><div class="asc">'+a.sc+'</div><div><div class="an">'+a.nm+(on?' <span style="color:#155F52;font-size:10px">· working today</span>':'')+'</div>'+
+   '<div class="am">'+a.ar+' · ₹'+a.amt.toFixed(1)+' L · '+a.prd+'</div></div></div>'+
+   '<div class="arow"><span class="bnd '+bandCls(a.band)+'">APP SCORE · '+a.band.toUpperCase()+'</span><span class="stg">'+a.stage+'</span><span class="blk2">'+BLK[a.blk].lbl+'</span></div></div>';}).join("");
+ const avg=x=>x.reduce((p,q)=>p+q.sc,0)/x.length, age=x=>x.reduce((p,q)=>p+q.dl,0);
+ const rk=APPS.slice().sort((x,y)=>y.sc-x.sc).slice(0,4), od=APPS.slice().sort((x,y)=>y.dl-x.dl).slice(0,4);
+ $("apar").innerHTML=
+  '<div style="font-size:9.5px;letter-spacing:.9px;color:var(--mid);font-weight:700;margin-bottom:7px">THE SAME FOUR ACTIONS, TWO WAYS TO CHOOSE THEM</div>'+
+  '<div class="row2"><span class="lb2"><b>Arrival order</b>, any four of the ten logged applications</span><span class="n1">'+avg(APPS).toFixed(1)+'%</span><span class="n1">'+(avg(APPS)*4/100).toFixed(2)+'</span></div>'+
+  '<div class="row2 win"><span class="lb2"><b>Ranked</b>, the four the next action can actually move</span><span class="n1">'+avg(rk).toFixed(1)+'%</span><span class="n1">'+(avg(rk)*4/100).toFixed(2)+'</span></div>'+
+  '<div style="display:flex;gap:14px;font-size:9px;color:var(--mid);margin-top:4px"><span style="flex:1"></span><span style="width:56px;text-align:right">LOGIN TO SANCTION</span><span style="width:56px;text-align:right">SANCTIONS</span></div>'+
+  '<div style="font-size:10px;color:var(--mid);margin-top:7px;padding-top:6px;border-top:1px solid #DDE1F2">Worked <b>oldest first</b> instead, the same four slots carry '+age(od)+' days of ageing and an average of '+avg(od).toFixed(0)+'%, against '+age(rk)+' days and '+avg(rk).toFixed(0)+'% ranked. Ageing alone points the day at files that are old <b>because</b> they are blocked on credit, legal or technical work; those are routed to the owner who can clear them.</div>'+
+  '<div class="gain slim"><b>This tab carries no value in the readout.</b> The sized initiative is the before-login one; this is the logical extension, and it moves the same conversion metric, which is exactly why the two are never added.<br><br>It also uses information the readout deliberately keeps out of the sized model — the existing <b>App Score</b>, document readiness, stage ageing — because by this point the application exists. <i>Operating measures: login-to-sanction conversion and stage turnaround. No rupee value is claimed here.</i></div>';
+ const T=[["Document collection",5.2],["Personal Discussion",2.8],["Field verification",3.1],["Technical valuation",4.4],["Legal query",6.7],["Credit review",2.2]];
+ const mx=Math.max.apply(null,T.map(t=>t[1]));
+ $("aptat").innerHTML=T.map(t=>'<div class="tatrow"><div class="tn">'+t[0]+'</div><div class="tb"><i style="width:'+(t[1]/mx*100)+'%"></i></div><div class="tv">'+t[1].toFixed(1)+' d</div></div>').join("")+
+  '<div style="font-size:9.5px;color:var(--mid);margin-top:7px;line-height:1.5">Stage turnaround is an operating measure on this tab. It is <b>not</b> valued here: turnaround sits under post-sanction drop-off in the readout. Legal sits longest and is the least visible, because nothing is timestamped against it today.</div>';
+ $("apoff").innerHTML='<div style="font-size:11px;line-height:1.6"><b style="color:var(--amb)">◑ Offline · 3 action outcomes queued</b><br>The queue, the scores and the recommended actions are held on the handset. Outcomes captured without signal sync when the officer is back in range.</div>';
+ $("apwhy").innerHTML="<b style='color:#8A6216'>Not the model the readout sized.</b> That one scores prospects before login and deliberately excludes application scores. Once the application exists, richer information is available and the question changes. It is no longer which prospect to visit, it is <b>which logged application needs attention next and which action moves it</b>. The inputs change with it: the existing <b>App Score</b>, document readiness, days at the current stage, pending Personal Discussion or field verification, open legal and technical queries, and how the customer has responded so far.<br><br><b>Built only from information available when the queue is ranked. Future outcomes are never used.</b> The App Score is one input alongside the rest; it is not treated as a probability of sanction on its own.";
+ apMid();
+}
+function apMid(){
+ if(!$("apdrawer")) return;
+ const a=APPS[selA]; if(!a) return;
+ const working=apSel().indexOf(a)>=0;
+ $("apnm").textContent=a.nm;
+ $("apmt").innerHTML=a.id+" · "+a.ar+" · ₹"+a.amt.toFixed(1)+" L · "+a.prd+" · logged "+a.dl+" days ago"+
+  (working?' · <b style="color:#155F52">working today</b>':' · <span style="color:var(--mid)">not in today\'s four</span>');
+ const F=apFacs(a), W=262,H=132,L=8,B=16;
+ let items=[["Branch login-to-sanction base, FY26",F.base,"base"]].concat(F.rows.map(r=>[r[0],r[1],r[1]>=0?"pos":"neg"]));
+ items.push(["This application",a.sc,"tot"]);
+ const rowH=(H-B-6)/items.length, mx=Math.max(80,a.sc+12);
+ let g="";
+ items.forEach((it,i)=>{const y=6+i*rowH, val=it[1], isRun=it[2]==="base"||it[2]==="tot";
+  const w=(Math.abs(val)/mx)*(W-L-92);
+  const col=it[2]==="base"?"#B9BDD8":it[2]==="tot"?"#2E3192":it[2]==="pos"?"#1F7A6B":"#ED1C24";
+  g+='<rect x="'+L+'" y="'+(y+2)+'" width="'+Math.max(2,w)+'" height="'+(rowH-6)+'" fill="'+col+'" rx="1.5"/>';
+  g+='<text x="'+(L+Math.max(2,w)+5)+'" y="'+(y+rowH/2+1)+'" font-size="7.2" fill="'+(isRun?"#1D1B1B":"#6E6E6E")+'" font-family="Arial"'+(isRun?' font-weight="bold"':'')+'>'+
+     (isRun?val.toFixed(1)+"%":(val>0?"+":"")+val.toFixed(1))+' · '+(it[0].length>36?it[0].slice(0,35)+"…":it[0])+'</text>';});
+ $("apscore").innerHTML=g;
+ $("apscorecap").innerHTML="Built only from information available when the queue is ranked. <b>Future outcomes are never used.</b> The App Score is one input, not the answer.";
+ const fn=apFunnel(a), W2=262,H2=132,B2=26,bw=(W2-16)/fn.length;
+ let g2="";
+ fn.forEach((f,i)=>{const hh=(f[1]/30)*(H2-B2-16), x=8+i*bw, y=H2-B2-hh;
+  g2+='<rect x="'+x+'" y="'+y+'" width="'+(bw-6)+'" height="'+Math.max(1,hh)+'" fill="'+(i===fn.length-1?"#1F7A6B":"#C9CCE8")+'" rx="2"/>';
+  g2+='<text x="'+(x+(bw-6)/2)+'" y="'+(y-3)+'" font-size="8" font-weight="bold" fill="#1D1B1B" text-anchor="middle" font-family="Arial">'+f[1]+'</text>';
+  const w1=f[0].split(" ");
+  g2+='<text x="'+(x+(bw-6)/2)+'" y="'+(H2-14)+'" font-size="6.2" fill="#9C9C9C" text-anchor="middle" font-family="Arial">'+w1[0]+'</text>';
+  if(w1[1]) g2+='<text x="'+(x+(bw-6)/2)+'" y="'+(H2-6)+'" font-size="6.2" fill="#9C9C9C" text-anchor="middle" font-family="Arial">'+w1[1]+'</text>';});
+ $("apfun").innerHTML=g2;
+ $("apfuncap").innerHTML="Of thirty comparable logged applications, <b>"+fn[4][1]+" reached sanction</b>. Disbursement is deliberately not shown: sanction to disbursement belongs to the third initiative and is never added to this one.";
+ const t=apTime(a), W3=540,H3=92,B3=16, mv=Math.max.apply(null,t.vals), bw3=(W3-20)/t.bins.length;
+ let g3='<line x1="10" y1="'+(H3-B3)+'" x2="'+(W3-10)+'" y2="'+(H3-B3)+'" stroke="#E3E6EF"/>';
+ t.vals.forEach((v,i)=>{const hh=(v/mv)*(H3-B3-14), x=10+i*bw3, y=H3-B3-hh;
+  g3+='<rect x="'+x+'" y="'+y+'" width="'+(bw3-5)+'" height="'+Math.max(1,hh)+'" fill="'+(t.bins[i]===t.peak?"#2E3192":"#C9CCE8")+'" rx="1.5"/>';
+  g3+='<text x="'+(x+(bw3-5)/2)+'" y="'+(H3-4)+'" font-size="7" fill="#9C9C9C" text-anchor="middle" font-family="Arial">'+t.bins[i]+'</text>';});
+ g3+='<text x="'+(W3-10)+'" y="11" font-size="7.5" fill="#9C9C9C" text-anchor="end" font-family="Arial">days at the current stage</text>';
+ $("aptime").innerHTML=g3;
+ $("aptimecap").innerHTML="Comparable applications clear <b>"+a.stage.toLowerCase()+"</b> around day "+t.peak+". This one is on day "+a.dl+" since login, which is "+(a.dl>t.peak+3?"<b>behind its cohort</b>":"inside the normal window")+".";
+ const B2K=BLK[a.blk];
+ $("apdrawer").innerHTML=`
+ <div class="dh"><div class="n">${a.nm}</div><div class="m">${a.id} · ${a.stage} · logged ${a.dl} days ago</div></div>
+ <div class="dsec"><div class="appsc"><div class="t5">APP SCORE · AAVAS'S EXISTING MODEL</div>
+   <div class="v5">${a.band} band · version 2</div>
+   <div class="n5">Calculated after login QC. <b>One input</b> alongside document readiness, ageing, pending actions and customer responsiveness, and never treated as a probability of sanction on its own. The readout's sized model excludes application scores entirely, because at prospect stage they do not exist.</div></div>
+  <div class="kv"><span>Document readiness</span><span><b>${a.dr}%</b></span></div>
+  <div class="kv"><span>Days since login</span><span><b>${a.dl}</b></span></div>
+  <div class="kv"><span>Customer responsiveness</span><span><b>${a.resp}</b></span></div>
+  <div class="kv"><span>Progression score</span><span><b>${a.sc}%</b> chance of reaching sanction</span></div></div>
+ <div class="dsec"><h4>RECOMMENDED NEXT ACTION</h4>
+  <div class="script"><div class="lbl">THE OWNER DECIDES · THE SYSTEM PROPOSES</div>${B2K.act}</div></div>
+ <div class="dsec"><h4>RECOMMENDED OWNER · ROUTED TO THE BLOCKER, NOT THE OFFICER</h4>
+  <div class="kv"><span>Recommended owner</span><span><b>${a.owner||B2K.own}</b></span></div>
+  <div class="kv"><span>Alternative owner</span><span>${B2K.alt}</span></div>
+  <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+   <select id="apowner" class="sortsel" style="flex:1;min-width:130px"><option>Relationship Officer</option><option>Credit Coordinator</option><option>Legal Desk</option><option>Technical Team</option></select>
+   <select id="apreason" class="sortsel" style="flex:1;min-width:130px"><option value="">Reason…</option><option value="specialist">Needs a specialist</option><option value="capacity">Owner is at capacity</option><option value="access">Site or document access</option><option value="known">Already handling this customer</option></select>
+   <button style="border:1px solid var(--or);background:var(--or);color:#fff;border-radius:6px;padding:7px 11px;font-size:10.5px;font-weight:700" onclick="apReassign(${selA})">Reassign</button></div>
+  ${a.owner?'<div style="font-size:10px;color:#8A6216;margin-top:7px"><b>Reassigned to '+a.owner+'</b> · reason recorded: '+a.rreason+'</div>':''}</div>
+ <div class="dsec"><h4>WHAT COMPARABLE APPLICATIONS DID</h4>
+  <div style="font-size:10.5px;line-height:1.6">Of thirty logged applications at this branch with the same product, ticket band and App Score band: <b>${fn[1][1]} reached document readiness</b>, ${fn[2][1]} completed the Personal Discussion, ${fn[3][1]} were credit reviewed and <b>${fn[4][1]} were sanctioned</b>. Median time at the current stage: <b>${t.peak} days</b>.</div></div>
+ <div class="dsec"><h4>RECORD THE ACTION OUTCOME · THIS LINKS THE RECOMMENDATION TO PROGRESSION</h4>
+  <div class="p2og">${STG[1].outc.map(o=>'<button onclick="apOut('+selA+',\''+o[0]+'\')"><b>'+o[1]+'</b><span>'+o[2]+'</span></button>').join("")}</div>
+  <div style="font-size:9.5px;color:var(--mid);line-height:1.5">Today nothing records whether the recommended action was taken, or whether the file moved afterwards. Each of these buttons writes that pair.</div></div>`;
+}
+function apReassign(i){
+ const r=$("apreason"), o=$("apowner");
+ if(!r||!r.value){toast("Pick a reason. The reason is what tells the model whether the routing was right.","bad");return;}
+ APPS[i].owner=o.value; APPS[i].rreason=r.options[r.selectedIndex].text;
+ apRender();
+ toast("<b>"+APPS[i].nm+"</b> routed to <b>"+o.value+"</b>. Reason recorded: <i>"+APPS[i].rreason+"</i>.","ok");
+ tick("Application reassigned · "+APPS[i].id+" → "+o.value+" · "+r.value);
+}
+function apOut(i,lbl){
+ APPS[i].out=lbl;
+ toast("<b>"+APPS[i].nm+"</b> · action outcome recorded: "+lbl+". The recommendation and what happened next are now a pair.", lbl==="Progressed"?"ok":"");
+ tick("Action outcome coded · "+APPS[i].id+" · "+lbl);
+ apRender();
+}
+
 /* ================================================================
    PLATFORM SHELL: module switching
    ================================================================ */
 let MOD=2, p1role=0;
 const MODMETA=[
- {t:"Field Lead Prioritisation",s:"rank the leads the field force works each day, inside unchanged capacity, territory and credit policy",
-  rib:"P-2 · FIELD LEAD PRIORITISATION · PROPOSED 90-DAY PILOT",
-  ready:["wait","Needs <b>decision 4</b>: twelve months of lead records with source and outcome. Sales and Data, week 2."],roles:[]},
- {t:"Dynamic Yield and Pricing",s:"recommend a rate range inside policy, govern who may discount, and confirm charges on day one",
-  rib:"P-1 · DYNAMIC YIELD AND PRICING · PROPOSED 90-DAY PILOT",
-  ready:["wait","Needs <b>decision 3</b>: offer history, discount records and fee-deviation data. Pricing and Finance, week 2."],
+ {t:"Field Propensity and Sourcing-Channel Optimisation",s:"rank the prospects the field force works each day, inside unchanged capacity, territory and credit policy",
+  roles:[],
+  rib:"P-2 · FIELD PROPENSITY SCORING AND SOURCING-CHANNEL OPTIMISATION"},
+ {t:"Dynamic Yield, Pricing and Earlier Charge Confirmation",s:"recommend a rate range inside policy, govern who may discount, and confirm rate and charges on day one",
+  rib:"P-1 · DYNAMIC YIELD, PRICING AND EARLIER CHARGE CONFIRMATION",fn:"setP1role",
+
   roles:["Relationship Officer","Approver"]},
- {t:"Post-Sanction Drop-Off Prediction",s:"predict which sanctioned files will stall, and rank them by what a call can actually change",
-  rib:"P-3 · POST-SANCTION DROP-OFF PREDICTION · PROPOSED 90-DAY PILOT",
-  ready:["wait","Needs <b>decision 5</b>: the linked case record, reason codes and randomisation design. Business, Operations and Data, week 3."],
-  roles:["Credit Manager","Customer","Branch Manager"]},
- {t:"Shared Foundation",s:"what gets built once and used by all three, and what each pilot has to create before a model can run",
-  rib:"THE SHARED FOUNDATION · BUILT ONCE, NOT THREE TIMES",
-  ready:["wait","Pilot phase and data foundations are <b>decision 1</b>: ₹2.0 to 3.0 Cr. Chief Executive and executive committee, week 1."],roles:[]}
+ {t:"Post-Sanction Drop-Off Prediction and Intervention Prioritisation",s:"predict which sanctioned files will stall, and rank the interventions by what a call can actually change",
+  rib:"P-3 · POST-SANCTION DROP-OFF PREDICTION AND INTERVENTION PRIORITISATION",fn:"setRole",
+
+  roles:[]}
 ];
 function setMod(m){
  MOD=m;
- [0,1,2,3].forEach(i=>{const el=$("mod"+i); if(el) el.style.display=i===m?"":"none"; $("mb"+i).classList.toggle("on",i===m);});
+ [0,1,2].forEach(i=>{const el=$("mod"+i); if(el) el.style.display=i===m?"":"none"; const bt=$("mb"+i); if(bt) bt.classList.toggle("on",i===m);});
  const M=MODMETA[m];
- $("sb_t").textContent=M.t; $("sb_s").textContent=M.s; $("ribmid").textContent=M.rib;
- $("ready").className="ready "+M.ready[0];
- $("ready").innerHTML=(M.ready[0]==="go"?"● ":"◑ ")+M.ready[1];
+ $("sb_t").textContent=M.t; $("sb_s").textContent=M.s; const _rb=$("ribmid"); if(_rb) _rb.textContent=M.rib;
  const rb=$("rolebar");
  if(!M.roles.length){rb.style.display="none";}
- else{rb.style.display="";rb.innerHTML=M.roles.map((r,i)=>'<button id="rb'+i+'" class="'+((m===2?ROLE:p1role)===i?"on":"")+'" onclick="'+(m===2?"setRole":"setP1role")+'('+i+')">'+r+'</button>').join("");}
- if(m===0) p2Render();
+ else{const cur=(m===2?ROLE:m===1?p1role:p2stage); rb.style.display="";
+  rb.innerHTML=M.roles.map((r,i)=>'<button id="rb'+i+'" class="'+(cur===i?"on":"")+'" onclick="'+(M.fn||"setRole")+'('+i+')">'+r+'</button>').join("");}
+ if(m===0){ $("ticker").innerHTML=STG[0].tick; p2Render(); }
  if(m===1){p1Draw();p1Approvals();}
- if(m===3) plRender();
 }
 let ROLE=0;
 function setP1role(r){p1role=r;$("p1a").style.display=r===0?"":"none";$("p1b").style.display=r===1?"":"none";
@@ -1627,6 +1819,28 @@ function apDone(i,what){
    P-2 · FIELD PROPENSITY
    ================================================================ */
 let p2mode="rank";
+let p2stage=0;                       /* 0 = before login · 1 = login to sanction */
+const STG=[
+ {key:"lead",obj:"prospect",objs:"prospects",
+  cap:"Capacity today: 4 visits",
+  intro:"The officer's day is fixed. What changes is which prospects fill it. <b>Today</b> he works whoever arrived first. <b>Ranked</b> he works the four most likely to progress. Same day, same fuel, same four slots. Field capacity covers roughly 40% of leads (management estimate).",
+  hdr:"THE SAME FOUR SLOTS, TWO WAYS TO FILL THEM",
+  time:"days from first visit to an application",
+  tick:"<b>09:07</b> &nbsp;New website lead received · Mansarovar · ₹14.2 L &nbsp;&nbsp;·&nbsp;&nbsp; <b>09:04</b> &nbsp;Partner lead responded to first contact &nbsp;&nbsp;·&nbsp;&nbsp; <b>08:58</b> &nbsp;Visit outcome recorded · prospect progressed to application",
+  outc:[["Applied","✓ Visited, application started","the prospect becomes a file, source attached"],
+        ["Follow-up","Visited, thinking it over","a follow-up date goes on the queue"],
+        ["Not interested","Not interested, reason coded","rate, another lender, not ready, wrong product"],
+        ["Unreachable","Could not reach","counts against the channel, not the officer"]]},
+ {key:"app",obj:"application",objs:"applications",
+  cap:"Capacity today: 4 priority actions",
+  tick:"<b>09:07</b> &nbsp;Document uploaded and validated · AAV-JPS-271044 &nbsp;&nbsp;·&nbsp;&nbsp; <b>09:04</b> &nbsp;Personal Discussion scheduled · Mansarovar &nbsp;&nbsp;·&nbsp;&nbsp; <b>08:56</b> &nbsp;Legal query resolved · file moved to credit review",
+  outc:[["Progressed","✓ Action completed, file progressed","the next stage opens on this file"],
+        ["Waiting","Waiting on the customer","a follow-up window goes on the queue"],
+        ["Internal","Internal dependency pending","credit, legal or technical holds it, not the customer"],
+        ["Reassigned","Reassigned to a specialist team","ownership moves, with a reason"],
+        ["Closed","Withdrawn or rejected, reason coded","the reason enters the record"]]}];
+function sg(){return STG[p2stage];}
+function setP2stage(i){}
 let selL=0;
 let FORCED=[];
 const OFFICERS=["Officer 2 · Sanganer","Officer 5 · Bassi","Officer 7 · Jhotwara"];
@@ -1711,14 +1925,15 @@ function p2Render(){
  const cur=avg(sel);
  const all=avg(LEADS);
  $("p2ar").innerHTML=
-  '<div style="font-size:9.5px;letter-spacing:.9px;color:var(--mid);font-weight:700;margin-bottom:7px">TEN LEADS ARRIVE. THE OFFICER HAS TIME FOR FOUR.</div>'+
+  '<div style="font-size:9.5px;letter-spacing:.9px;color:var(--mid);font-weight:700;margin-bottom:7px">'+sg().hdr+'</div>'+
   '<div class="row2"><span class="lb2"><b>Today</b>, any four of the ten, in the order they arrived</span><span class="n1">'+all.toFixed(1)+'%</span><span class="n1">'+(all*4/100).toFixed(2)+'</span></div>'+
-  '<div class="row2 win"><span class="lb2"><b>Ranked</b>, the top four by score: 65, 58, 52, 45</span><span class="n1">'+rk.toFixed(1)+'%</span><span class="n1">'+(rk*4/100).toFixed(2)+'</span></div>'+
+  '<div class="row2 win"><span class="lb2"><b>Ranked</b>, the top four by propensity</span><span class="n1">'+rk.toFixed(1)+'%</span><span class="n1">'+(rk*4/100).toFixed(2)+'</span></div>'+
   (FORCED.length?'<div class="row2" style="color:var(--amb)"><span class="lb2"><b>After your override</b>, the four actually going out today</span><span class="n1">'+cur.toFixed(1)+'%</span><span class="n1">'+(cur*4/100).toFixed(2)+'</span></div>':'')+
-  '<div style="display:flex;gap:14px;font-size:9px;color:var(--mid);margin-top:4px"><span style="flex:1"></span><span style="width:62px;text-align:right">AVG CHANCE</span><span style="width:62px;text-align:right">SANCTIONS</span></div>'+
-  '<div class="gain slim">Same four visit slots, same fuel, same day: <b>about two thirds of an extra sanction per officer per day</b>, from which leads fill them. The four going out right now average <b>'+cur.toFixed(1)+'%</b>. Scores are constructed and average to Aavas\'s FY26 application-to-sanction rate of <b>38.34%</b>. <i>Scale at ≥1.5 points measured against control; 0.75 to 1.5 extend or revise; below 0.75, stop.</i></div>';
+  '<div style="display:flex;gap:14px;font-size:9px;color:var(--mid);margin-top:4px"><span style="flex:1"></span><span style="width:62px;text-align:right">CONVERSION TO SANCTION</span><span style="width:62px;text-align:right">SANCTIONS</span></div>'+
+  '<div class="gain slim"><b>This is the initiative the readout sizes.</b> The officer deciding whom to visit today is named as the main source of value: ₹15.2 to 49.4 Cr a year, from 1.0 to 2.5 points of conversion to sanction on the 180,155 FY26 application base, with application volume held flat.<br><br>Scores are constructed. <b>38.34% is the measurement baseline, not a lead-level base rate</b> — lead-level conversion cannot be quoted until lead history is joined to outcomes. <i>Proposed decision rule, to be agreed at pilot design: scale at ≥1.5 points against a held-back control.</i></div>';
+ $("p2intro").innerHTML=sg().intro;
  p2Mid(sel);
- $("p2why").innerHTML="The model uses <b>only what is known before anyone spends a day on the lead</b>, source, geography, product, amount sought, consented bureau data and how this branch and this officer have converted similar prospects. Application scores, credit notes and appraisal memos all exist only <i>after</i> the point where the officer decides whom to work; using them would describe the past rather than help in the field.<br><br>Every score carries the two or three factors that drove it, so an officer can see why a prospect ranks where it does, and disagree with it on the record.";
+ $("p2why").innerHTML="This screen predicts what the readout says it predicts: <b>whether a prospect converts into a sanctioned loan</b>. Application scores, credit notes and appraisal memos are deliberately excluded, because none of them exists at the moment the officer chooses whom to visit. The model uses <b>only what is known before anyone spends a day on the file</b>, source, geography, product, amount sought, consented bureau data and how this branch and this officer have converted similar prospects. Application scores, credit notes and appraisal memos all exist only <i>after</i> the point where the officer decides whom to work; using them would describe the past rather than help in the field.<br><br>Every score carries the two or three factors that drove it, so an officer can see why a prospect ranks where it does, and disagree with it on the record.";
  $("p2ov").innerHTML='<div style="font-size:11px;line-height:1.55">The officer can reorder the day and the branch manager can reassign a lead. <b>Neither is possible without a reason.</b> Overrides are not friction to be designed out, they are the fastest feedback the model gets.</div>'+
   '<div style="margin-top:9px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+
   '<select id="ovreason" class="sortsel" style="flex:1;min-width:150px"><option value="">Reason for the override…</option><option value="called_branch">Customer called the branch directly</option><option value="referral">Referred by an existing borrower</option><option value="builder">Builder tie-up, time-critical</option><option value="revisit">Promised revisit today</option></select>'+
@@ -1744,7 +1959,7 @@ function p2Mid(sel){
    (l.owner?' · <b style="color:#8A6216">reassigned to '+l.owner+'</b>':'');
  /* --- score contribution --- */
  const F=facs(l), W=262,H=122,L=8,B=16;
- let items=[["Branch base rate, all leads",F.base,"base"]].concat(F.rows.map(r=>[r[0],r[1],r[1]>=0?"pos":"neg"]));
+ let items=[["Measurement baseline · FY26 application-to-sanction",F.base,"base"]].concat(F.rows.map(r=>[r[0],r[1],r[1]>=0?"pos":"neg"]));
  items.push(["This lead",l.sc,"tot"]);
  const rowH=(H-B-6)/items.length, mx=Math.max(70,l.sc+12);
  let g="";
@@ -1758,7 +1973,7 @@ function p2Mid(sel){
      (isRun?val.toFixed(1)+"%":(val>0?"+":"")+val.toFixed(1))+' · '+(it[0].length>34?it[0].slice(0,33)+"…":it[0])+'</text>';
  });
  $("p2score").innerHTML=g;
- $("p2scorecap").innerHTML="Only what is known <b>before</b> anyone spends a day on this lead. Application scores and credit notes exist afterwards; using them would describe the past rather than help in the field.";
+ $("p2scorecap").innerHTML="<b style='color:#8A6216'>38.34% is the application-to-sanction rate the pilot is measured against, not a lead-level base rate. Lead-level conversion is unmeasured until lead history is linked to outcomes.</b> Only what is known <b>before</b> anyone spends a day on this file. Application scores and credit notes exist afterwards; using them would describe the past rather than help in the field.";
  /* --- funnel --- */
  const fn=funnelOf(l), W2=262,H2=122,B2=16,bw=(W2-16)/fn.length;
  let g2="";
@@ -1767,14 +1982,15 @@ function p2Mid(sel){
   g2+='<text x="'+(x+(bw-6)/2)+'" y="'+(y-3)+'" font-size="8" font-weight="bold" fill="#1D1B1B" text-anchor="middle" font-family="Arial">'+f[1]+'</text>';
   g2+='<text x="'+(x+(bw-6)/2)+'" y="'+(H2-4)+'" font-size="6.5" fill="#9C9C9C" text-anchor="middle" font-family="Arial">'+f[0]+'</text>';});
  $("p2fun").innerHTML=g2;
- $("p2funcap").innerHTML="Of the last thirty leads at this branch with the same source, product and ticket band, <b>"+fn[3][1]+" reached sanction</b> and "+fn[4][1]+" funded. <i>This comparison is only possible because the outcome is written back against the lead.</i>";
+ $("p2funh").textContent="WHAT THE LAST THIRTY "+sg().objs.toUpperCase()+" LIKE THIS ONE DID";
+ $("p2funcap").innerHTML="Of the last thirty "+sg().objs+" at this branch with the same source, product and ticket band, <b>"+fn[3][1]+" reached sanction</b> and "+fn[4][1]+" funded. That bucket is coarser than the model's own features, which is why this lead scores above it. <i>The comparison is only possible because the outcome is written back against the record.</i>";
  /* --- timing --- */
  const t=timeOf(l), W3=540,H3=92,B3=16, mxv=Math.max.apply(null,t.vals), bw3=(W3-20)/t.bins.length;
  let g3='<line x1="10" y1="'+(H3-B3)+'" x2="'+(W3-10)+'" y2="'+(H3-B3)+'" stroke="#E3E6EF"/>';
  t.vals.forEach((v,i)=>{const hh=(v/mxv)*(H3-B3-14), x=10+i*bw3, y=H3-B3-hh;
   g3+='<rect x="'+x+'" y="'+y+'" width="'+(bw3-5)+'" height="'+Math.max(1,hh)+'" fill="'+(t.bins[i]===t.peak?"#2E3192":"#C9CCE8")+'" rx="1.5"/>';
   g3+='<text x="'+(x+(bw3-5)/2)+'" y="'+(H3-4)+'" font-size="7" fill="#9C9C9C" text-anchor="middle" font-family="Arial">'+t.bins[i]+'</text>';});
- g3+='<text x="'+(W3-10)+'" y="11" font-size="7.5" fill="#9C9C9C" text-anchor="end" font-family="Arial">days from first visit to application</text>';
+ g3+='<text x="'+(W3-10)+'" y="11" font-size="7.5" fill="#9C9C9C" text-anchor="end" font-family="Arial">'+sg().time+'</text>';
  $("p2time").innerHTML=g3;
  $("p2timecap").innerHTML="Most comparable leads apply on <b>day "+t.peak+"</b>. A lead that has not applied by day "+(t.peak+4)+" is behaving differently from its cohort, which is the signal a follow-up queue would run on.";
 }
@@ -1794,9 +2010,9 @@ function p2Drawer(){
  $("p2drawer").innerHTML=`
  <div class="dh"><div class="n">${l.nm}</div><div class="m">${l.ar} · ${l.km} km · ${l.amt} · ${l.pr} · via ${l.src}</div></div>
  <div class="dsec"><h4>WHY THIS SCORE ${l.sc}</h4>
-  <div class="kv"><span>Branch base rate, all leads</span><span>${base.toFixed(1)}%</span></div>
+  <div class="kv"><span>Measurement baseline · FY26 application-to-sanction</span><span>${base.toFixed(1)}%</span></div>
   ${wts.map(w=>'<div class="kv"><span>'+w[0]+'</span><span style="font-weight:700;color:'+(w[2]==="pos"?"var(--ok)":"var(--bad)")+'">'+w[1]+'</span></div>').join("")}
-  <div class="kv" style="border-top:1px solid var(--bd);margin-top:4px;padding-top:6px"><span><b>Chance of reaching sanction</b></span><span><b>${l.sc}%</b> (${lift>0?"+":""}${lift} vs base)</span></div>
+  <div class="kv" style="border-top:1px solid var(--bd);margin-top:4px;padding-top:6px"><span><b>Likelihood of converting into a sanctioned loan</b></span><span><b>${l.sc}%</b> (${lift>0?"+":""}${lift} vs baseline)</span></div>
   <div style="font-size:9.5px;color:var(--mid);margin-top:6px;line-height:1.5">Built only from what is known before anyone spends a day on the lead. The officer can disagree with any of it, on the record.</div></div>
  <div class="dsec"><h4>PROPOSED ALLOCATION · THE BRANCH MANAGER DECIDES</h4>
   <div class="kv"><span>Proposed to</span><span><b>${l.owner||"This officer"}</b> · territory fit, capacity 4/4</span></div>
@@ -1806,18 +2022,15 @@ function p2Drawer(){
    <select id="rsreason" class="sortsel" style="flex:1;min-width:132px"><option value="">Reason…</option><option value="territory">Territory conflict</option><option value="capacity">Capacity, this officer is full</option><option value="language">Language or relationship fit</option><option value="known">Officer already knows the customer</option></select>
    <button style="border:1px solid var(--or);background:var(--or);color:#fff;border-radius:6px;padding:7px 11px;font-size:10.5px;font-weight:700" onclick="p2Reassign(${selL})">Reassign</button></div>
   ${l.owner?'<div style="font-size:10px;color:#8A6216;margin-top:7px"><b>Reassigned to '+l.owner+'</b> · reason recorded: '+l.reassigned+'</div>':''}</div>
- ${l.ctrl?'<div class="dsec"><div class="why" style="background:#FDFBF5;border-left-color:var(--gold)"><b>Held-back control lead.</b> '+plan+'</div></div>'
+ ${l.ctrl?'<div class="dsec"><div class="why" style="background:#FDFBF5;border-left-color:var(--gold)"><b>Held-back control.</b> '+plan+'</div></div>'
  :'<div class="dsec"><h4>VISIT PLAN · GENERATED FOR THIS LEAD</h4><div class="script"><div class="lbl">THE OFFICER DECIDES THE DAY</div>'+plan+'</div><div style="font-size:10px;color:var(--ink);margin-top:7px;line-height:1.5"><b>Route.</b> '+rt+'</div></div>'}
  <div class="dsec"><h4>WHAT SIMILAR LEADS DID</h4>
-  <div style="font-size:10.5px;line-height:1.6">Of the last thirty leads like this one at this branch (same source, product and ticket band): <b>${fn[3][1]} reached sanction</b> and ${fn[4][1]} funded, from ${fn[1][1]} the officer actually reached. Median time from first visit to application: <b>${tm.peak} days</b>. <i>The chart in the middle panel is the same set of leads.</i></div></div>
+  <div style="font-size:10.5px;line-height:1.6">Of the last thirty ${sg().objs} like this one at this branch (same source, product and ticket band): <b>${fn[3][1]} reached sanction</b> and ${fn[4][1]} funded, from ${fn[1][1]} the officer actually reached. Median time from first visit to application: <b>${tm.peak} days</b>. The bucket is coarser than the model's own features, so this lead scores above it. <i>The chart in the middle panel is the same set of leads.</i></div></div>
  <div class="dsec"><h4>RECORD THE OUTCOME · THIS IS WHAT LINKS THE SOURCE TO THE RESULT</h4>
   <div class="p2og">
-  <button onclick="p2Out(${selL},'Applied')"><b>✓ Visited, application started</b><span>the lead becomes a file, source attached</span></button>
-  <button onclick="p2Out(${selL},'Follow-up')"><b>Visited, thinking it over</b><span>a follow-up date goes on the queue</span></button>
-  <button onclick="p2Out(${selL},'Not interested')"><b>Not interested, reason coded</b><span>rate, another lender, not ready, wrong product</span></button>
-  <button onclick="p2Out(${selL},'Unreachable')"><b>Could not reach</b><span>counts against the channel, not the officer</span></button>
+${sg().outc.map(o=>'<button onclick="p2Out('+selL+',\''+o[0]+'\')"><b>'+o[1]+'</b><span>'+o[2]+'</span></button>').join("")}
   </div>
-  <div style="font-size:9.5px;color:var(--mid);line-height:1.5">Today the funnel starts at application, so a lead that dies leaves no trace. Each of these buttons writes the row that decision 3 needs.</div></div>`;
+  <div style="font-size:9.5px;color:var(--mid);line-height:1.5">Today the funnel is only counted from application onward, so anything that dies before or during it leaves no trace. Each of these buttons writes the row that does not exist.</div></div>`;
 }
 function p2Reassign(i){
  const r=$("rsreason"), o=$("rsofficer");
@@ -1858,34 +2071,35 @@ const PLFEED=[
  ["09:18","Pricing","Offer <b>refused</b> at 12.95% recorded against AAV-JPS-270771: competitor named","Dinesh Saini · Relationship Officer"],
  ["09:04","Completion","Contact cap reached on AAV-JPS-269310: no further automated contact permitted","System · guardrail"],
  ["08:52","Platform","Drop-off risk model v4 promoted to pilot after independent review; rollback tested","Model Risk and Compliance"]];
-const CGS=[["Pricing",30,"matched cases held at the existing grid","scale at ≥10 bps net"],
- ["Field leads",15,"low-scored leads still worked normally","scale at ≥1.5 pts"],
- ["Completion",25,"branches held on today's process","scale at ≥2.0 pts"]];
+const CGS=[["Pricing",30,"matched cases held at the existing grid","proposed: ≥10 bps net"],
+ ["Field",15,"low-scored leads still worked normally","proposed: ≥1.5 pts"],
+ ["Completion",25,"branches held on today's process","proposed: ≥2.0 pts"]];
 const ENT=["Customer and consent","Lead and its source","Application and risk grade","Offer, discount and response",
  "Sanction and its conditions","Case timeline and contact","Outcome and reason code","Officer roster and capacity"];
 const ENTM=[[1,1,1],[0,1,0],[1,1,1],[1,0,1],[1,0,1],[0,0,1],[1,1,1],[0,1,0]];
 const DECS=[
- ["Approve the pilot phase and data foundations: ₹2.0 to 3.0 Cr","Chief Executive and executive committee","Week 1",["P-1","P-2","P-3"]],
- ["Confirm the FY26 disbursement definition and one profit measure","Finance","Week 1",["P-1","P-2","P-3"]],
- ["Release offer history, discount records and fee-deviation data","Pricing and Finance","Week 2",["P-1"]],
- ["Extract twelve months of lead records with source and outcome","Sales and Data","Week 2",["P-2"]],
- ["Approve the linked case record, reason codes and randomisation design","Business, Operations and Data","Week 3",["P-3"]]];
+ ["Confirm the FY26 disbursement definition and one profit measure for all three initiatives","Finance","",["P-1","P-2","P-3"]],
+ ["Release past price offers, discount history and the fee deviation report","Pricing and Finance","",["P-1"]],
+ ["Extract twelve months of lead history with sourcing channel and final outcome","Sales and Data","",["P-2"]],
+ ["Approve the linked case timeline, the standard reason codes and the pilot design","Business, Operations and Data","",["P-3"]],
+ ["Name a business owner, a model risk owner and a benefits owner for each initiative","Chief Executive and executive committee","",["P-1","P-2","P-3"]]];
 function plRender(){
- $("plstrip").innerHTML=[["₹2.0–3.0 Cr","the pilot phase and data foundations, sought today"],["₹12.5–16.8 Cr","full build, released per initiative at the January 2027 gate"],
-  ["₹3.0–3.8 Cr","a year to run, already deducted from every value estimate"],
+ if(!$("plstrip")) return;
+ $("plstrip").innerHTML=[["₹2.0–3.0 Cr","the pilot phase and data foundations, sought today"],["₹12.5–16.8 Cr","the build, funded initiative by initiative at the January 2027 gate"],
+  ["₹6.7–8.7 Cr","a year to run, already netted against every value estimate"],
   ["1","case and customer data layer, read by all three"],["3","front ends: a desk, a field handset, a customer page"]]
   .map(t=>'<div><div class="v">'+t[0]+'</div><div class="l">'+t[1]+'</div></div>').join("");
  $("mregtb").innerHTML=MODELS.map(m=>'<tr><td><b>'+m[0]+'</b></td><td><span class="tagm '+m[1]+'">'+m[2]+'</span></td><td>'+m[3]+'</td>'+
   '<td><span class="st2 '+m[5]+'">'+STLBL[m[4]]+'</span></td><td style="color:var(--mid)">'+m[6]+'</td></tr>').join("");
  $("plfeed").innerHTML=PLFEED.map(f=>'<div class="fe"><div class="tm">'+f[0]+'</div><div><span class="tagm '+(f[1]==="Pricing"?"p1":f[1]==="Prospects"?"p2":"p3")+'">'+f[1].toUpperCase()+'</span> '+f[2]+'<br><span class="who">'+f[3]+'</span></div></div>').join("");
  $("plcg").innerHTML=CGS.map(c=>'<div class="cgb"><div class="bn">'+c[0]+'</div><div class="tr2"><i style="width:'+c[1]+'%"></i></div><div style="width:30px;font-size:10px;color:var(--mid)">'+c[1]+'%</div><div class="lf" style="width:132px;font-size:10px">'+c[3]+'</div></div>').join("")+
-  '<div style="font-size:10px;color:var(--mid);margin-top:9px;line-height:1.5">A fixed share is held back in every initiative. Without it, files nobody works never complete, the next round of training reads that as confirmation, and the model ends up proving itself right. <b>Finance agrees the baseline and the measurement method before any pilot result is turned into an annual number, in either direction.</b> <span style="color:#8A6216"><b>No pilot has run; the thresholds above are the decision rules the gate would apply.</b></span></div>';
+  '<div style="font-size:10px;color:var(--mid);margin-top:9px;line-height:1.5">A fixed share is held back in every initiative. Without it, files nobody works never complete, the next round of training reads that as confirmation, and the model ends up proving itself right. <b>Finance agrees the baseline and the measurement method before any pilot result is turned into an annual number, in either direction.</b> <span style="color:#8A6216"><b>No pilot has run. The thresholds above are proposed decision rules, agreed with Finance and Risk at pilot design, not yet committed.</b></span></div>';
  $("pllay").innerHTML='<div class="hd2">ENTITY</div><div class="hd2">PRICING</div><div class="hd2">PROSPECTS</div><div class="hd2">COMPLETION</div>'+
   ENT.map((e,i)=>'<div class="ent">'+e+'</div>'+ENTM[i].map(v=>'<div class="'+(v?"y":"n")+'">'+(v?"●":"·")+'</div>').join("")).join("");
  $("pldec").innerHTML=DECS.map((d,i)=>'<div class="dec"><div class="no">'+(i+1)+'</div>'+
   '<div>'+d[0]+'<div class="un">'+d[3].map(u=>'<span class="tagm '+(u==="P-1"?"p1":u==="P-2"?"p2":"p3")+'">'+u+'</span>').join("")+'</div></div>'+
   '<div class="ow">'+d[1]+'</div><div class="wk2">'+d[2]+'</div></div>').join("")+
-  '<div style="font-size:10px;color:var(--mid);margin-top:9px;line-height:1.5">With these five in place, all three pilots report inside ninety days and the <b>January 2027 gate</b> convenes with measured results rather than estimates.</div>';
+  '<div style="font-size:10px;color:var(--mid);margin-top:9px;line-height:1.5">All three pilots can start within thirty days of these five. Ninety days later the <b>January 2027 gate</b> convenes with measured results rather than estimates.</div>';
 }
 
 /* ================================================================
@@ -1898,7 +2112,7 @@ cpAsk=function(q){
  if(/discount|give.?away|margin lost|pricing|rate.*offer|yield/.test(t) && !/losing on rate|lost on rate/.test(t)){
   return say("Across the four discount requests waiting on the approver, <b>two are outside normal</b>. Kailash Meena's file asks 125 bps where comparable files were won at 50 bps, the engine puts ₹0.19 L of expected value on the smaller discount. Mamta Kumawat's file has a bureau of 781 and documented income; the chance of winning it <b>at the grid rate</b> is 88%, so the 110 bps buys about four points of win rate and gives up ₹0.31 L.<br><br>The pattern is not that discounting is wrong. It is that today there is no way to tell a discount that won the loan from one that was simply given away, because the offers that were refused were never written down. Forty-eight refusals have been captured this week in the pilot branches; that file did not exist a month ago.");}
  if(/lead|prospect|field|officer.*day|channel|sourcing|dsa|agent/.test(t)){
-  return say("This officer has ten leads and time for four. Worked in arrival order the four average a <b>38.4%</b> chance of reaching sanction, 1.54 sanctions. Ranked, the top four average <b>55.0%</b>, 2.20 sanctions. Same day, same fuel, two thirds of an extra sanction from the order alone.<br><br>On channels I can only show you what the data <i>would</i> say. Every lead already carries its source in Salesforce from the moment it arrives, but that tag has never been joined to what the loan finally did, so I cannot tell you today whether the 35 to 40 basis points paid to a partner is worth it. That is decision 3: twelve months of lead history, Sales and Data, week 2.");}
+  return say("This officer has ten leads and time for four. Worked in arrival order the four average a <b>38.4%</b> chance of reaching sanction, 1.54 sanctions. Ranked, the top four average <b>55.0%</b>, 2.20 sanctions. Same day, same fuel, two thirds of an extra sanction from the order alone.<br><br>On channels I can only show you what the data <i>would</i> say. Every lead already carries its source in Salesforce from the moment it arrives, but that tag has never been joined to what the loan finally did, so I cannot tell you today whether the 35 to 40 basis points paid to a partner is worth it. That needs twelve months of lead history joined to the final outcome, which Sales and Data can extract.");}
  if(/platform|shared|built once|architecture|registry|how many model/.test(t)){
   return say("Eleven models across the three initiatives, in <b>one registry with one approval route</b>. One case and customer data layer underneath all of them, and three front ends on top, a credit manager's desk, a field handset that works offline, and a page the customer opens on their phone.<br><br>That is why the build is ₹12.5–16.8 Cr for three initiatives rather than three times that figure, and why the shared foundation is sequenced in month 0 alongside the pilots rather than after them. Four of the eleven models are blocked on data that does not exist yet, and every one of those blocks maps to a named decision with an owner and a week.");}
  return _cpCore(q);
@@ -1906,6 +2120,6 @@ cpAsk=function(q){
 
 /* ---------------- boot ---------------- */
 renderKpis();renderRows();renderDrawer();renderCust();renderAgent();
-p1Boot();p2Render();plRender();setMod(2);
+p1Boot();p2Render();apRender();setMod(2);
 </script>
 </body></html>
